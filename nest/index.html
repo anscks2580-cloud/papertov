@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>nest wedding l 상담 예약</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBFBF9">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+:root {
+  --paper: #FBFBF9; --mist: #EEF0EC; --line: #E3E5E0; --ink: #141414; --ink-soft: #55585A;
+  --sea: #6E8A8C; --sea-soft: #B9C9C8; --garden: #7F8F6E;
+  --ease: cubic-bezier(.2,.85,.25,1);
+}
+html, body { min-height: 100%; -webkit-text-size-adjust: 100%; }
+body { overscroll-behavior-y: none; }
+body { background: var(--paper); color: var(--ink); font-family: 'Noto Sans KR', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+/* ── 화면 틀 ── */
+.app { max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; position: relative; background: var(--paper); }
+.bar { position: sticky; top: 0; padding-top: env(safe-area-inset-top); z-index: 10; background: var(--paper); height: 56px; display: flex; align-items: center; padding: 0 12px; gap: 6px; }
+.bar-back { width: 40px; height: 40px; border: none; background: none; font-size: 22px; color: var(--ink); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.bar-back.show { opacity: 1; pointer-events: auto; }
+.bar-logo { flex: 1; display: flex; justify-content: center; align-items: center; gap: 9px; font-family: 'Cormorant Garamond', serif; font-size: 16px; letter-spacing: .26em; color: var(--ink-soft); opacity: 0; transition: opacity .4s; }
+.bar-logo.show { opacity: 1; }
+.bar-logo svg { width: 17px; height: 19px; }
+.bar-sp { width: 40px; }
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--line); }
+.progress i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .6s var(--ease); }
+
+.stage { position: relative; padding: 18px 24px 150px; }
+.screen { display: none; }
+.screen.on { display: block; }
+.screen.in-r { animation: inR .5s var(--ease) both; }
+.screen.in-l { animation: inL .5s var(--ease) both; }
+@keyframes inR { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes inL { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes drop { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: none; } }
+@keyframes shake { 0%,100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.shake { animation: shake .22s ease 2; }
+
+.step-no { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: .28em; color: var(--sea); margin-bottom: 12px; }
+.title { font-size: 24px; font-weight: 500; line-height: 1.42; letter-spacing: -0.03em; margin-bottom: 8px; word-break: keep-all; }
+.title.swap { animation: up .42s var(--ease) both; }
+.sub { font-size: 14px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 32px; word-break: keep-all; }
+.sub.swap { animation: up .42s .05s var(--ease) both; }
+
+/* ── 입력 칸 (위로 쌓임) ── */
+.field { margin-bottom: 26px; will-change: transform; }
+.field.new { animation: drop .5s var(--ease) both; }
+.field label { display: block; font-size: 13px; color: var(--sea); margin-bottom: 4px; transition: color .25s; }
+.field.focus label { color: var(--ink); }
+.field input {
+  width: 100%; border: none; border-bottom: 2px solid var(--line); background: transparent; border-radius: 0;
+  font-family: 'Noto Sans KR', sans-serif; font-size: 22px; font-weight: 400; color: var(--ink);
+  padding: 8px 0 10px; outline: none; letter-spacing: -0.01em; transition: border-color .25s;
+}
+.field input:focus { border-color: var(--ink); }
+.field input::placeholder { color: #cfd2cd; font-weight: 300; }
+
+/* ── 고르기 ── */
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 20px; font-family: inherit; color: var(--ink); cursor: pointer; transition: border-color .25s, background .25s, transform .12s; opacity: 0; animation: up .5s var(--ease) both; }
+.opt:active { transform: scale(.98); }
+.opt .ok { flex: 0 0 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; transition: all .25s; }
+.opt .ok svg { width: 12px; height: 12px; opacity: 0; transition: opacity .2s; }
+.opt .tx b { display: block; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+.opt .tx span { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 3px; }
+.opt.sel { border-color: var(--ink); background: #fff; }
+.opt.sel .ok { background: var(--ink); border-color: var(--ink); }
+.opt.sel .ok svg { opacity: 1; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid .opt { justify-content: center; padding: 20px 10px; font-size: 16px; font-weight: 400; }
+.grid .opt.sel { background: var(--ink); color: #fff; }
+
+/* ── 문의사항 ── */
+textarea.memo { width: 100%; min-height: 180px; border: 1.5px solid var(--line); border-radius: 18px; background: #fff; padding: 18px; font-family: inherit; font-size: 16px; line-height: 1.75; color: var(--ink); resize: none; outline: none; transition: border-color .25s; }
+textarea.memo:focus { border-color: var(--ink); }
+textarea.memo::placeholder { color: #b9bcb7; }
+.memo-count { text-align: right; font-size: 12px; color: var(--sea); margin-top: 8px; font-family: 'Jost', sans-serif; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.chip { border: 1px solid var(--line); background: #fff; border-radius: 20px; padding: 8px 14px; font-family: inherit; font-size: 13px; color: var(--ink-soft); cursor: pointer; opacity: 0; animation: up .5s var(--ease) both; }
+.chip:active { transform: scale(.96); }
+
+/* ── 확인 카드 ── */
+.card { background: #fff; border-radius: 18px; padding: 8px 22px; box-shadow: 0 1px 2px rgba(20,20,20,.04), 0 8px 24px rgba(20,20,20,.05); margin-bottom: 14px; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 15px 0; border-bottom: 1px solid #f0f1ee; opacity: 0; animation: up .5s var(--ease) both; cursor: pointer; }
+.row:last-child { border-bottom: none; }
+.row .k { font-size: 13px; color: var(--sea); white-space: nowrap; }
+.row .v { font-size: 15px; text-align: right; word-break: keep-all; line-height: 1.55; }
+.row .v small { display: block; font-size: 12px; color: #a3a6a2; margin-top: 2px; }
+.edit-hint { font-size: 12.5px; color: #a3a6a2; text-align: center; margin-top: 6px; }
+
+/* ── 동의 ── */
+.agree-card { background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 1px 2px rgba(20,20,20,.04), 0 8px 24px rgba(20,20,20,.05); opacity: 0; animation: up .5s .1s var(--ease) both; }
+.agree-card dl { display: grid; grid-template-columns: 74px 1fr; row-gap: 14px; column-gap: 12px; font-size: 14px; line-height: 1.6; }
+.agree-card dt { color: var(--sea); font-size: 13px; }
+.agree-card dd { color: var(--ink); word-break: keep-all; }
+.agree-note { font-size: 12.5px; color: #a3a6a2; line-height: 1.7; margin-top: 14px; word-break: keep-all; }
+.agree-check { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 18px 20px; border-radius: 18px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; font-size: 15.5px; font-weight: 400; transition: border-color .25s; opacity: 0; animation: up .5s .25s var(--ease) both; width: 100%; font-family: inherit; color: var(--ink); text-align: left; }
+.agree-check .ok { flex: 0 0 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; transition: all .25s; }
+.agree-check .ok svg { width: 12px; height: 12px; opacity: 0; }
+.agree-check.sel { border-color: var(--ink); }
+.agree-check.sel .ok { background: var(--ink); border-color: var(--ink); }
+.agree-check.sel .ok svg { opacity: 1; }
+
+/* ── 아래 버튼 ── */
+.cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; pointer-events: none; }
+.cta-in { max-width: 480px; margin: 0 auto; padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--paper) 72%, rgba(251,251,249,0)); display: flex; gap: 8px; pointer-events: auto; transition: transform .4s var(--ease); }
+.btn { flex: 1; height: 56px; border: none; border-radius: 16px; background: var(--ink); color: #fff; font-family: 'Noto Sans KR', sans-serif; font-size: 16px; font-weight: 500; cursor: pointer; transition: opacity .25s, transform .12s; }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .15; cursor: default; transform: none; }
+.btn.sub-btn { flex: 0 0 auto; padding: 0 20px; background: var(--mist); color: var(--ink); font-weight: 400; }
+.cta.hide .cta-in { transform: translateY(120%); }
+
+/* ── 시작 화면 ── */
+.hello { padding-top: 5vh; text-align: center; }
+.hello .mk { width: 58px; height: 64px; margin: 0 auto; }
+.hello .mk ellipse { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 1.3s .1s var(--ease) forwards; }
+.hello .mk text { opacity: 0; animation: up .8s .6s var(--ease) both; }
+.hello .wm { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 300; letter-spacing: .3em; padding-left: .3em; margin-top: 18px; opacity: 0; animation: up .8s .8s var(--ease) both; }
+.hello .wms { font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: .36em; color: var(--sea); text-transform: uppercase; margin-top: 6px; opacity: 0; animation: up .8s 1s var(--ease) both; }
+.scene { position: relative; height: 92px; margin: 30px -24px 26px; overflow: hidden; opacity: 0; animation: up 1s 1.15s var(--ease) both; }
+.scene .sky { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(185,201,200,0) 0%, rgba(185,201,200,.35) 58%, rgba(127,143,110,.0) 58%); }
+.scene .horizon { position: absolute; left: 10%; right: 10%; top: 58%; height: 1px; background: var(--sea); transform: scaleX(0); animation: hz 1.4s 1.3s var(--ease) forwards; }
+@keyframes hz { to { transform: scaleX(1); } }
+.scene .glint { position: absolute; height: 1.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 6px rgba(255,255,255,.9); opacity: 0; animation: glint 3.2s ease-in-out infinite; }
+@keyframes glint { 0%,100% { opacity: 0; } 50% { opacity: .95; } }
+.scene .lawn { position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(to top, rgba(127,143,110,.28), rgba(127,143,110,0)); }
+.hello h1 { font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 500; line-height: 1.6; letter-spacing: -0.02em; opacity: 0; animation: up .7s 1.5s var(--ease) both; word-break: keep-all; }
+.hello p { font-size: 14px; color: var(--ink-soft); line-height: 1.85; margin-top: 14px; opacity: 0; animation: up .7s 1.7s var(--ease) both; word-break: keep-all; }
+.hello .steps { display: inline-flex; flex-direction: column; gap: 11px; text-align: left; margin-top: 30px; }
+.hello .steps div { font-size: 14px; color: var(--ink-soft); display: flex; gap: 12px; align-items: center; opacity: 0; }
+.hello .steps b { width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(20,20,20,.08); font-family: 'Jost'; font-weight: 400; font-size: 11px; display: flex; align-items: center; justify-content: center; color: var(--ink); }
+.hello .time { font-size: 12.5px; color: #a3a6a2; margin-top: 22px; opacity: 0; animation: up .7s 2.3s var(--ease) both; }
+
+/* ── 아래에서 올라오는 창 ── */
+.sheet-dim { position: fixed; inset: 0; background: rgba(20,20,20,.35); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.sheet-dim.on { opacity: 1; pointer-events: auto; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; max-width: 480px; margin: 0 auto; background: #fff; border-radius: 24px 24px 0 0; padding: 30px 24px calc(20px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .4s var(--ease); }
+.sheet.on { transform: none; }
+.sheet h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 10px; }
+.sheet p { font-size: 14px; line-height: 1.8; color: var(--ink-soft); margin-bottom: 24px; word-break: keep-all; }
+.sheet .btns { display: flex; gap: 8px; }
+
+/* ── 접수 중 ── */
+.busy { position: fixed; inset: 0; z-index: 60; background: var(--paper); display: none; align-items: center; justify-content: center; flex-direction: column; gap: 22px; }
+.busy.on { display: flex; animation: up .3s ease both; }
+.busy .dots { display: flex; gap: 8px; }
+.busy .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); animation: dot 1s ease-in-out infinite; }
+.busy .dots i:nth-child(2) { animation-delay: .15s; } .busy .dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%,100% { transform: translateY(0); opacity: .25; } 50% { transform: translateY(-9px); opacity: 1; } }
+.busy p { font-size: 15px; color: var(--ink-soft); }
+
+/* ── 끝 화면 ── */
+.done { text-align: center; padding-top: 6vh; }
+.done .mark { width: 84px; height: 84px; margin: 0 auto 28px; }
+.done .mark circle { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 240; stroke-dashoffset: 240; animation: draw .9s .15s var(--ease) forwards; }
+.done .mark path { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw .5s .9s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.done .ty { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-style: italic; font-weight: 300; opacity: 0; animation: up .8s 1.2s var(--ease) both; }
+.done h2 { font-size: 22px; font-weight: 500; line-height: 1.5; letter-spacing: -0.03em; margin-top: 10px; opacity: 0; animation: up .7s 1.45s var(--ease) both; word-break: keep-all; }
+.done .msg { font-size: 14px; color: var(--ink-soft); line-height: 1.8; margin-top: 12px; opacity: 0; animation: up .7s 1.6s var(--ease) both; word-break: keep-all; }
+.next-list { text-align: left; margin: 34px 0 0; }
+.next-item { display: flex; gap: 14px; align-items: center; background: #fff; border-radius: 18px; padding: 18px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(20,20,20,.04), 0 8px 24px rgba(20,20,20,.05); opacity: 0; text-decoration: none; color: var(--ink); }
+.next-item .ni { flex: 0 0 38px; height: 38px; border-radius: 12px; background: var(--mist); display: flex; align-items: center; justify-content: center; }
+.next-item .ni svg { width: 18px; height: 18px; stroke: var(--ink); fill: none; stroke-width: 1.6; }
+.next-item b { display: block; font-size: 15px; font-weight: 500; }
+.next-item span { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+.next-item .arr { margin-left: auto; color: #b9bcb7; font-size: 18px; }
+.tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: var(--sea); margin-top: 34px; opacity: 0; animation: up .8s 2.4s var(--ease) both; }
+.credit { text-align: center; font-family: 'Jost', sans-serif; font-size: 9.5px; letter-spacing: .3em; color: #c3c6c1; margin-top: 30px; }
+.stage:has(.screen[data-s="done"].on) { padding-bottom: 40px; }
+
+@media (max-height: 700px) {
+  .scene { height: 70px; margin: 20px -24px 18px; }
+  .hello .steps { margin-top: 22px; gap: 9px; }
+  .hello { padding-top: 2vh; }
+  .opt { padding: 15px 18px; }
+  .sub { margin-bottom: 24px; }
+}
+/* ── 작은 휴대폰 (360px 이하) ── */
+@media (max-width: 360px) {
+  .stage { padding: 14px 18px 140px; }
+  .title { font-size: 22px; }
+  .hello .wm { font-size: 26px; }
+  .hello h1 { font-size: 20px; }
+  .grid .opt { font-size: 15px; padding: 18px 6px; }
+  .opt { padding: 16px; }
+}
+/* ── 컴퓨터 화면: 가운데 휴대폰 폭으로 보여줌 ── */
+@media (min-width: 768px) {
+  body { background: var(--mist); }
+  .app { box-shadow: 0 0 0 1px rgba(20,20,20,.04), 0 20px 60px rgba(20,20,20,.08); }
+  .cta-in { background: linear-gradient(to top, var(--paper) 72%, rgba(251,251,249,0)); }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="bar">
+    <button type="button" class="bar-back" id="backBtn" onclick="F.back()" aria-label="뒤로">←</button>
+    <div class="bar-logo" id="barLogo">
+      <svg viewBox="0 0 58 64"><ellipse cx="29" cy="32" rx="26" ry="29.5" fill="none" stroke="#55585A" stroke-width="3"/><text x="29" y="43" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="36" fill="#55585A">n</text></svg>
+      nest wedding
+    </div>
+    <div class="bar-sp"></div>
+    <div class="progress"><i id="prog"></i></div>
+  </div>
+
+  <div class="stage" id="stage">
+
+    <!-- 0. 시작 -->
+    <section class="screen" data-s="hello">
+      <div class="hello">
+        <svg class="mk" viewBox="0 0 58 64"><ellipse cx="29" cy="32" rx="26" ry="29.5"/><text x="29" y="44" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="38" font-weight="400" fill="#141414">n</text></svg>
+        <div class="wm">nest wedding</div>
+        <div class="wms">Garden &amp; Baum Hall</div>
+        <div class="scene" id="scene"><div class="sky"></div><div class="lawn"></div><div class="horizon"></div></div>
+        <h1>풍경이 곧 작품이 되는 곳,<br>네스트 웨딩</h1>
+        <p>가든에서 진행되는 야외예식만의 여유로움과<br>바움홀에서의 품격 있는 실내웨딩을<br>함께 상담해 드립니다.</p>
+        <div class="steps">
+          <div><b>1</b>두 분 성함과 연락처</div>
+          <div><b>2</b>희망 예식 시기</div>
+          <div><b>3</b>예상 하객 수</div>
+          <div><b>4</b>문의사항</div>
+        </div>
+        <div class="time">1분이면 충분해요</div>
+      </div>
+    </section>
+
+    <!-- 1. 두 분 정보 (한 칸씩 위로 쌓임) -->
+    <section class="screen" data-s="info">
+      <div class="step-no">STEP 01</div>
+      <div class="title" id="infoTitle"></div>
+      <div class="sub" id="infoSub"></div>
+      <div id="infoStack"></div>
+    </section>
+
+    <!-- 2. 희망 예식 시기 -->
+    <section class="screen" data-s="season">
+      <div class="step-no">STEP 02</div>
+      <div class="title">언제쯤 예식을<br>계획하고 계신가요?</div>
+      <div class="sub">희망하시는 시기를 하나 골라 주세요</div>
+      <div class="opts" id="seasonOpts"></div>
+    </section>
+
+    <!-- 3. 예상 하객 수 -->
+    <section class="screen" data-s="guests">
+      <div class="step-no">STEP 03</div>
+      <div class="title">예상 하객 수를<br>알려주세요</div>
+      <div class="sub">대략적인 인원이면 충분해요</div>
+      <div class="grid" id="guestOpts"></div>
+    </section>
+
+    <!-- 4. 문의사항 -->
+    <section class="screen" data-s="memo">
+      <div class="step-no">STEP 04</div>
+      <div class="title">궁금하신 점이<br>있으신가요?</div>
+      <div class="sub">없으시면 건너뛰셔도 괜찮아요</div>
+      <div class="chips" id="chips"></div>
+      <textarea class="memo" id="memo" maxlength="500" placeholder="예) 가든 예식이 우천일 때는 어떻게 진행되나요?"></textarea>
+      <div class="memo-count"><span id="memoN">0</span> / 500</div>
+    </section>
+
+    <!-- 5. 확인 -->
+    <section class="screen" data-s="review">
+      <div class="title">남겨주신 내용을<br>확인해 주세요</div>
+      <div class="sub">고칠 부분은 눌러서 바로 수정할 수 있어요</div>
+      <div class="card" id="reviewCard"></div>
+    </section>
+
+    <!-- 6. 개인정보 동의 -->
+    <section class="screen" data-s="agree">
+      <div class="title">마지막으로<br>개인정보 이용에 동의해 주세요</div>
+      <div class="sub">상담 연락을 드리기 위해서만 사용해요</div>
+      <div class="agree-card">
+        <dl>
+          <dt>수집 항목</dt><dd>성함, 연락처</dd>
+          <dt>이용 목적</dt><dd>상담 예약 확인 및 안내</dd>
+          <dt>보유 기간</dt><dd>수집일로부터 1년</dd>
+        </dl>
+        <div class="agree-note">동의하지 않으실 경우 온라인 상담 예약이 어려우며, 032-743-9010으로 전화 상담을 받으실 수 있습니다.</div>
+      </div>
+      <button type="button" class="agree-check" id="agreeBtn" onclick="F.toggleAgree()">
+        <span class="ok"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.6 2.6L10 3.4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        개인정보 수집 및 이용에 동의합니다
+      </button>
+    </section>
+
+    <!-- 7. 끝 -->
+    <section class="screen" data-s="done">
+      <div class="done">
+        <svg class="mark" viewBox="0 0 84 84"><circle cx="42" cy="42" r="38"/><path d="M27 43 l10 10 l20 -21"/></svg>
+        <div class="ty">Thank you</div>
+        <h2 id="doneTitle"></h2>
+        <div class="msg">순차적으로 남겨주신 연락처로<br>연락드리겠습니다.</div>
+        <div class="next-list" id="nextList"></div>
+        <div class="tagline">Where your love becomes a beautiful memory</div>
+        <div class="credit">DESIGNED BY PAPERTOV</div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="cta" id="cta"><div class="cta-in">
+  <button type="button" class="btn sub-btn" id="ctaSub" style="display:none"></button>
+  <button type="button" class="btn" id="ctaMain">다음</button>
+</div></div>
+
+<div class="sheet-dim" id="sheetDim" onclick="F.sheet(false)"></div>
+<div class="sheet" id="sheet">
+  <h3>동의가 필요해요</h3>
+  <p>상담 연락을 드리려면 성함과 연락처 이용에 동의가 필요해요. 동의하지 않으시면 032-743-9010으로 전화 상담을 받으실 수 있습니다.</p>
+  <div class="btns">
+    <a class="btn sub-btn" href="tel:0327439010" style="display:flex;align-items:center;justify-content:center;text-decoration:none">전화하기</a>
+    <button type="button" class="btn" onclick="F.sheet(false)">돌아가기</button>
+  </div>
+</div>
+
+<div class="busy" id="busy"><div class="dots"><i></i><i></i><i></i></div><p>상담 예약을 접수하고 있어요</p></div>
+
+<script>
+/*
+  네스트호텔 웨딩 상담 예약 — 가안 (페이퍼토브)
+  지금은 시험용이라 접수 내용을 어디에도 보내지 않습니다.
+  실제로 쓸 때는 submit() 안에서 저장(파이어베이스) + 웨딩팀 알림(텔레그램·문자)을 연결합니다.
+*/
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CHECK = '<svg viewBox="0 0 12 12"><path d="M2 6.2l2.6 2.6L10 3.4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const SEASONS = [
+  { v: '2027년 상반기', d: '1월 ~ 6월 웨딩' },
+  { v: '2027년 하반기', d: '7월 ~ 12월 웨딩' },
+  { v: '2028년 상반기', d: '1월 ~ 6월 웨딩' },
+  { v: '2028년 하반기', d: '7월 ~ 12월 웨딩' }
+];
+const GUESTS = ['100인 미만', '100인 ~ 150인', '150인 ~ 200인', '200인 ~ 250인', '250인 ~ 300인', '300인 이상'];
+const CHIPS = ['가든 예식 우천 대비', '바움홀 실내 예식', '식사 구성', '투어 일정', '대관 시간'];
+
+const ORDER = ['hello', 'info', 'season', 'guests', 'memo', 'review', 'agree', 'done'];
+const st = {
+  idx: 0, infoStep: 0,
+  bride: '', groom: '', tel: '',
+  season: '', guests: '', memo: '', agree: false,
+  returnTo: null
+};
+const INFO = [
+  { key: 'bride', label: '신부님 성함', title: '신부님 성함을\n알려주세요', sub: '원활한 상담을 위해 두 분 성함을 함께 받고 있어요', ph: '성함' },
+  { key: 'groom', label: '신랑님 성함', title: '신랑님 성함을\n알려주세요', sub: '', ph: '성함' },
+  { key: 'tel', label: '연락처', title: '연락 받으실 번호를\n남겨주세요', sub: '숫자만 입력해 주세요', ph: '010-0000-0000' }
+];
+
+/* ───────── 화면 전환 ───────── */
+function show(name, dir) {
+  const i = ORDER.indexOf(name);
+  const d = dir || (i >= st.idx ? 'r' : 'l');
+  st.idx = i;
+  document.querySelectorAll('.screen').forEach(s => {
+    const on = s.dataset.s === name;
+    s.classList.remove('on', 'in-r', 'in-l');
+    if (on) { void s.offsetWidth; s.classList.add('on', 'in-' + d); }
+  });
+  $('backBtn').classList.toggle('show', i > 0 && name !== 'done');
+  $('barLogo').classList.toggle('show', name !== 'hello');
+  $('prog').style.width = (name === 'done' ? 100 : Math.round(i / (ORDER.length - 1) * 100)) + '%';
+  window.scrollTo({ top: 0 });
+  ENTER[name] && ENTER[name](d);
+}
+function cta(main, opt) {
+  opt = opt || {};
+  const b = $('ctaMain'), s = $('ctaSub');
+  b.textContent = main; b.onclick = opt.onClick || null; b.disabled = !!opt.disabled;
+  if (opt.sub) { s.style.display = ''; s.textContent = opt.sub; s.onclick = opt.onSub; } else s.style.display = 'none';
+  $('cta').classList.toggle('hide', !!opt.hide);
+}
+/* 확인 화면에서 고치러 갔다면, 고친 뒤 확인 화면으로 돌아옴 */
+function nextFrom(name) {
+  if (st.returnTo) { const r = st.returnTo; st.returnTo = null; show(r, 'r'); return; }
+  show(ORDER[ORDER.indexOf(name) + 1]);
+}
+
+const ENTER = {
+  hello() {
+    // 윤슬
+    const sc = $('scene');
+    sc.querySelectorAll('.glint').forEach(g => g.remove());
+    for (let n = 0; n < 16; n++) {
+      const g = document.createElement('i');
+      g.className = 'glint';
+      g.style.left = (16 + Math.random() * 68) + '%';
+      g.style.top = (60 + Math.random() * 12) + '%';
+      g.style.width = (6 + Math.random() * 14) + 'px';
+      g.style.animationDelay = (1.8 + Math.random() * 3) + 's';
+      g.style.animationDuration = (2.4 + Math.random() * 2) + 's';
+      sc.appendChild(g);
+    }
+    document.querySelectorAll('.hello .steps div').forEach((s, n) => { s.style.animation = `up .6s ${1.85 + n * 0.12}s var(--ease) both`; });
+    cta('상담 예약 시작하기', { onClick: () => show('info') });
+  },
+  info(d) { renderInfo(d === 'r' && st.infoStep === 0); },
+  season() {
+    $('seasonOpts').innerHTML = SEASONS.map((s, n) => `
+      <button type="button" class="opt ${st.season === s.v ? 'sel' : ''}" style="animation-delay:${.12 + n * .07}s" onclick="F.pickSeason(${n}, this)">
+        <span class="ok">${CHECK}</span><span class="tx"><b>${s.v}</b><span>${s.d}</span></span>
+      </button>`).join('');
+    cta('다음', { onClick: () => nextFrom('season'), disabled: !st.season });
+  },
+  guests() {
+    $('guestOpts').innerHTML = GUESTS.map((g, n) => `
+      <button type="button" class="opt ${st.guests === g ? 'sel' : ''}" style="animation-delay:${.1 + n * .05}s" onclick="F.pickGuests(${n}, this)">${g}</button>`).join('');
+    cta('다음', { onClick: () => nextFrom('guests'), disabled: !st.guests });
+  },
+  memo() {
+    $('chips').innerHTML = CHIPS.map((c, n) => `<button type="button" class="chip" style="animation-delay:${.15 + n * .05}s" onclick="F.addChip(${n})">+ ${c}</button>`).join('');
+    $('memo').value = st.memo; $('memoN').textContent = st.memo.length;
+    refreshMemo();
+  },
+  review() {
+    const rows = [
+      ['신부님', st.bride, 'info', 0],
+      ['신랑님', st.groom, 'info', 1],
+      ['연락처', st.tel, 'info', 2],
+      ['희망 시기', st.season + `<small>${(SEASONS.find(s => s.v === st.season) || {}).d || ''}</small>`, 'season'],
+      ['예상 하객', st.guests, 'guests'],
+      ['문의사항', st.memo ? esc(st.memo).replace(/\n/g, '<br>') : '<span style="color:#a3a6a2">없음</span>', 'memo']
+    ];
+    $('reviewCard').innerHTML = rows.map((r, n) => `
+      <div class="row" style="animation-delay:${.1 + n * .06}s" onclick="F.editRow('${r[2]}', ${r[3] == null ? -1 : r[3]})">
+        <span class="k">${r[0]}</span><span class="v">${r[0] === '문의사항' || r[0] === '희망 시기' ? r[1] : esc(r[1])}</span>
+      </div>`).join('');
+    cta('이대로 예약할게요', { onClick: () => show('agree') });
+  },
+  agree() {
+    $('agreeBtn').classList.toggle('sel', st.agree);
+    cta('동의하고 상담 예약하기', { onClick: submit, disabled: !st.agree, sub: '동의 안 함', onSub: () => sheet(true) });
+  },
+  done() { cta('', { hide: true }); }
+};
+
+function back() {
+  const name = ORDER[st.idx];
+  st.returnTo = null;
+  if (name === 'info' && st.infoStep > 0) { st.infoStep--; renderInfo(false, true); return; }
+  if (st.idx > 0) show(ORDER[st.idx - 1], 'l');
+}
+
+/* ───────── 1. 성함·연락처 (한 칸씩 위로 쌓임) ───────── */
+let prevTitle = '';
+function setTitle(elT, elS, t, s) {
+  if (prevTitle === t) return;
+  prevTitle = t;
+  elT.innerHTML = esc(t).replace(/\n/g, '<br>'); elS.textContent = s || '';
+  [elT, elS].forEach(el => { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); });
+}
+function fmtTel(v) {
+  v = v.replace(/\D/g, '').slice(0, 11);
+  if (v.length < 4) return v;
+  if (v.length < 8) return v.slice(0, 3) + '-' + v.slice(3);
+  return v.slice(0, 3) + '-' + v.slice(3, 7) + '-' + v.slice(7);
+}
+const telOk = v => /^01\d-\d{3,4}-\d{4}$/.test(v);
+
+function renderInfo(fresh, goingBack) {
+  const stack = $('infoStack');
+  const step = INFO[st.infoStep];
+  prevTitle = goingBack || fresh ? '' : prevTitle;
+  setTitle($('infoTitle'), $('infoSub'), step.title, step.sub);
+
+  const before = {};
+  stack.querySelectorAll('.field').forEach(f => before[f.dataset.i] = f.getBoundingClientRect().top);
+
+  stack.innerHTML = '';
+  for (let i = st.infoStep; i >= 0; i--) {
+    const it = INFO[i];
+    const f = document.createElement('div');
+    f.className = 'field';
+    f.dataset.i = i;
+    f.innerHTML = `<label>${it.label}</label><input ${it.key === 'tel' ? 'inputmode="numeric" type="tel"' : 'type="text"'} placeholder="${it.ph}" enterkeyhint="next" autocomplete="off">`;
+    const inp = f.querySelector('input');
+    inp.value = st[it.key];
+    inp.addEventListener('focus', () => f.classList.add('focus'));
+    inp.addEventListener('blur', () => f.classList.remove('focus'));
+    inp.addEventListener('input', () => {
+      if (it.key === 'tel') {
+        inp.value = fmtTel(inp.value);
+        st.tel = inp.value;
+        refreshInfo();
+        if (i === st.infoStep && telOk(inp.value) && inp.value.length === 13) {
+          inp.blur(); setTimeout(() => $('ctaMain').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 420 }), 150);
+        }
+      } else { st[it.key] = inp.value.trim(); refreshInfo(); }
+    });
+    inp.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+      e.preventDefault();
+      if (i === st.infoStep) infoNext(); else inp.blur();
+    });
+    stack.appendChild(f);
+    if (i === st.infoStep && !goingBack && !fresh && before[i] === undefined) f.classList.add('new');
+    if (fresh && i === st.infoStep) f.classList.add('new');
+  }
+  stack.querySelectorAll('.field').forEach(f => {
+    const b = before[f.dataset.i];
+    if (b === undefined) return;
+    const dy = b - f.getBoundingClientRect().top;
+    if (!dy) return;
+    f.style.transition = 'none'; f.style.transform = `translateY(${dy}px)`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transition = 'transform .5s var(--ease)'; f.style.transform = ''; }));
+  });
+  const cur = stack.querySelector('.field input');
+  setTimeout(() => { cur.focus({ preventScroll: true }); const n = cur.value.length; try { cur.setSelectionRange(n, n); } catch (e) {} }, fresh ? 420 : 60);
+  refreshInfo();
+}
+function infoValid() {
+  return INFO.slice(0, st.infoStep + 1).every(it => it.key === 'tel' ? telOk(st.tel) : st[it.key].length > 0);
+}
+function refreshInfo() {
+  const last = st.infoStep === INFO.length - 1;
+  cta(last ? '확인' : '다음', { onClick: infoNext, disabled: !infoValid() });
+}
+function infoNext() {
+  if (!infoValid()) {
+    const bad = $('infoStack').querySelector('.field input');
+    bad.classList.add('shake'); setTimeout(() => bad.classList.remove('shake'), 500);
+    return;
+  }
+  if (st.infoStep < INFO.length - 1 && !(st.returnTo && INFO.every(it => it.key === 'tel' ? telOk(st.tel) : st[it.key]))) {
+    st.infoStep++; renderInfo(false); return;
+  }
+  document.activeElement && document.activeElement.blur();
+  nextFrom('info');
+}
+
+/* ───────── 2·3. 고르기 ───────── */
+function pick(container, el) {
+  container.querySelectorAll('.opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function pickSeason(n, el) {
+  st.season = SEASONS[n].v; pick($('seasonOpts'), el);
+  cta('다음', { onClick: () => nextFrom('season') });
+  setTimeout(() => { if (ORDER[st.idx] === 'season') nextFrom('season'); }, 380);
+}
+function pickGuests(n, el) {
+  st.guests = GUESTS[n]; pick($('guestOpts'), el);
+  cta('다음', { onClick: () => nextFrom('guests') });
+  setTimeout(() => { if (ORDER[st.idx] === 'guests') nextFrom('guests'); }, 380);
+}
+
+/* ───────── 4. 문의사항 ───────── */
+function refreshMemo() {
+  if (st.memo.trim()) cta('다음', { onClick: () => nextFrom('memo') });
+  else cta('없어요, 다음', { onClick: () => nextFrom('memo') });
+}
+$('memo').addEventListener('input', e => { st.memo = e.target.value; $('memoN').textContent = st.memo.length; refreshMemo(); });
+function addChip(n) {
+  const t = CHIPS[n] + ' 문의드립니다.';
+  st.memo = st.memo ? (st.memo.replace(/\s+$/, '') + '\n' + t) : t;
+  $('memo').value = st.memo; $('memoN').textContent = st.memo.length; refreshMemo();
+  $('memo').focus({ preventScroll: true });
+}
+
+/* ───────── 5. 확인에서 고치기 ───────── */
+function editRow(screen, infoIdx) {
+  st.returnTo = 'review';
+  if (screen === 'info') { st.infoStep = infoIdx; show('info', 'l'); return; }
+  show(screen, 'l');
+}
+
+/* ───────── 6. 동의 + 접수 ───────── */
+function toggleAgree() {
+  st.agree = !st.agree;
+  $('agreeBtn').classList.toggle('sel', st.agree);
+  $('ctaMain').disabled = !st.agree;
+  if (st.agree) setTimeout(() => $('ctaMain').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 420 }), 120);
+}
+function sheet(on) { $('sheetDim').classList.toggle('on', on); $('sheet').classList.toggle('on', on); }
+
+async function submit() {
+  if (!st.agree) return;
+  const data = {
+    bride: st.bride, groom: st.groom, tel: st.tel,
+    season: st.season, guests: st.guests, memo: st.memo.trim(),
+    agreedAt: new Date().toISOString()
+  };
+  $('busy').classList.add('on');
+  // 가안: 실제 저장·알림 대신 잠깐 기다림
+  console.log('상담 예약 (시험용)', data);
+  await new Promise(r => setTimeout(r, 1400));
+  $('busy').classList.remove('on');
+  showDone();
+}
+function showDone() {
+  $('doneTitle').innerHTML = `${esc(st.bride)} · ${esc(st.groom)}님의<br>상담 예약이 접수되었어요`;
+  const items = [
+    ['tel:0327439010', '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/>', '바로 상담받고 싶으시다면', '032-743-9010 · 웨딩 상담'],
+    ['https://www.instagram.com/nest_hotel_wedding/', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>', '네스트 웨딩 둘러보기', '@nest_hotel_wedding'],
+    ['https://www.nesthotel.co.kr/meet/meeting_main', '<path d="M3 21h18M5 21V10l7-6 7 6v11M10 21v-6h4v6"/>', '가든 · 바움홀 공간 안내', '네스트호텔 홈페이지']
+  ];
+  $('nextList').innerHTML = items.map((it, n) => `
+    <a class="next-item" href="${it[0]}" ${it[0].startsWith('http') ? 'target="_blank" rel="noopener"' : ''} style="animation:up .6s ${1.85 + n * .12}s var(--ease) both">
+      <span class="ni"><svg viewBox="0 0 24 24">${it[1]}</svg></span>
+      <span><b>${it[2]}</b><span>${it[3]}</span></span><span class="arr">›</span>
+    </a>`).join('');
+  show('done');
+}
+
+window.F = { back, pickSeason, pickGuests, addChip, editRow, toggleAgree, sheet };
+show('hello');
+</script>
+</body>
+</html>
