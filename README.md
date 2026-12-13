@@ -1,5 +1,11 @@
 # PAPERTOV 페이퍼토브 — 홈페이지
 
+> 2026-12-13 전체 개편: 첫 화면 3D 구(Three.js)를 없애고, 홈페이지 → 관리 시스템 → 앱 세 겹 구성으로 바꿨습니다.
+> 콘텐츠는 여전히 `assets/js/site-data.js` 하나에서 고칩니다. 각 사례의 `layers`(web/system/app), `demo`(시연 주소),
+> 가격의 `addons`(앱 더하기)·`packages`(업종별 구성), 문의 폼 `contact.needs`(필요한 것)가 새로 생겼습니다.
+> 관리 시스템·앱 화면 그림은 index.html 안에 직접 그려져 있습니다. previews.js/css 는 더 이상 쓰지 않습니다.
+> 아래 '3. WEBSITE SPHERE' 내용은 예전 버전 설명입니다.
+
 빌드 과정 없이 바로 올리는 정적 사이트입니다. 폴더 그대로 GitHub Pages, Netlify 등 어디에 올려도 작동합니다.
 
 ```
