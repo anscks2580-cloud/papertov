@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>SNAP STUDIO l 촬영 계약서</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#FAF8F4">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F8FAFC">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 :root {
-  --cream: #F2EFE8; --cream-dark: #E8E3D8; --ink: #1C1A17; --ink-soft: #5A5650;
-  --warm-white: #FAF8F4; --accent: #9B8E7A; --accent-light: #C4B8A8; --border: rgba(155,142,122,0.25);
+  --cream: #EEF1F5; --cream-dark: #E1E6ED; --ink: #1B2230; --ink-soft: #5A6475;
+  --warm-white: #F8FAFC; --accent: #4A6FA5; --accent-light: #A9BCD3; --border: rgba(74,111,165,0.25);
   --ease: cubic-bezier(.2,.85,.25,1);
 }
 html, body { height: 100%; -webkit-text-size-adjust: 100%; }
@@ -23,7 +23,7 @@ body { background: var(--warm-white); color: var(--ink); font-family: 'Noto Sans
 .bar { position: sticky; top: 0; z-index: 10; background: var(--warm-white); height: 56px; display: flex; align-items: center; padding: 0 12px; gap: 6px; }
 .bar-back { width: 40px; height: 40px; border: none; background: none; font-size: 22px; color: var(--ink); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s; }
 .bar-back.show { opacity: 1; pointer-events: auto; }
-.bar-logo { flex: 1; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 16px; letter-spacing: .32em; padding-left: .32em; color: var(--ink-soft); }
+.bar-logo { flex: 1; text-align: center; font-family: 'Montserrat', serif; font-size: 16px; letter-spacing: .32em; padding-left: .32em; color: var(--ink-soft); }
 .bar-sp { width: 40px; }
 .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--cream-dark); }
 .progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .6s var(--ease); }
@@ -56,26 +56,26 @@ body { background: var(--warm-white); color: var(--ink); font-family: 'Noto Sans
   padding: 8px 0 10px; outline: none; letter-spacing: -0.01em; transition: border-color .25s;
 }
 .field input:focus { border-color: var(--ink); }
-.field input::placeholder { color: #d3ccc0; font-weight: 300; }
+.field input::placeholder { color: #CBD4DF; font-weight: 300; }
 
 /* ── 정보 카드 ── */
-.card { background: #fff; border-radius: 18px; padding: 22px 22px; box-shadow: 0 1px 2px rgba(28,26,23,.04), 0 8px 24px rgba(28,26,23,.05); margin-bottom: 14px; }
-.row { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 11px 0; border-bottom: 1px solid #f1ede6; opacity: 0; }
+.card { background: #fff; border-radius: 18px; padding: 22px 22px; box-shadow: 0 1px 2px rgba(27,34,48,.04), 0 8px 24px rgba(27,34,48,.05); margin-bottom: 14px; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 11px 0; border-bottom: 1px solid #EDF1F6; opacity: 0; }
 .row:last-child { border-bottom: none; }
 .row .k { font-size: 13px; color: var(--accent); white-space: nowrap; }
 .row .v { font-size: 15px; text-align: right; word-break: keep-all; line-height: 1.55; }
 .st { animation: up .5s var(--ease) both; }
 .big-date { font-size: 26px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.3; }
 .big-date small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-soft); margin-top: 6px; letter-spacing: 0; }
-.venue-line { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; padding-top: 18px; border-top: 1px solid #f1ede6; font-size: 16px; line-height: 1.5; }
+.venue-line { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; padding-top: 18px; border-top: 1px solid #EDF1F6; font-size: 16px; line-height: 1.5; }
 .ev-addr { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 4px; line-height: 1.6; word-break: keep-all; }
 .venue-line .ic { font-size: 15px; color: var(--accent); margin-top: 2px; }
 #pkPrice { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; }
 #pkTotalLabel { color: var(--ink); font-size: 14.5px; }
 .pk-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 0 0 12px; font-size: 14.5px; color: var(--ink-soft); }
 .pk-row b { font-weight: 400; color: var(--ink); white-space: nowrap; }
-#pkRows:not(:empty) { padding-bottom: 6px; margin-bottom: 14px; border-bottom: 1px solid #f1ede6; }
-.travel-card { display: none; gap: 14px; align-items: flex-start; background: #fff; border-radius: 18px; padding: 18px 18px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(28,26,23,.04), 0 8px 24px rgba(28,26,23,.05); cursor: pointer; border: 1.5px solid transparent; transition: border-color .3s, background .3s; }
+#pkRows:not(:empty) { padding-bottom: 6px; margin-bottom: 14px; border-bottom: 1px solid #EDF1F6; }
+.travel-card { display: none; gap: 14px; align-items: flex-start; background: #fff; border-radius: 18px; padding: 18px 18px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(27,34,48,.04), 0 8px 24px rgba(27,34,48,.05); cursor: pointer; border: 1.5px solid transparent; transition: border-color .3s, background .3s; }
 .travel-card.show { display: flex; }
 .travel-card .tc-circle { flex: 0 0 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--accent-light); display: flex; align-items: center; justify-content: center; transition: background .3s, border-color .3s; margin-top: 1px; }
 .travel-card .tc-circle svg { width: 14px; height: 14px; stroke: #fff; stroke-width: 2.4; fill: none; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .35s .1s ease; }
@@ -86,7 +86,7 @@ body { background: var(--warm-white); color: var(--ink); font-family: 'Noto Sans
 .travel-card b { display: block; font-size: 15.5px; font-weight: 500; line-height: 1.5; }
 .travel-card .tc-body span { display: block; font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; margin-top: 3px; word-break: keep-all; }
 .travel-card small { display: block; font-size: 12px; color: var(--accent); line-height: 1.7; margin-top: 8px; word-break: keep-all; }
-.pk-name { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 400; line-height: 1.25; margin-bottom: 16px; }
+.pk-name { font-family: 'Montserrat', serif; font-size: 25px; font-weight: 400; line-height: 1.25; margin-bottom: 16px; }
 .pk-list { list-style: none; }
 .pk-list li { position: relative; padding: 7px 0 7px 18px; font-size: 14px; line-height: 1.65; color: var(--ink-soft); word-break: keep-all; opacity: 0; }
 .pk-list li::before { content: ''; position: absolute; left: 2px; top: 16px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-light); }
@@ -100,7 +100,7 @@ body { background: var(--warm-white); color: var(--ink); font-family: 'Noto Sans
 
 /* ── 동의 카드 ── */
 .terms-count { font-size: 13px; color: var(--accent); margin: -22px 0 18px; }
-.tcard { background: #fff; border-radius: 18px; margin-bottom: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(28,26,23,.04), 0 8px 24px rgba(28,26,23,.05); transition: box-shadow .3s; }
+.tcard { background: #fff; border-radius: 18px; margin-bottom: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(27,34,48,.04), 0 8px 24px rgba(27,34,48,.05); transition: box-shadow .3s; }
 .tcard.new { animation: up .5s var(--ease) both; }
 .tcard .th { display: flex; align-items: center; gap: 12px; padding: 16px 18px; cursor: pointer; }
 .tcard .chk { flex: 0 0 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--accent-light); display: flex; align-items: center; justify-content: center; transition: background .3s, border-color .3s; }
@@ -124,19 +124,19 @@ body { background: var(--warm-white); color: var(--ink); font-family: 'Noto Sans
 .who button { flex: 1; height: 50px; border-radius: 14px; border: 1.5px solid var(--cream-dark); background: #fff; font-family: inherit; font-size: 15px; color: var(--ink-soft); cursor: pointer; transition: all .25s; }
 .who button small { font-size: 12px; color: var(--accent); margin-right: 5px; }
 .who button.on { border-color: var(--ink); color: var(--ink); font-weight: 500; }
-.sig-box { position: relative; background: #fff; border-radius: 18px; box-shadow: 0 1px 2px rgba(28,26,23,.04), 0 8px 24px rgba(28,26,23,.05); overflow: hidden; }
+.sig-box { position: relative; background: #fff; border-radius: 18px; box-shadow: 0 1px 2px rgba(27,34,48,.04), 0 8px 24px rgba(27,34,48,.05); overflow: hidden; }
 #sigPad { display: block; width: 100%; height: 220px; touch-action: none; cursor: crosshair; }
-.sig-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; pointer-events: none; color: #cfc7ba; font-size: 14px; transition: opacity .3s; }
+.sig-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; pointer-events: none; color: #C3CDD9; font-size: 14px; transition: opacity .3s; }
 .sig-ph .pen { font-size: 26px; animation: pen 1.8s ease-in-out infinite; }
 @keyframes pen { 0%,100% { transform: translate(0,0) rotate(-8deg); } 50% { transform: translate(14px,-4px) rotate(4deg); } }
-.sig-line { position: absolute; left: 24px; right: 24px; bottom: 46px; border-bottom: 1px dashed #e6e0d6; pointer-events: none; }
+.sig-line { position: absolute; left: 24px; right: 24px; bottom: 46px; border-bottom: 1px dashed #DCE2EA; pointer-events: none; }
 .sig-clear { position: absolute; right: 12px; top: 10px; border: none; background: var(--warm-white); border-radius: 8px; padding: 6px 10px; font-family: inherit; font-size: 12px; color: var(--ink-soft); cursor: pointer; opacity: 0; transition: opacity .3s; }
 .sig-clear.show { opacity: 1; }
 .sig-note { font-size: 12.5px; color: var(--accent); line-height: 1.7; margin-top: 14px; word-break: keep-all; }
 
 /* ── 아래 버튼 ── */
 .cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; pointer-events: none; transition: bottom .1s; }
-.cta-in { max-width: 480px; margin: 0 auto; padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--warm-white) 72%, rgba(250,248,244,0)); display: flex; gap: 8px; pointer-events: auto; }
+.cta-in { max-width: 480px; margin: 0 auto; padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--warm-white) 72%, rgba(248,250,252,0)); display: flex; gap: 8px; pointer-events: auto; }
 .btn { flex: 1; height: 56px; border: none; border-radius: 16px; background: var(--accent); color: #fff; font-family: 'Noto Sans KR', sans-serif; font-size: 16px; font-weight: 500; cursor: pointer; transition: opacity .25s, transform .12s, background .25s; }
 .btn:active { transform: scale(.97); }
 .btn:disabled { opacity: .18; cursor: default; transform: none; }
@@ -146,19 +146,19 @@ body { background: var(--warm-white); color: var(--ink); font-family: 'Noto Sans
 
 /* ── 시작 화면 ── */
 .hello { padding-top: 9vh; text-align: center; }
-.hello .lg { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 300; letter-spacing: .34em; padding-left: .34em; }
+.hello .lg { font-family: 'Montserrat', serif; font-size: 44px; font-weight: 300; letter-spacing: .34em; padding-left: .34em; }
 .hello .lg span { display: inline-block; opacity: 0; animation: up .8s var(--ease) both; }
-.hello .lgs { font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: .34em; color: var(--accent); text-transform: uppercase; margin-top: 8px; opacity: 0; animation: up .8s .55s var(--ease) both; }
+.hello .lgs { font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: .34em; color: var(--accent); text-transform: uppercase; margin-top: 8px; opacity: 0; animation: up .8s .55s var(--ease) both; }
 .hello .ln { width: 1px; height: 0; background: var(--accent-light); margin: 30px auto; animation: grow .8s .8s var(--ease) forwards; }
 @keyframes grow { to { height: 42px; } }
 .hello h1 { font-size: 23px; font-weight: 500; line-height: 1.5; letter-spacing: -0.03em; opacity: 0; animation: up .7s 1.1s var(--ease) both; word-break: keep-all; }
 .hello p { font-size: 14px; color: var(--ink-soft); line-height: 1.8; margin-top: 12px; opacity: 0; animation: up .7s 1.3s var(--ease) both; }
 .hello .steps { display: inline-flex; flex-direction: column; gap: 10px; text-align: left; margin-top: 34px; }
 .hello .steps div { font-size: 14px; color: var(--ink-soft); display: flex; gap: 12px; align-items: center; opacity: 0; }
-.hello .steps b { width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(28,26,23,.08); font-family: 'Jost'; font-weight: 400; font-size: 11px; display: flex; align-items: center; justify-content: center; color: var(--ink); }
+.hello .steps b { width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(27,34,48,.08); font-family: 'Montserrat'; font-weight: 400; font-size: 11px; display: flex; align-items: center; justify-content: center; color: var(--ink); }
 
 /* ── 다른 내용 안내 (아래에서 올라오는 창) ── */
-.sheet-dim { position: fixed; inset: 0; background: rgba(28,26,23,.35); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.sheet-dim { position: fixed; inset: 0; background: rgba(27,34,48,.35); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .3s; }
 .sheet-dim.on { opacity: 1; pointer-events: auto; }
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; max-width: 480px; margin: 0 auto; background: #fff; border-radius: 24px 24px 0 0; padding: 30px 24px calc(20px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .45s var(--ease); }
 .sheet.on { transform: none; }
@@ -182,10 +182,10 @@ body { background: var(--warm-white); color: var(--ink); font-family: 'Noto Sans
 .done .mark circle { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 240; stroke-dashoffset: 240; animation: draw .9s .15s var(--ease) forwards; }
 .done .mark path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw .5s .9s ease forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-.done .ty { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-style: italic; font-weight: 300; opacity: 0; animation: up .8s 1.2s var(--ease) both; }
+.done .ty { font-family: 'Montserrat', serif; font-size: 40px;  font-weight: 300; opacity: 0; animation: up .8s 1.2s var(--ease) both; }
 .done h2 { font-size: 22px; font-weight: 500; line-height: 1.5; letter-spacing: -0.03em; margin-top: 10px; opacity: 0; animation: up .7s 1.45s var(--ease) both; word-break: keep-all; }
 .next-list { text-align: left; margin: 36px 0 0; }
-.next-item { display: flex; gap: 14px; align-items: flex-start; background: #fff; border-radius: 18px; padding: 18px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(28,26,23,.04), 0 8px 24px rgba(28,26,23,.05); opacity: 0; }
+.next-item { display: flex; gap: 14px; align-items: flex-start; background: #fff; border-radius: 18px; padding: 18px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(27,34,48,.04), 0 8px 24px rgba(27,34,48,.05); opacity: 0; }
 .next-item .ni { flex: 0 0 38px; height: 38px; border-radius: 12px; background: var(--warm-white); display: flex; align-items: center; justify-content: center; font-size: 18px; }
 .next-item b { display: block; font-size: 15px; font-weight: 500; margin-bottom: 3px; }
 .next-item span { font-size: 13px; color: var(--ink-soft); line-height: 1.65; word-break: keep-all; }
@@ -199,39 +199,39 @@ body { background: var(--warm-white); color: var(--ink); font-family: 'Noto Sans
 .acct-copy { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0 6px; background: var(--warm-white); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
 .acct-copy .num { font-size: 13.5px; color: var(--ink); line-height: 1.5; }
 .acct-copy .cp { flex: 0 0 auto; border: none; background: var(--accent); color: #fff; border-radius: 8px; padding: 6px 11px; font-family: inherit; font-size: 12px; cursor: pointer; }
-.done-img { width: 100%; display: block; margin-top: 14px; border-radius: 10px; box-shadow: 0 2px 18px rgba(28,26,23,.08); background: #fff; }
-.petal { position: fixed; top: -20px; z-index: 5; pointer-events: none; width: 9px; height: 12px; border-radius: 60% 60% 50% 50%; background: #fff; box-shadow: 0 0 0 1px rgba(155,142,122,.15); animation: fall linear forwards; }
+.done-img { width: 100%; display: block; margin-top: 14px; border-radius: 10px; box-shadow: 0 2px 18px rgba(27,34,48,.08); background: #fff; }
+.petal { position: fixed; top: -20px; z-index: 5; pointer-events: none; width: 9px; height: 12px; border-radius: 60% 60% 50% 50%; background: #fff; box-shadow: 0 0 0 1px rgba(74,111,165,.15); animation: fall linear forwards; }
 @keyframes fall { to { transform: translate(var(--dx), 105vh) rotate(var(--r)); opacity: .2; } }
 
 .state { text-align: center; padding: 18vh 10px 0; font-size: 15px; line-height: 1.9; color: var(--ink-soft); word-break: keep-all; }
-.demo-badge { position: fixed; top: 10px; right: 10px; z-index: 70; background: #b0533c; color: #fff; font-size: 11px; padding: 3px 9px; border-radius: 20px; }
+.demo-badge { position: fixed; top: 10px; right: 10px; z-index: 70; background: #B0473C; color: #fff; font-size: 11px; padding: 3px 9px; border-radius: 20px; }
 
 /* ── 계약서 종이 (이미지로 저장되는 원본, 화면 밖) ── */
 .capture-area { position: fixed; left: -9999px; top: 0; z-index: -1; }
-#contractPaper { width: 595px; min-height: 842px; background: #ffffff; padding: 60px 56px; font-family: 'Noto Sans KR', sans-serif; font-size: 12px; color: #1C1A17; position: relative; font-weight: 300; }
-.cp-badge { position: absolute; top: 60px; right: 56px; background: #6B5B4E; color: #fff; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; padding: 5px 10px; }
-.cp-title { font-size: 22px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 36px; color: #1C1A17; }
-.cp-client-block { border-left: 3px solid #9B8E7A; padding-left: 16px; margin-bottom: 28px; }
-.cp-field-row { display: flex; align-items: baseline; padding: 9px 0; border-bottom: 0.5px solid #E0DBD3; }
+#contractPaper { width: 595px; min-height: 842px; background: #ffffff; padding: 60px 56px; font-family: 'Noto Sans KR', sans-serif; font-size: 12px; color: #1B2230; position: relative; font-weight: 300; }
+.cp-badge { position: absolute; top: 60px; right: 56px; background: #4E5A6B; color: #fff; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; padding: 5px 10px; }
+.cp-title { font-size: 22px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 36px; color: #1B2230; }
+.cp-client-block { border-left: 3px solid #4A6FA5; padding-left: 16px; margin-bottom: 28px; }
+.cp-field-row { display: flex; align-items: baseline; padding: 9px 0; border-bottom: 0.5px solid #D5DCE6; }
 .cp-field-row:last-child { border-bottom: none; }
-.cp-field-label { width: 80px; flex-shrink: 0; font-size: 11px; font-weight: 400; color: #5A5650; letter-spacing: 0.03em; }
-.cp-field-value { font-size: 12px; font-weight: 300; color: #1C1A17; flex: 1; word-break: break-all; }
-.cp-event-block { border-left: 3px solid #6B5B4E; padding-left: 16px; margin-bottom: 28px; }
-.cp-special-block { border-left: 3px solid #9B8E7A; padding-left: 16px; margin-bottom: 40px; min-height: 80px; }
-.cp-special-label { font-size: 11px; font-weight: 400; color: #5A5650; margin-bottom: 10px; letter-spacing: 0.03em; }
-.cp-special-content { font-size: 12px; color: #1C1A17; line-height: 1.9; white-space: pre-wrap; word-break: break-all; }
+.cp-field-label { width: 80px; flex-shrink: 0; font-size: 11px; font-weight: 400; color: #5A6475; letter-spacing: 0.03em; }
+.cp-field-value { font-size: 12px; font-weight: 300; color: #1B2230; flex: 1; word-break: break-all; }
+.cp-event-block { border-left: 3px solid #4E5A6B; padding-left: 16px; margin-bottom: 28px; }
+.cp-special-block { border-left: 3px solid #4A6FA5; padding-left: 16px; margin-bottom: 40px; min-height: 80px; }
+.cp-special-label { font-size: 11px; font-weight: 400; color: #5A6475; margin-bottom: 10px; letter-spacing: 0.03em; }
+.cp-special-content { font-size: 12px; color: #1B2230; line-height: 1.9; white-space: pre-wrap; word-break: break-all; }
 .cp-special-para { margin-bottom: 8px; }
 .cp-special-para:last-child { margin-bottom: 0; }
-.cp-agree-line { text-align: center; font-size: 11px; color: #5A5650; letter-spacing: 0.02em; margin: -16px 0 18px; }
-.cp-date-row { text-align: center; font-size: 13px; color: #1C1A17; letter-spacing: 0.12em; margin-bottom: 40px; }
+.cp-agree-line { text-align: center; font-size: 11px; color: #5A6475; letter-spacing: 0.02em; margin: -16px 0 18px; }
+.cp-date-row { text-align: center; font-size: 13px; color: #1B2230; letter-spacing: 0.12em; margin-bottom: 40px; }
 .cp-sig-row { display: flex; gap: 32px; }
-.cp-sig-box { flex: 1; border: 0.5px solid #E0DBD3; padding: 20px; }
-.cp-sig-title { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 16px; color: #1C1A17; }
-.cp-sig-line { font-size: 11px; color: #5A5650; line-height: 2.2; letter-spacing: 0.02em; }
-.cp-sig-line span { display: inline; color: #1C1A17; font-weight: 400; }
-.cp-sig-mark { text-align: right; font-size: 11px; color: #1C1A17; margin-top: 10px; letter-spacing: 0.04em; }
+.cp-sig-box { flex: 1; border: 0.5px solid #D5DCE6; padding: 20px; }
+.cp-sig-title { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 16px; color: #1B2230; }
+.cp-sig-line { font-size: 11px; color: #5A6475; line-height: 2.2; letter-spacing: 0.02em; }
+.cp-sig-line span { display: inline; color: #1B2230; font-weight: 400; }
+.cp-sig-mark { text-align: right; font-size: 11px; color: #1B2230; margin-top: 10px; letter-spacing: 0.04em; }
 .cp-sig-img { display: block; margin: 6px 0 0 auto; height: 52px; max-width: 100%; }
-.cp-esign { text-align: right; font-size: 9.5px; color: #9B8E7A; margin-top: 4px; letter-spacing: 0.02em; }
+.cp-esign { text-align: right; font-size: 9.5px; color: #4A6FA5; margin-top: 4px; letter-spacing: 0.02em; }
 
 /* 끝 화면: 휴대폰 한 화면에 다 보이게 */
 .done { padding-top: 1vh; }
@@ -339,7 +339,7 @@ a.next-item.sv-go:active { transform: scale(.98); }
         <div class="sig-ph" id="sigPh"><span class="pen">✍︎</span>여기에 손가락으로 서명해 주세요</div>
         <button type="button" class="sig-clear" id="sigClear" onclick="F.clearSig()">다시 쓰기</button>
       </div>
-      <div class="sig-note" id="err" style="color:#b0533c"></div>
+      <div class="sig-note" id="err" style="color:#B0473C"></div>
     </section>
 
     <!-- 6. 끝 -->
@@ -437,17 +437,17 @@ const pad2 = n => String(n).padStart(2, '0');
 const DEMO_VIEW = {
   name: '', tel: '',
   dateText: '2027.05.15 (토) 17:30',
-  venue: '더채플앳논현 (라퓨젤홀)',
+  venue: '블룸 웨딩홀 (그랜드홀)',
   address: '서울 강남구 학동로 ○○○ (시험용 주소)',
-  product: 'Signature Snap with Ricoh',
-  option: '- Ricoh High-end Camera 메인 촬영 / 예식 주요 장면 중심 촬영\n- Polaroid Snap 폴라로이드 필름 5장\n- iPhone 서브 촬영\n- 촬영 후 48시간 이내 원본 전체 전달 및 베스트컷 10장 보정 제공\n- Polaroid 추가 (5장 기준) +30,000원',
+  product: 'Premium Snap',
+  option: '- 메인·서브 2인 촬영 / 본식 전 과정 촬영\n- 촬영 후 48시간 이내 원본 전체 전달 / 베스트컷 30장 보정 제공',
   productPrice: '380,000원',
   travelZone: '경기 1권역',
   travelFee: '50,000원',
   price: '430,000원',
   pay: '계약금 100,000원 / 잔금 330,000원 (잔금은 본식 30일 전 정산)',
   account: 'OO은행 000-000000-00 (예금주 홍길동)',
-  special: '1. 계약은 계약금 10만 원 입금 후 확정되며, 잔금은 본식 30일 전에 정산하며, 해당일에 별도 안내합니다. 잔금 결제 이후 현금영수증 발행이 가능합니다.\n\n2. 계약금은 입금일로부터 7일 이내 취소 시 전액 환불되며, 7일이 지나면 환불되지 않습니다. 잔금은 예식 30일 전부터 15일 전까지 취소 시 50%, 14일 전부터 4일 전까지 취소 시 30% 환불되며, 예식 3일 전부터 당일까지는 환불되지 않습니다.\n\n3. SNAP STUDIO의 일방적인 취소 또는 노쇼 발생 시 지불 금액의 2배를 보상하며, SNAP STUDIO의 귀책으로 원본이 손상되거나 전달이 불가능한 경우 전액 환불합니다.\n\n4. 촬영본은 전달일 기준 7일 후 별도 안내 없이 삭제되며, 기간 내 다운로드하지 못해 발생하는 문제는 책임지지 않습니다.\n\n5. 메인 스냅 업체 측의 사전 동의는 필수이며, 사전 협의가 어려운 경우 촬영 진행이 불가합니다.\n\n6. 아이폰 촬영 특성상 약간의 노이즈, 흔들림, 빛 번짐 등이 발생할 수 있습니다. 단순 변심, 결과물에 대한 주관적인 만족도, 예식장 환경 및 현장 상황으로 인한 사항은 환불 및 보상 대상에 포함되지 않습니다.\n\n7. 촬영본의 저작권은 SNAP STUDIO에 있으며, 얼굴 식별이 어렵거나 뒷모습 위주의 일부 사진은 포트폴리오 및 마케팅 용도로 사용될 수 있습니다.',
+  special: '1. 계약은 계약금 10만 원 입금 후 확정되며, 잔금은 본식 30일 전에 정산하며, 해당일에 별도 안내합니다. 잔금 결제 이후 현금영수증 발행이 가능합니다.\n\n2. 계약금은 입금일로부터 7일 이내 취소 시 전액 환불되며, 7일이 지나면 환불되지 않습니다. 잔금은 예식 30일 전부터 15일 전까지 취소 시 50%, 14일 전부터 4일 전까지 취소 시 30% 환불되며, 예식 3일 전부터 당일까지는 환불되지 않습니다.\n\n3. SNAP STUDIO의 일방적인 취소 또는 노쇼 발생 시 지불 금액의 2배를 보상하며, SNAP STUDIO의 귀책으로 원본이 손상되거나 전달이 불가능한 경우 전액 환불합니다.\n\n4. 촬영본은 전달일 기준 7일 후 별도 안내 없이 삭제되며, 기간 내 다운로드하지 못해 발생하는 문제는 책임지지 않습니다.\n\n5. 예식장 규정에 따라 촬영 위치와 동선이 제한될 수 있으며, 이로 인한 사항은 사전에 안내드립니다.\n\n6. 현장 조명과 환경에 따라 약간의 노이즈, 흔들림, 빛 번짐 등이 발생할 수 있습니다. 단순 변심, 결과물에 대한 주관적인 만족도, 예식장 환경 및 현장 상황으로 인한 사항은 환불 및 보상 대상에 포함되지 않습니다.\n\n7. 촬영본의 저작권은 SNAP STUDIO에 있으며, 얼굴 식별이 어렵거나 뒷모습 위주의 일부 사진은 포트폴리오 및 마케팅 용도로 사용될 수 있습니다.',
   contractDateText: '2026년 12월 07일'
 };
 
@@ -456,10 +456,10 @@ function termTitle(t) {
   const rules = [
     [/계약금.*입금 후 확정|잔금은.*정산/, '계약금 · 잔금 정산'],
     [/환불되지 않/, '환불 기준'],
-    [/2배|노쇼|귀책/, 'SNAP STUDIO 측 취소 시 보상'],
+    [/2배|노쇼|귀책/, '업체 측 취소 시 보상'],
     [/삭제|다운로드/, '촬영본 보관 기간'],
-    [/메인 스냅|사전 동의|사전 협의/, '메인 스냅 업체 사전 동의'],
-    [/노이즈|흔들림|변심/, '아이폰 촬영 특성 · 보상 제외'],
+    [/예식장 규정|촬영 위치/, '예식장 촬영 규정'],
+    [/노이즈|흔들림|변심/, '촬영 환경 특성 · 보상 제외'],
     [/저작권|포트폴리오/, '저작권 · 포트폴리오 활용'],
     [/협찬|초상권/, '협찬 조건 · 초상권 활용 동의']
   ];
@@ -470,9 +470,9 @@ function termTitle(t) {
 /* 출장비 권역별 지역 */
 const TRAVEL_AREAS = {
   '서울': '',
-  '경기 1권역': '부천, 광명, 과천, 안양, 군포, 의왕, 성남, 하남',
-  '경기 2권역': '수원, 용인, 고양, 김포, 시흥, 안산',
-  '경기 3권역': '영종도'
+  '경기 1권역': '서울과 가까운 경기 지역',
+  '경기 2권역': '경기 중거리 지역',
+  '경기 3권역': '경기 외곽 지역'
 };
 function toggleTravel() {
   st.travelOk = !st.travelOk;
@@ -739,14 +739,14 @@ function sizePad() {
   const keep = st.sigDrawn ? pad.toDataURL() : null;
   pad.width = Math.round(r.width * dpr); pad.height = Math.round(r.height * dpr);
   pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  pctx.lineWidth = 2.6; pctx.lineCap = 'round'; pctx.lineJoin = 'round'; pctx.strokeStyle = '#1C1A17';
+  pctx.lineWidth = 2.6; pctx.lineCap = 'round'; pctx.lineJoin = 'round'; pctx.strokeStyle = '#1B2230';
   if (keep) { const img = new Image(); img.onload = () => pctx.drawImage(img, 0, 0, r.width, r.height); img.src = keep; }
 }
 window.addEventListener('resize', () => { if (ORDER[st.idx] === 'sign') sizePad(); });
 const posOf = e => { const r = pad.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
 pad.addEventListener('pointerdown', e => {
   e.preventDefault(); drawing = true; last = posOf(e); pad.setPointerCapture(e.pointerId);
-  pctx.beginPath(); pctx.arc(last.x, last.y, 1.2, 0, Math.PI * 2); pctx.fillStyle = '#1C1A17'; pctx.fill();
+  pctx.beginPath(); pctx.arc(last.x, last.y, 1.2, 0, Math.PI * 2); pctx.fillStyle = '#1B2230'; pctx.fill();
 });
 pad.addEventListener('pointermove', e => {
   if (!drawing) return;
