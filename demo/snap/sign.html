@@ -250,6 +250,35 @@ a.next-item.sv-go em { display: block; margin-top: 8px; font-style: normal; font
 a.next-item.sv-go:active { transform: scale(.98); }
 </style>
 <script src="fake-firebase.js"></script>
+
+<style>
+/* 페이퍼토브 시연판 계약서 모양 */
+#contractPaper { padding: 0 0 48px !important; color: #1B2230; }
+#contractPaper::before { content: ''; display: block; height: 10px; background: #1B2230; }
+#contractPaper .cp-badge { position: static; display: block; background: none; color: #4A6FA5; font-size: 9.5px; font-weight: 500;
+  letter-spacing: .32em; text-align: center; margin: 40px 0 8px; padding: 0; }
+#contractPaper .cp-title { text-align: center; font-size: 24px; font-weight: 600; letter-spacing: .06em; margin: 0 56px 30px;
+  padding-bottom: 18px; border-bottom: 3px double #1B2230; color: #1B2230; }
+#contractPaper .cp-client-block, #contractPaper .cp-event-block, #contractPaper .cp-special-block {
+  border-left: none; padding-left: 0; margin: 0 56px 26px; min-height: 0; }
+#contractPaper .cp-client-block::before, #contractPaper .cp-event-block::before, #contractPaper .cp-special-block::before {
+  display: block; font-size: 11px; font-weight: 600; color: #1B2230; letter-spacing: .08em; margin-bottom: 8px; }
+#contractPaper .cp-client-block::before { content: '01   계약자 정보'; }
+#contractPaper .cp-event-block::before { content: '02   촬영 정보'; }
+#contractPaper .cp-special-block::before { content: '03   특약사항'; }
+#contractPaper .cp-field-row { align-items: stretch; padding: 0; border: 1px solid #D5DCE6; border-bottom: none; }
+#contractPaper .cp-field-row:last-child { border-bottom: 1px solid #D5DCE6; }
+#contractPaper .cp-field-label { width: 96px; padding: 9px 12px; background: #EEF1F5; color: #465163; font-weight: 500; font-size: 10.5px; }
+#contractPaper .cp-field-value { padding: 9px 14px; font-size: 11.5px; }
+#contractPaper .cp-special-label { display: none; }
+#contractPaper .cp-special-content { background: #F8FAFC; border: 1px solid #D5DCE6; padding: 16px 18px; font-size: 11px; line-height: 1.85; }
+#contractPaper .cp-agree-line { margin: 0 56px 14px; padding: 12px; border: 1px solid #1B2230; font-size: 11px; color: #1B2230; }
+#contractPaper .cp-date-row { margin: 0 56px 26px; font-size: 13px; letter-spacing: .2em; }
+#contractPaper .cp-sig-row { margin: 0 56px; gap: 16px; }
+#contractPaper .cp-sig-box { border: 1px solid #D5DCE6; border-top: 3px solid #1B2230; padding: 16px 18px; }
+#contractPaper .cp-sig-title { font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #1B2230; }
+#contractPaper .cp-sig-line { color: #5A6475; }
+</style>
 </head>
 <body>
 
@@ -379,8 +408,8 @@ a.next-item.sv-go:active { transform: scale(.98); }
 <!-- 이미지로 찍을 계약서 원본 (화면 밖) -->
 <div class="capture-area">
   <div id="contractPaper">
-    <div class="cp-badge">Contract</div>
-    <div class="cp-title">SNAP STUDIO 촬영 계약서</div>
+    <div class="cp-badge">WEDDING SNAP CONTRACT</div>
+    <div class="cp-title">웨딩 스냅 촬영 계약서</div>
     <div class="cp-client-block">
       <div class="cp-field-row"><div class="cp-field-label">신부</div><div class="cp-field-value" id="cp_bride"></div></div>
       <div class="cp-field-row"><div class="cp-field-label">신랑</div><div class="cp-field-value" id="cp_groom"></div></div>
@@ -404,13 +433,13 @@ a.next-item.sv-go:active { transform: scale(.98); }
     <div class="cp-date-row" id="cp_contractDate"></div>
     <div class="cp-sig-row">
       <div class="cp-sig-box">
-        <div class="cp-sig-title">Photographer</div>
+        <div class="cp-sig-title">촬영 업체</div>
         <div class="cp-sig-line">회사명 : <span>스냅 스튜디오</span></div>
-        <div class="cp-sig-line">사업자등록번호 : <span>349-29-02113</span></div>
+        <div class="cp-sig-line">사업자등록번호 : <span>000-00-00000</span></div>
         <div class="cp-sig-line">대표자 : <span>홍길동</span></div>
       </div>
       <div class="cp-sig-box">
-        <div class="cp-sig-title">Client</div>
+        <div class="cp-sig-title">계약자</div>
         <div class="cp-sig-line">성명 : <span id="cp_sig_name" style="min-width:140px; border-bottom:0.5px solid #ccc; display:inline-block;">&nbsp;</span></div>
         <div class="cp-sig-line" style="margin-top:8px;">연락처 : <span id="cp_sig_tel" style="min-width:140px; border-bottom:0.5px solid #ccc; display:inline-block;">&nbsp;</span></div>
         <div id="cp_sig_area"><div class="cp-sig-mark">(인)</div></div>
