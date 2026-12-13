@@ -893,7 +893,7 @@ function showDone(names) {
     `<div class="next-item" style="animation:up .6s 1.9s var(--ease) both"><div class="ni">🤍</div><div style="flex:1;min-width:0"><b>계약금 입금 후 예약이 확정됩니다.</b>` +
       (acct ? `<div class="acct-copy" onclick="F.copyAcct(this.querySelector('.cp'))"><span class="num">${esc(acct).replace(/\s*(\([^)]*\))\s*$/, '<br>$1')}</span><button type="button" class="cp">복사</button></div>` : '') +
       `<span>입금이 확인되면 따로 연락드릴게요.</span></div></div>` +
-    `<a class="next-item sv-go" href="${esc(surveyUrl())}" style="animation:up .6s 2.08s var(--ease) both"><div class="ni">✉︎</div><div style="flex:1;min-width:0"><b>Be SNAP STUDIO Bride &amp; Groom <span style="font-size:10px;font-weight:400;border:1px solid currentColor;border-radius:9px;padding:0 6px;opacity:.7">추가 기능</span></b><span>스냅 스튜디오와 함께할 하루를 위해<br>예식 전, 두 분의 이야기를 들려주세요.</span><em>설문 작성하기 ›</em></div></a>`;
+    `<a class="next-item sv-go" href="${esc(surveyUrl())}" style="animation:up .6s 2.08s var(--ease) both"><div class="ni">✉︎</div><div style="flex:1;min-width:0"><b>Be SNAP STUDIO Bride &amp; Groom <span style="font-size:10px;font-weight:600;background:#E07A1F;color:#fff;border-radius:9px;padding:1px 7px">추가 기능</span></b><span>스냅 스튜디오와 함께할 하루를 위해<br>예식 전, 두 분의 이야기를 들려주세요.</span><em>설문 작성하기 ›</em></div></a>`;
   $('doneImgBox').classList.remove('on'); $('viewBtn').classList.remove('on');
   if (st.image) { $('doneImg').src = st.image; $('viewBtn').style.display = ''; }
   else $('viewBtn').style.display = 'none';
