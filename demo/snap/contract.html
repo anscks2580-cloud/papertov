@@ -1847,7 +1847,7 @@ body{padding-bottom:44px}
         <button type="button" class="chip-btn" data-filter="signwait">동의 대기</button>
         <button type="button" class="chip-btn" data-filter="signed">고객 동의</button>
         <button type="button" class="chip-btn" data-filter="unpaid">잔금 미수</button>
-        <button type="button" class="chip-btn" data-filter="svwait">설문 미완료</button>
+        <button type="button" class="chip-btn" data-filter="svwait">설문 미완료<span class="pdemo-tag">추가</span></button>
         <button type="button" class="chip-btn" data-filter="deleted">삭제된 계약서</button>
         <input type="text" class="search-input" id="archiveSearch" placeholder="이름 · 홀 검색">
       </div>
@@ -4064,7 +4064,7 @@ function itemHtml(c) {
           ${c.signToken && c.signState === 'waiting' ? '<button type="button" data-act="copyLink">동의 링크 보기</button>' : ''}
           ${c.signToken && c.signState === 'agreed' ? '<button type="button" data-act="pushLinkImg">고객 링크에 반영</button><button type="button" data-act="copyLink">고객 링크 보기</button>' : ''}
           ${surveyOf(c) ? '<button type="button" class="primary" data-act="survey">설문 보기</button>' : ''}
-          ${c.status !== 'fail' ? '<button type="button" data-act="surveyLink">설문 링크</button>' : ''}
+          ${c.status !== 'fail' ? '<button type="button" data-act="surveyLink">설문 링크<span class="pdemo-tag">추가</span></button>' : ''}
           <button type="button" data-act="replaceImg">이미지 교체</button>
           <button type="button" class="danger" data-act="delete">삭제</button>
         </div>
