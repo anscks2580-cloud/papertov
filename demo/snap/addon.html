@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>추가 기능 안내</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #F7F4EE; color: #2E2B27; font-family: 'Noto Sans KR', sans-serif; font-weight: 300; }
+  .box { max-width: 420px; margin: 48px auto; padding: 32px 26px; background: #fff; border: 1px solid #E2DCD0; border-radius: 14px; text-align: center; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 10px; border: 1px solid #2E2B27; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 19px; font-weight: 500; margin: 0 0 14px; }
+  p { font-size: 14px; line-height: 1.8; margin: 0 0 10px; color: #5A5650; }
+  ul { text-align: left; font-size: 13.5px; line-height: 1.9; color: #5A5650; padding-left: 20px; margin: 18px 0; }
+  .price { font-size: 16px; font-weight: 500; margin-top: 22px; padding-top: 18px; border-top: 1px solid #EEE8DC; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="tag">추가 기능</div>
+  <h1 id="t"></h1>
+  <p id="d"></p>
+  <ul id="l"></ul>
+  <p>시연판에서는 설명만 보여 드려요.<br>도입하시면 업체 로고와 디자인에 맞춰 제작해 드립니다.</p>
+  <div class="price">10만원</div>
+</div>
+<script>
+const INFO = {
+  thanks: { t: 'Thank you 카드 자동 제작', d: '이름·날짜·사진만 넣으면 고객에게 보낼 감사 카드 이미지가 완성돼요.',
+    l: ['결혼식용 · 돌잔치용 구분', '기본 디자인 2종 (디자인 추가 1종마다 10만원)', '사진 확대·흑백 전환, 바로 저장'] },
+  vcam: { t: '빈티지캠 영상 변환', d: '고객 휴대폰에서 저장·재생이 안 되는 옛 디지털카메라 영상을 바로 변환해요.',
+    l: ['파일을 올리면 휴대폰 재생용으로 변환', '프로그램 설치 없이 휴대폰·컴퓨터에서 사용'] },
+  wmark: { t: '워터마크 일괄 넣기', d: '휴대폰·카메라 사진의 비율이 달라도 항상 같은 위치·크기로 워터마크를 넣어요.',
+    l: ['여러 장 한꺼번에 처리', '업체 로고 워터마크로 맞춤 제작', '홈페이지 갤러리용 크기로 자동 저장'] }
+};
+const f = new URLSearchParams(location.search).get('f');
+const x = INFO[f] || INFO.thanks;
+document.getElementById('t').textContent = x.t;
+document.getElementById('d').textContent = x.d;
+document.getElementById('l').innerHTML = x.l.map(s => '<li>' + s + '</li>').join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>웨딩 스냅 계약 관리 시스템 시연 | PAPERTOV</title>
+<meta name="description" content="웨딩 스냅 업체용 홈페이지·계약 관리 시스템을 직접 체험해 보세요.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="fake-firebase.js"></script>
+<style>
+  :root { --ink: #121212; --sub: #6B6A66; --line: #E7E5DF; --soft: #F4F3EF; }
+  * { box-sizing: border-box; }
+  body { word-break: keep-all; margin: 0; background: #fff; color: var(--ink); font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 300; line-height: 1.7; }
+  a { color: inherit; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .logo { font-family: 'Archivo', sans-serif; font-weight: 600; letter-spacing: .18em; font-size: 15px; text-decoration: none; }
+  .top span { font-size: 12px; color: var(--sub); }
+  main { max-width: 960px; margin: 0 auto; padding: 56px 22px 80px; }
+  .eyebrow { font-family: 'Archivo', sans-serif; font-size: 12px; letter-spacing: .2em; color: var(--sub); }
+  h1 { font-size: clamp(26px, 4.6vw, 40px); font-weight: 500; line-height: 1.35; margin: 10px 0 16px; letter-spacing: -.01em; }
+  .lead { font-size: 16px; color: #3C3B38; max-width: 640px; }
+  .notice { margin-top: 22px; padding: 14px 16px; background: var(--soft); border-radius: 10px; font-size: 13.5px; color: #3C3B38; }
+  h2 { font-size: 20px; font-weight: 500; margin: 64px 0 18px; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .plan { border: 1px solid var(--line); border-radius: 14px; padding: 24px 22px; display: flex; flex-direction: column; }
+  .plan .k { font-family: 'Archivo', sans-serif; font-size: 13px; letter-spacing: .14em; color: var(--sub); }
+  .plan h3 { font-size: 18px; font-weight: 500; margin: 6px 0 8px; }
+  .plan p { font-size: 14px; color: #3C3B38; margin: 0 0 14px; flex: 1; }
+  .plan .price { font-size: 14px; margin-bottom: 16px; }
+  .plan .price b { font-size: 18px; font-weight: 600; }
+  .btn { display: block; text-align: center; padding: 12px 16px; border-radius: 30px; border: 1px solid var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .btn.fill { background: var(--ink); color: #fff; }
+  .btn + .btn { margin-top: 8px; }
+  .install { font-size: 12.5px; color: var(--sub); margin-top: 12px; line-height: 1.7; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ol.steps li { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; font-size: 14.5px; }
+  ol.steps li::before { content: counter(s, decimal-leading-zero); font-family: 'Archivo', sans-serif; font-weight: 600; color: var(--sub); min-width: 26px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 500; font-size: 13px; color: var(--sub); }
+  td.p { white-space: nowrap; text-align: right; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 10px; margin-left: 6px; vertical-align: 1px; }
+  .tag.base { background: var(--ink); color: #fff; }
+  .tag.add { border: 1px solid var(--ink); }
+  .reset { margin-top: 18px; background: none; border: 1px solid var(--line); border-radius: 20px; padding: 8px 16px; font: inherit; font-size: 13px; cursor: pointer; }
+  .contact { margin-top: 64px; padding: 28px 24px; background: var(--ink); color: #fff; border-radius: 16px; }
+  .contact .k { font-family: 'Archivo', sans-serif; font-size: 12px; letter-spacing: .2em; opacity: .6; }
+  .contact p { margin: 8px 0 0; font-size: 15px; }
+  .contact a { color: #fff; }
+  @media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="../../">PAPERTOV</a><span>웨딩 스냅 업체 시연</span></div>
+
+<main>
+  <div class="eyebrow">WEDDING SNAP SYSTEM · DEMO</div>
+  <h1>계약서 작성부터 서명, 예식 달력까지<br>직접 눌러 보세요</h1>
+  <p class="lead">실제 운영 중인 웨딩 스냅 업체가 매일 쓰는 홈페이지·계약 관리 시스템을 예시 업체 'SNAP STUDIO'로 옮겨 두었어요. 상품을 하나씩 골라 체험해 보세요.</p>
+  <div class="notice">시연판은 서버 대신 <b>지금 쓰는 기기 안에만</b> 저장돼요. 입력한 내용은 다른 사람에게 보이지 않고, 아래 초기화 버튼으로 언제든 처음 상태로 돌릴 수 있어요.</div>
+
+  <h2>상품별 시연</h2>
+  <div class="plans">
+    <div class="plan">
+      <div class="k">A</div>
+      <h3>계약 시스템 단독</h3>
+      <p>지금 쓰는 홈페이지는 그대로 두고, 계약서 작성·서명·보관함·달력만 따로 씁니다.</p>
+      <div class="price">제작 <b>69만원</b> · 월 5만원</div>
+      <a class="btn fill" href="contract.html">계약 시스템 열기</a>
+    </div>
+    <div class="plan">
+      <div class="k">B</div>
+      <h3>홈페이지형</h3>
+      <p>업체 홈페이지와 계약 시스템을 함께 만듭니다. 홈페이지 맨 아래 '관리자'로 계약 시스템에 들어가요.</p>
+      <div class="price">제작 <b>119만원</b> · 월 7만원</div>
+      <a class="btn fill" href="home.html">예시 홈페이지 열기</a>
+    </div>
+    <div class="plan">
+      <div class="k">C</div>
+      <h3>앱 포함형</h3>
+      <p>B안에 업체 전용 관리자 앱을 더합니다. 앱스토어 없이 휴대폰 홈 화면에 설치하고, 열면 예식 달력부터 보여요.</p>
+      <div class="price">제작 <b>149만원</b> · 월 10만원</div>
+      <a class="btn fill" href="contract.html?app=1">앱 화면 열기</a>
+      <div class="install">
+        <b>아이폰</b> 앱 화면을 연 뒤 사파리 아래 공유 버튼 → '홈 화면에 추가'<br>
+        <b>안드로이드</b> 크롬 오른쪽 위 메뉴 → '홈 화면에 추가'
+      </div>
+    </div>
+  </div>
+  <p class="install" style="margin-top:14px">업체 명의로 앱스토어에 정식 출시하는 D안(C안 + 100만원, 월 20만원)도 있어요.</p>
+
+  <h2>이 순서로 체험해 보세요</h2>
+  <ol class="steps">
+    <li>계약 시스템에 아무 숫자나 입력하고 입장해요.</li>
+    <li>'계약서 작성'에서 식장·날짜·상품을 고르고 고객 링크를 만들어요.</li>
+    <li>만들어진 링크를 열어 고객이 되어 봐요. 이름·연락처를 넣고 규정을 확인한 뒤 서명해요.</li>
+    <li>계약 시스템으로 돌아오면 서명된 계약서가 보관함에 들어와 있어요.</li>
+    <li>보관함에서 '계약완'을 누르면 예식 달력에 바로 표시돼요.</li>
+  </ol>
+  <p class="install">아이폰 홈 화면 앱과 사파리는 저장 공간이 서로 달라요. 시연판에서는 앱과 링크가 따로 보이지만, 실제 도입하면 서버로 연결돼 어디서 열어도 같아요.</p>
+
+  <h2>기본 기능과 추가 기능</h2>
+  <table>
+    <tr><th>기능</th><th>내용</th><th style="text-align:right">금액</th></tr>
+    <tr><td>계약서 작성·링크·서명 <span class="tag base">기본</span></td><td>휴대폰으로 작성해 링크로 보내고, 고객이 확인 후 서명</td><td class="p">포함</td></tr>
+    <tr><td>보관함·예식 달력 <span class="tag base">기본</span></td><td>서명된 계약서 자동 저장, 계약완 시 달력 표시, 같은 날짜 중복 알림</td><td class="p">포함</td></tr>
+    <tr><td>잔금 관리 <span class="tag add">추가</span></td><td>잔금·정산일 자동 계산, 받음·미수 표시, 안내 문구 복사</td><td class="p">10만원</td></tr>
+    <tr><td>잔금 자동 알림 <span class="tag add">추가</span></td><td>정산일이 다가온 계약을 매주 메신저로 알림</td><td class="p">10만원</td></tr>
+    <tr><td>예식 전 고객 설문 <span class="tag add">추가</span></td><td>계약서와 같은 화면 방식의 설문, 보관함에서 작성 여부 확인</td><td class="p">10만원</td></tr>
+    <tr><td>Thank you 카드 <span class="tag add">추가</span></td><td>이름·날짜·사진만 넣으면 감사 카드 완성</td><td class="p">10만원</td></tr>
+    <tr><td>워터마크 일괄 넣기 <span class="tag add">추가</span></td><td>사진 비율이 달라도 같은 위치·크기로 워터마크</td><td class="p">10만원</td></tr>
+    <tr><td>빈티지캠 영상 변환 <span class="tag add">추가</span></td><td>저장·재생이 안 되는 옛 디카 영상 변환</td><td class="p">10만원</td></tr>
+    <tr><td>계약 편의 기능 묶음 <span class="tag add">추가</span></td><td>예약 문의 자동 입력, 장소 검색, 출장비·제휴 혜택 반영, 리뷰·메모, 삭제 복구 등</td><td class="p">10만원</td></tr>
+  </table>
+  <p class="install">시연판에는 추가 기능도 함께 들어 있어요. 일곱 가지를 한꺼번에 넣으면 70만원 대신 50만원입니다.</p>
+  <button class="reset" onclick="if(confirm('시연 내용을 지우고 처음 상태로 돌릴까요?')){PDEMO_RESET();location.reload();}">시연 데이터 초기화</button>
+
+  <div class="contact">
+    <div class="k">CONTACT</div>
+    <p>페이퍼토브 - <a href="https://www.papertov.com">www.papertov.com</a></p>
+    <p>담당자 연락처 <a href="tel:01097736479">010-9773-6479</a> · 페이퍼토브 웨딩프로그램 담당 송문찬</p>
+  </div>
+</main>
+</body>
+</html>
