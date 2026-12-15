@@ -44,13 +44,20 @@
 .pill b { font-weight: 700; margin-right: 3px; }
 .pill.lt { color: var(--ink); }
 .pill.done { opacity: .5; text-decoration: line-through; }
+.vt { display: inline-block; font-style: normal; font-size: 10.5px; font-weight: 700; line-height: 1; padding: 2px 5px; border-radius: 4px; background: rgba(255,255,255,.28); margin-right: 4px; vertical-align: 1px; }
+.vt.t { background: #fff; color: #15181D; }
+.vis-tag { white-space: nowrap; display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px; margin-left: 4px; font-weight: 700; vertical-align: 1px; }
+.vis-tag.t { background: #FFF2CC; color: #8A5A00; }
+.vis-tag.a { background: var(--bg); color: var(--sub); }
+.vis-tag.p { background: var(--warn-soft); color: var(--warn); }
+.vis-legend { font-size: 12px; color: var(--sub); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: -4px 0 12px; }
 .more { font-size: 12px; color: var(--sub); padding: 2px 6px; font-weight: 600; }
 @media (max-width: 760px) {
   .cal-hd h1 { font-size: 24px; min-width: 0; }
   .d { min-height: 96px; padding: 3px 2px 5px; }
   .dn { font-size: 12px; padding: 0 5px; }
   .pill { font-size: 10px; padding: 1px 3px; border-radius: 3px; margin-top: 2px; -webkit-line-clamp: 1; }
-  .pill b { display: none; }
+  .pill b, .vt { display: none; }
   .more { font-size: 10px; padding: 0 3px; }
   .wk.head div { font-size: 12px; padding: 8px 0; }
   .main { padding-left: 8px; padding-right: 8px; }
@@ -65,7 +72,7 @@
 .ev .b { flex: 1; min-width: 0; }
 .ev .b b { font-weight: 600; display: block; }
 .ev .b small { color: var(--sub); font-size: 12.5px; display: block; }
-.ro-tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--bg); color: var(--sub); margin-left: 6px; font-weight: 600; vertical-align: 1px; }
+.ro-tag { white-space: nowrap; display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--bg); color: var(--sub); margin-left: 6px; font-weight: 600; vertical-align: 1px; }
 .list-day { font-size: 13.5px; font-weight: 700; margin: 18px 0 4px; color: var(--sub); }
 .list-day:first-child { margin-top: 0; }
 .list-day.today { color: var(--blue); }
@@ -106,6 +113,7 @@
       <div class="views"><button data-v="month" class="on">달력</button><button data-v="list">목록</button></div>
     </div>
     <div class="cats" id="cats"></div>
+    <div class="vis-legend">학원 일정 보이는 곳: <span class="vis-tag t">선생님 달력에도 보임</span><span class="vis-tag a">관리부만</span><span class="vis-tag p">나만 보임</span></div>
 
     <div id="vMonth" class="layout">
       <div class="month"><div class="wk head"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div><div class="wk" id="grid"></div></div>
@@ -205,7 +213,10 @@ const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
 const isSwcCat = c => c === 'swcP' || c === 'swcS' || c === 'swcA';
 const OF_TYPES = ['상담', '회의', '설명회', '행사', '기타'];
 const SC_TYPES = ['휴무', '회의', '상담', '설명회', '시험기간', '행사', '할 일', '기타'];
-const OF_VIS = [['teachers', '선생님까지'], ['admins', '관리자만'], ['private', '나만']];
+const OF_VIS = [['teachers', '관리부 + 선생님 달력'], ['admins', '관리부 달력만'], ['private', '나만 (내 계정에서만)']];
+// 보이는 곳 표시: t 선생님 달력까지 · a 관리부만 · p 나만
+const VIS_TXT = { t: ['선생님 달력에도 보임', '선생님'], a: ['관리부만', '관리부'], p: ['나만 보임', '나만'] };
+const visTag = ev => ev.vis ? `<span class="vis-tag ${ev.vis}">${VIS_TXT[ev.vis][0]}${ev.visNote ? ' · ' + esc(ev.visNote) : ''}</span>` : '';
 const GRADES = ['초4', '초5', '초6', '중1', '중2', '중3', '고1', '고2', '고3', 'N수', '기타'];
 
 let events = [];
@@ -298,7 +309,7 @@ function renderMonth() {
     const k = ymd(d); const list = byDay[k] || [];
     const cls = ['d', d.getMonth() !== m && 'other', d.getDay() === 0 && 'sun', d.getDay() === 6 && 'sat', k === today && 'today', k === selDate && 'sel'].filter(Boolean).join(' ');
     const pills = list.slice(0, max).map(o => { const c = CAT[o.ev.cat] || CATS[0];
-      return `<span class="pill${c.light ? ' lt' : ''}${o.ev.done ? ' done' : ''}" data-id="${esc(o.ev.id)}" data-start="${o.start}" style="background:${c.color}">${o.ev.time && !o.nth ? `<b>${esc(o.ev.time)}</b>` : ''}${o.nth ? '↳ ' : ''}${esc(narrow ? o.ev.title.replace(/^\[[^\]]+\]\s*/, '').replace(/^(상담|회의|설명회|행사) · /, '') : o.ev.title)}</span>`; }).join('');
+      return `<span class="pill${c.light ? ' lt' : ''}${o.ev.done ? ' done' : ''}" data-id="${esc(o.ev.id)}" data-start="${o.start}" style="background:${c.color}">${o.ev.vis && !o.nth ? `<i class="vt ${o.ev.vis === 't' ? 't' : ''}">${VIS_TXT[o.ev.vis][1]}</i>` : ''}${o.ev.time && !o.nth ? `<b>${esc(o.ev.time)}</b>` : ''}${o.nth ? '↳ ' : ''}${esc(narrow ? o.ev.title.replace(/^\[[^\]]+\]\s*/, '').replace(/^(상담|회의|설명회|행사) · /, '') : o.ev.title)}</span>`; }).join('');
     return `<div class="${cls}" data-d="${k}"><span class="dn">${d.getDate()}</span>${pills}${list.length > max ? `<div class="more">+${list.length - max}개 더</div>` : ''}</div>`;
   }).join('');
   $('grid').querySelectorAll('.d').forEach(el => {
@@ -311,7 +322,7 @@ function evLine(o) {
   const c = CAT[o.ev.cat] || CATS[0];
   const time = o.ev.time && !o.nth ? esc(o.ev.time) + (o.ev.timeEnd ? '<br>~' + esc(o.ev.timeEnd) : '') : o.len ? `${o.nth + 1}/${o.len + 1}일` : '종일';
   return `<div class="ev" data-id="${esc(o.ev.id)}" data-start="${o.start}"><span class="bar" style="background:${c.color}"></span><span class="t">${time}</span>
-    <div class="b"><b>${o.ev.done ? '✓ ' : ''}${esc(o.ev.title)}${o.ev.ro ? `<span class="ro-tag">${esc(o.ev.ro)}</span>` : ''}</b><small>${c.label}${o.ev.place ? ' · ' + esc(o.ev.place) : ''}${o.ev.repeat ? ' · ' + ({ weekly: '매주', monthly: '매월', yearly: '매년' })[o.ev.repeat] : ''}</small>${o.ev.memo ? `<small>${esc(o.ev.memo)}</small>` : ''}</div></div>`;
+    <div class="b"><b>${o.ev.done ? '✓ ' : ''}${esc(o.ev.title)}${o.ev.ro ? `<span class="ro-tag">${esc(o.ev.ro)}</span>` : ''}${visTag(o.ev)}</b><small>${c.label}${o.ev.place ? ' · ' + esc(o.ev.place) : ''}${o.ev.repeat ? ' · ' + ({ weekly: '매주', monthly: '매월', yearly: '매년' })[o.ev.repeat] : ''}</small>${o.ev.memo ? `<small>${esc(o.ev.memo)}</small>` : ''}</div></div>`;
 }
 function bindEv(box) { box.querySelectorAll('.ev').forEach(el => el.onclick = () => openEdit(findEv(el.dataset.id), null, el.dataset.start)); }
 function renderSel() {
@@ -355,7 +366,7 @@ seg('scType', 'sctype', SC_TYPES.map(t => [t, t]));
 $('csGrade').innerHTML += GRADES.map(g => `<option>${g}</option>`).join('');
 const radio = n => (document.querySelector(`[name=${n}]:checked`) || {}).value || '';
 const setRadio = (n, v) => document.querySelectorAll(`[name=${n}]`).forEach(r => r.checked = r.value === v);
-document.querySelectorAll('[name=ecat],[name=oftype]').forEach(r => r.addEventListener('change', syncForm));
+document.querySelectorAll('[name=ecat],[name=oftype],[name=ofvis]').forEach(r => r.addEventListener('change', syncForm));
 
 function modeOf() {
   const cat = radio('ecat');
@@ -378,8 +389,15 @@ function syncForm() {
   if (mode === 'ptv') { w.className = 'where'; w.textContent = '페이퍼토브 달력에 저장됩니다.'; }
   else if (!swcUser) { w.className = 'where bad'; w.innerHTML = '학원 일정은 학원 관리부에 저장됩니다. 먼저 <b>학원 관리부 연결</b>을 해 주세요.'; }
   else if (mode === 'office' && cat === 'swcA') { w.className = 'where bad'; w.textContent = '관리부 달력 일정은 평촌관 또는 산본관을 골라야 합니다.'; }
-  else if (mode === 'office') { w.className = 'where swc'; w.textContent = `학원 관리부 달력(${cat === 'swcS' ? '산본관' : '평촌관'})에 저장됩니다. 학원 관리부에도 바로 바뀝니다.`; }
-  else { w.className = 'where swc'; w.textContent = `학원 일정(${cat === 'swcP' ? '평촌관' : cat === 'swcS' ? '산본관' : '두 관 공통'})에 저장됩니다. 학원 관리부와 선생님 달력에도 바로 보입니다.`; }
+  else if (mode === 'office') {
+    const v = radio('ofvis');
+    w.className = 'where swc';
+    w.innerHTML = `학원 관리부 달력(${cat === 'swcS' ? '산본관' : '평촌관'})에 저장됩니다. → ` + (v === 'teachers' ? `<b>관리부 + ${cat === 'swcS' ? '산본관' : '평촌관'} 선생님 달력</b>에 보입니다.` : v === 'private' ? '<b>내 계정에서만</b> 보입니다.' : '<b>관리부 달력에만</b> 보이고, 선생님 달력에는 안 보입니다.');
+  }
+  else {
+    const t = editing && editing.raw && editing.raw.target === 'teachers' ? '지정 선생님' : cat === 'swcP' ? '평촌관 선생님' : cat === 'swcS' ? '산본관 선생님' : '전체 선생님';
+    w.className = 'where swc'; w.innerHTML = `학원 일정(${cat === 'swcP' ? '평촌관' : cat === 'swcS' ? '산본관' : '두 관 공통'})에 저장됩니다. → <b>관리부 + ${t} 달력</b>에 보입니다.`;
+  }
 }
 
 function openEdit(ev, date, occStart) {
@@ -541,7 +559,7 @@ function fromOffice(d, priv) {
     : x.type === '회의' && x.attendees ? '참석 ' + x.attendees : '';
   return {
     id: (priv ? 'swcpv_' : 'swcoc_') + d.id, docId: d.id, src: priv ? 'priv' : 'office', raw: x,
-    ro: priv ? '관리부 · 나만' : '관리부', cat: swcCat(br),
+    ro: '관리부 달력', cat: swcCat(br), vis: priv ? 'p' : x.visibility === 'teachers' ? 't' : 'a',
     title: `[${br.replace('관', '')}] ${x.type && x.type !== '기타' ? x.type + ' · ' : ''}${main}`,
     date: x.date, end: '', time: x.startTime || '', timeEnd: x.endTime || '', repeat: '',
     memo: [sub, x.memo].filter(Boolean).join(' · '), done: !!x.done
@@ -552,7 +570,8 @@ function fromSched(d) {
   let br = x.target === 'branch' ? swcBr(x.branch) : '';
   if (!br && x.target !== 'branch') { const t = (x.title || '') + ' ' + (x.memo || ''); const s = /산본/.test(t), p = /평촌/.test(t); br = s && !p ? '산본관' : p && !s ? '평촌관' : ''; }
   return {
-    id: 'swcse_' + d.id, docId: d.id, src: 'sched', raw: x, ro: '학원 일정', cat: swcCat(br),
+    id: 'swcse_' + d.id, docId: d.id, src: 'sched', raw: x, ro: '학원 일정', cat: swcCat(br), vis: 't',
+    visNote: x.target === 'teachers' ? '지정 선생님' : x.target === 'branch' ? swcBr(x.branch) + ' 선생님' : '전체 선생님',
     title: `${br ? '[' + br.replace('관', '') + '] ' : '[공통] '}${x.title || '학원 일정'}`,
     date: x.start, end: x.end && x.end > x.start ? x.end : '', time: x.time || '', timeEnd: '', repeat: '',
     memo: [x.target === 'teachers' && (x.teacherNames || []).length ? '대상 ' + x.teacherNames.join(', ') : '', x.memo].filter(Boolean).join(' · ')
