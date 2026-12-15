@@ -241,7 +241,8 @@ const PTV_DOC_CSS = `
 let ptvAuth = null, ptvDb = null;
 function ptvInitFirebase() {
   if (ptvDb || !window.firebase) return ptvDb;
-  if (!firebase.apps.length) firebase.initializeApp(PTV_FIREBASE);
+  // 학원 연동 등 이름 붙은 앱이 먼저 있어도, 페이퍼토브 기본 앱은 꼭 만들어 둠
+  if (!firebase.apps.some(a => a.name === '[DEFAULT]')) firebase.initializeApp(PTV_FIREBASE);
   if (firebase.auth) ptvAuth = firebase.auth();
   ptvDb = firebase.firestore();
   try { ptvDb.enablePersistence({ synchronizeTabs: true }).catch(() => {}); } catch (e) {}

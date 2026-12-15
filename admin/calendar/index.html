@@ -160,7 +160,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="/admin/ptv-common.js?v=20261216b"></script>
+<script src="/admin/ptv-common.js?v=20261216c"></script>
 <script>
 const $ = id => document.getElementById(id);
 /* 구분 — 학원은 평촌관 · 산본관을 확실히 나눔 */
@@ -342,6 +342,7 @@ const SWC_FIREBASE = {
   messagingSenderId: "936295436575",
   appId: "1:936295436575:web:d1e201508719850cfbe02a"
 };
+ptvInitFirebase();   // 페이퍼토브 기본 앱 먼저
 const swcApp = firebase.initializeApp(SWC_FIREBASE, 'songmath');
 const swcAuth = swcApp.auth(), swcDb = swcApp.firestore();
 let swcUser = null, swcEvents = [], swcUnsubs = [];
