@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PAPERTOV 계약 관리</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E9ECEF">
+<link rel="icon" href="/assets/img/og/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/og/apple-touch-icon.png">
+<link rel="manifest" href="/admin/manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Hahmlet:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/admin/ptv-admin.css?v=20261216">
+<style>
+/* 요약 */
+.sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+@media (max-width: 860px) { .sum { grid-template-columns: 1fr 1fr; } }
+.sum .card { margin: 0; }
+.sum .k { font-size: 12.5px; color: var(--sub); }
+.sum .v { font-size: 22px; font-weight: 700; margin-top: 4px; font-family: var(--latin); }
+.sum .v small { font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--sub); margin-left: 4px; }
+.todo { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); cursor: pointer; }
+.todo:last-child { border-bottom: none; }
+.todo .when { width: 78px; flex: none; font-size: 12.5px; color: var(--sub); }
+.todo .what { flex: 1; min-width: 0; }
+.todo .what b { font-weight: 600; }
+.todo .what small { display: block; color: var(--sub); font-size: 12.5px; }
+.todo .amt { font-weight: 700; white-space: nowrap; }
+.todo.late .when { color: var(--red); font-weight: 600; }
+
+/* 작성 */
+.prod { display: flex; flex-wrap: wrap; gap: 6px; }
+.prod button { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 7px 13px; font-size: 13.5px; cursor: pointer; }
+.prod button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.lines .ln { display: grid; grid-template-columns: 1fr 150px 34px; gap: 8px; margin-bottom: 8px; }
+.pays .ln { display: grid; grid-template-columns: 110px 140px 1fr 150px 34px; gap: 8px; margin-bottom: 8px; }
+@media (max-width: 760px) { .pays .ln { grid-template-columns: 1fr 1fr; } .pays .ln .x { grid-column: 2; justify-self: end; } }
+.x { width: 34px; height: 42px; border: none; background: none; color: var(--sub); font-size: 18px; cursor: pointer; }
+.total-line { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--bg); border-radius: var(--r); margin-top: 6px; flex-wrap: wrap; gap: 8px; }
+.total-line b { font-size: 18px; }
+.paywarn { color: var(--red); font-size: 12.5px; }
+
+.tgroup { margin-bottom: 14px; }
+.tgroup h4 { margin: 0 0 6px; font-size: 12.5px; color: var(--blue); letter-spacing: .02em; }
+.term { border: 1px solid var(--line-soft); border-radius: var(--r); padding: 10px 12px; margin-bottom: 6px; background: #fff; transition: .15s; }
+.term.off { background: transparent; }
+.term.off .t-body { display: none; }
+.term-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.term-top label { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; flex: 1; min-width: 140px; }
+.term-top input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--blue); }
+.term.off .term-top label { color: var(--sub); font-weight: 500; }
+.tp { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--sub); }
+.tp input, .tp select { width: 74px; height: 34px; border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; text-align: right; background: #fff; }
+.tp input.w { width: 110px; } .tp select { width: auto; text-align: left; }
+.term.off .tp { display: none; }
+.t-body { font-size: 13px; color: var(--sub); margin-top: 6px; line-height: 1.6; }
+.term.custom textarea { width: 100%; margin-top: 6px; min-height: 60px; border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+.term.custom input.lbl { flex: 1; height: 34px; border: 1px solid var(--line); border-radius: 6px; padding: 0 10px; }
+.actions { position: sticky; bottom: 0; background: linear-gradient(transparent, var(--bg) 30%); padding: 22px 0 8px; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+@media (max-width: 760px) { .actions { bottom: 62px; } }
+.editing { background: var(--warn-soft); color: var(--warn); padding: 10px 14px; border-radius: var(--r); font-size: 13.5px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+/* 보관함 */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+.filters button { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+.filters button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.filters input { flex: 1; min-width: 160px; height: 36px; border: 1px solid var(--line); border-radius: 99px; padding: 0 14px; background: #fff; }
+.item { background: var(--paper); border-radius: var(--r-lg); padding: 16px 18px; margin-bottom: 10px; cursor: pointer; border: 1px solid transparent; transition: .15s; }
+.item:hover { border-color: var(--line); }
+.item-top { display: flex; gap: 10px; align-items: flex-start; }
+.item-top .nm { flex: 1; min-width: 0; }
+.item-top .nm b { font-size: 16px; }
+.item-top .nm small { display: block; color: var(--sub); font-size: 12.5px; }
+.paybar { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.pb { font-size: 12px; padding: 4px 10px; border-radius: 6px; background: var(--bg); color: var(--sub); }
+.pb.ok { background: var(--green-soft); color: var(--green); }
+.pb.late { background: var(--red-soft); color: var(--red); }
+
+/* 상세 */
+.dsec { background: var(--paper); border-radius: var(--r-lg); padding: 16px; margin-bottom: 12px; }
+.dsec h4 { margin: 0 0 10px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.kv { display: grid; grid-template-columns: 90px 1fr; gap: 4px 10px; font-size: 14px; }
+.kv dt { color: var(--sub); } .kv dd { margin: 0; }
+.payrow { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); flex-wrap: wrap; }
+.payrow:last-child { border-bottom: none; }
+.payrow .pl { flex: 1; min-width: 140px; }
+.payrow .pl small { display: block; color: var(--sub); font-size: 12px; }
+.sw { position: relative; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
+.sw input { display: none; }
+.sw i { width: 42px; height: 24px; border-radius: 99px; background: var(--line); position: relative; transition: .2s; }
+.sw i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: .2s; }
+.sw input:checked + i { background: var(--green); }
+.sw input:checked + i::after { left: 21px; }
+.months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+@media (max-width: 520px) { .months { grid-template-columns: repeat(4, 1fr); } }
+.mo { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 7px 0; font-size: 12.5px; text-align: center; cursor: pointer; }
+.mo.paid { background: var(--green-soft); border-color: var(--green-soft); color: var(--green); font-weight: 600; }
+.mo.late { border-color: #E8B4AE; color: var(--red); }
+.mo.free { background: var(--bg); color: var(--sub); cursor: default; border-style: dashed; }
+.counter { display: flex; align-items: center; gap: 10px; }
+.counter button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 18px; cursor: pointer; }
+.counter b { font-size: 20px; font-family: var(--latin); min-width: 64px; text-align: center; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px; }
+.ck { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; }
+.ck.done { background: var(--green-soft); border-color: var(--green-soft); color: var(--green); }
+.ck.due { border-color: var(--warn); color: var(--warn); }
+.sig { max-width: 220px; border: 1px solid var(--line-soft); border-radius: 8px; background: #fff; }
+.dbtns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.linkbox { word-break: break-all; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 12px; font-size: 13.5px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<div id="lock"></div>
+<div class="app">
+  <header class="top"><div class="top-in">
+    <a class="icon-btn" href="/admin/" title="관리자 처음으로">←</a>
+    <a class="brand" href="/admin/contract/">PAPERTOV<small>계약 관리</small></a>
+    <div class="top-sp"></div>
+    <nav class="tabs">
+      <button class="tab on" data-p="home">요약</button>
+      <button class="tab" data-p="write">계약서 작성</button>
+      <button class="tab" data-p="list">보관함</button>
+    </nav>
+    <button class="icon-btn" id="setBtn" title="제작사 정보 · 입금 계좌">⚙</button>
+  </div></header>
+
+  <main class="main">
+    <!-- 요약 -->
+    <section class="page on" id="p-home">
+      <div class="page-hd"><div><h1>계약 요약</h1><p id="todayTxt"></p></div>
+        <button class="btn btn-blue" onclick="newContract()">+ 새 계약서</button></div>
+      <div class="sum">
+        <div class="card"><div class="k">받을 돈 (계약 단계)</div><div class="v" id="sUnpaid">0<small>원</small></div></div>
+        <div class="card"><div class="k">이번 달 관리비 미수</div><div class="v" id="sFee">0<small>원</small></div></div>
+        <div class="card"><div class="k">서명 대기</div><div class="v" id="sWait">0<small>건</small></div></div>
+        <div class="card"><div class="k">진행 · 관리 중</div><div class="v" id="sActive">0<small>건</small></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>입금 확인할 것</h2><div id="tPay"></div></div>
+        <div class="card"><h2>다가오는 관리 일정 <span class="hint">(60일)</span></h2><div id="tCare"></div></div>
+      </div>
+    </section>
+
+    <!-- 작성 -->
+    <section class="page" id="p-write">
+      <div class="page-hd"><div><h1>계약서 작성</h1><p>저장하면 보관함에 들어가고, 링크를 만들면 고객이 직접 확인·서명합니다.</p></div></div>
+      <div class="editing" id="editBar" hidden><span id="editTxt"></span><button class="btn btn-sm" onclick="newContract()">새로 쓰기</button></div>
+
+      <div class="card">
+        <h2><span class="n">01</span>상품</h2>
+        <div class="prod" id="prodList"></div>
+        <div class="grid2" style="margin-top:14px">
+          <label class="f"><span>계약 이름 (계약서 제목)</span><input id="fTitle" placeholder="예: 홈페이지 제작·관리 계약서"></label>
+          <label class="f"><span>상품 이름 (계약서에 보이는 이름)</span><input id="fProduct"></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">02</span>고객</h2>
+        <div class="grid2">
+          <label class="f"><span>상호 (업체명) *</span><input id="cCompany"></label>
+          <label class="f"><span>업종</span><input id="cIndustry" placeholder="웨딩 스냅, 학원, 필라테스…"></label>
+          <label class="f"><span>대표자</span><input id="cCeo"></label>
+          <label class="f"><span>담당자</span><input id="cManager"></label>
+          <label class="f"><span>연락처</span><input id="cTel" inputmode="tel" placeholder="010-0000-0000"></label>
+          <label class="f"><span>이메일</span><input id="cEmail" inputmode="email"></label>
+          <label class="f"><span>사업자번호</span><input id="cBiz" inputmode="numeric" placeholder="000-00-00000"></label>
+        </div>
+        <p class="hint" style="margin-top:10px">고객이 서명 화면에서 자기 정보를 고칠 수 있고, 여기 적은 내용과 다르면 보관함에 표시됩니다.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">03</span>작업 범위 · 일정</h2>
+        <label class="f"><span>작업 범위 (한 줄에 하나씩)</span><textarea id="fScope" rows="5"></textarea></label>
+        <div style="margin-top:14px">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px"><b style="font-size:14px">추가 기능</b><button class="btn btn-sm" onclick="addAddon()">+ 추가</button></div>
+          <div class="lines" id="addonList"></div>
+        </div>
+        <div class="grid3" style="margin-top:10px">
+          <label class="f"><span>착수일</span><input type="date" id="sStart"></label>
+          <label class="f"><span>시안 예정일</span><input type="date" id="sDraft"></label>
+          <label class="f"><span>오픈 예정일</span><input type="date" id="sOpen"></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">04</span>금액 · 입금 단계</h2>
+        <div class="grid3">
+          <label class="f"><span>기본 제작 금액</span><input id="fBase" inputmode="numeric"></label>
+          <label class="f"><span>부가세</span><select id="fVat"><option value="excl">부가세 별도</option><option value="incl">부가세 포함</option><option value="none">부가세 없음</option></select></label>
+          <label class="f"><span>할인 (원)</span><input id="fDiscount" inputmode="numeric" placeholder="0"></label>
+        </div>
+        <div class="total-line"><span>총 제작 금액 (추가 기능 포함)</span><b id="fTotal">0원</b></div>
+        <div class="row" style="margin:16px 0 8px;justify-content:space-between">
+          <b style="font-size:14px">입금 단계</b>
+          <div class="row">
+            <button class="btn btn-sm" onclick="splitPays([100])">한 번에</button>
+            <button class="btn btn-sm" onclick="splitPays([50,50])">2회 50·50</button>
+            <button class="btn btn-sm" onclick="splitPays([30,40,30])">3회 30·40·30</button>
+            <button class="btn btn-sm" onclick="addPay()">+ 단계</button>
+          </div>
+        </div>
+        <div class="pays" id="payList"></div>
+        <p class="paywarn" id="payWarn"></p>
+
+        <div class="grid3" style="margin-top:16px">
+          <label class="f"><span>월 관리비 (원)</span><input id="mFee" inputmode="numeric" placeholder="0이면 관리비 없음"></label>
+          <label class="f"><span>매월 결제일</span><select id="mDay"></select></label>
+          <label class="f"><span>관리비 청구 시작 (비우면 자동)</span><input type="date" id="mStart"></label>
+        </div>
+        <p class="hint" style="margin-top:8px">청구 시작을 비우면 「오픈 예정일 + 무료 사용 기간」으로 자동 계산합니다.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">05</span>계약 조건 <span class="hint">켜고 끄고, 숫자를 바꾸면 문장이 바뀝니다</span></h2>
+        <div id="termList"></div>
+        <button class="btn btn-sm" onclick="addCustomTerm()">+ 조건 직접 추가</button>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">06</span>특약 · 메모</h2>
+        <label class="f"><span>특약 사항 (계약서에 보임)</span><textarea id="fSpecial" placeholder="예: 첫 3개월은 무료로 쓰고, 4개월째부터 관리비를 받습니다."></textarea></label>
+        <label class="f" style="margin-top:12px"><span>내부 메모 (고객에게 안 보임)</span><textarea id="fMemo"></textarea></label>
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="previewForm()">계약서 미리 보기</button>
+        <button class="btn btn-ink" onclick="saveContract(false)">보관함에 저장</button>
+        <button class="btn btn-blue" onclick="saveContract(true)">저장 + 서명 링크 만들기</button>
+      </div>
+    </section>
+
+    <!-- 보관함 -->
+    <section class="page" id="p-list">
+      <div class="page-hd"><div><h1>계약서 보관함</h1><p id="listCount"></p></div>
+        <button class="btn btn-blue" onclick="newContract()">+ 새 계약서</button></div>
+      <div class="filters" id="filters"></div>
+      <div id="list"></div>
+    </section>
+  </main>
+</div>
+
+<!-- 상세 -->
+<div class="modal" id="dModal"><div class="sheet">
+  <div class="sheet-hd"><h3 id="dTitle"></h3><button class="icon-btn" onclick="closeM('dModal')">✕</button></div>
+  <div class="sheet-bd" id="dBody"></div>
+</div></div>
+
+<!-- 링크 -->
+<div class="modal" id="lModal"><div class="sheet">
+  <div class="sheet-hd"><h3>고객 서명 링크</h3><button class="icon-btn" onclick="closeM('lModal')">✕</button></div>
+  <div class="sheet-bd">
+    <p id="lTxt"></p>
+    <div class="linkbox" id="lUrl"></div>
+    <div class="dbtns">
+      <button class="btn btn-blue" onclick="ptvCopy(document.getElementById('lMsg').value)">안내 문구와 함께 복사</button>
+      <button class="btn" onclick="ptvCopy(document.getElementById('lUrl').textContent)">링크만 복사</button>
+    </div>
+    <textarea id="lMsg" class="inp" style="margin-top:12px;min-height:120px"></textarea>
+  </div>
+</div></div>
+
+<!-- 설정 -->
+<div class="modal" id="sModal"><div class="sheet">
+  <div class="sheet-hd"><h3>제작사 정보 · 입금 계좌</h3><button class="icon-btn" onclick="closeM('sModal')">✕</button></div>
+  <div class="sheet-bd">
+    <div class="card"><div class="grid2">
+      <label class="f"><span>상호</span><input id="stName"></label>
+      <label class="f"><span>대표</span><input id="stCeo"></label>
+      <label class="f"><span>사업자번호</span><input id="stBiz"></label>
+      <label class="f"><span>연락처</span><input id="stTel"></label>
+      <label class="f"><span>이메일</span><input id="stEmail"></label>
+      <label class="f"><span>입금 계좌 (은행 · 번호 · 예금주)</span><input id="stBank"></label>
+    </div>
+    <p class="hint" style="margin-top:10px">여기 내용이 계약서 「제작사」 칸과 입금 안내 문구에 들어갑니다. 이미 보낸 링크에는 바뀌지 않습니다.</p></div>
+    <div class="dbtns"><button class="btn btn-blue" onclick="saveSettings()">저장</button><button class="btn" onclick="ptvLogout()">로그아웃</button></div>
+  </div>
+</div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/admin/ptv-common.js?v=20261216"></script>
+<script>
+/* ═══════════ 상태 ═══════════ */
+const $ = id => document.getElementById(id);
+const TODAY = ymd(new Date());
+const THIS_MONTH = TODAY.slice(0, 7);
+let contracts = [];          // 보관함
+let settings = { name: '페이퍼토브' };
+let editingId = null;        // 고쳐 쓰는 중인 계약
+let curProd = 'web1';
+let fAddons = [], fPays = [], fTerms = [];
+let listFilter = 'all', listQuery = '';
+
+const STATUS = [
+  ['draft', '작성 중', ''], ['waiting', '서명 대기', 'blue'], ['signed', '서명 완료', 'blue'],
+  ['progress', '제작 중', 'warn'], ['managing', '오픈 · 관리 중', 'green'], ['ended', '종료', '']
+];
+const STATUS_MAP = Object.fromEntries(STATUS.map(s => [s[0], s]));
+
+/* ═══════════ 화면 전환 ═══════════ */
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => go(b.dataset.p));
+function go(p) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  document.querySelectorAll('.page').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
+  window.scrollTo(0, 0);
+  if (p === 'list') renderList();
+  if (p === 'home') renderHome();
+}
+function openM(id) { $(id).classList.add('on'); document.body.style.overflow = 'hidden'; }
+function closeM(id) { $(id).classList.remove('on'); document.body.style.overflow = ''; }
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeM(m.id); }));
+$('setBtn').onclick = () => { fillSettings(); openM('sModal'); };
+
+/* ═══════════ 입력 꾸미기 ═══════════ */
+function moneyInput(el) {
+  el.addEventListener('input', () => {
+    const n = num(el.value); el.value = el.value.trim() === '' ? '' : comma(n);
+    calcTotal();
+  });
+}
+['fBase', 'fDiscount', 'mFee'].forEach(id => moneyInput($(id)));
+$('cTel').addEventListener('input', e => e.target.value = telFmt(e.target.value));
+$('cBiz').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 10); e.target.value = d.length > 5 ? d.slice(0, 3) + '-' + d.slice(3, 5) + '-' + d.slice(5) : d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d; });
+function telFmt(v) { const d = v.replace(/\D/g, '').slice(0, 11); if (d.length < 4) return d; if (d.length < 8) return d.slice(0, 3) + '-' + d.slice(3); return d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4); }
+$('mDay').innerHTML = '<option value="">오픈일과 같은 날</option>' + Array.from({ length: 28 }, (_, i) => `<option value="${i + 1}">${i + 1}일</option>`).join('') + '<option value="말">말일</option>';
+$('sOpen').addEventListener('change', renderTerms);
+
+/* ═══════════ 상품 ═══════════ */
+$('prodList').innerHTML = PTV_PRODUCTS.map(p => `<button data-id="${p.id}">${esc(p.label)}</button>`).join('');
+$('prodList').querySelectorAll('button').forEach(b => b.onclick = () => {
+  const dirty = $('fScope').value.trim() || num($('fBase').value);
+  if (dirty && !confirm('상품 기본값(금액·작업 범위·조건)으로 바꿉니다. 지금 적은 금액·범위·조건은 새 값으로 바뀝니다.')) return;
+  applyProduct(b.dataset.id);
+});
+function applyProduct(id) {
+  const p = PTV_PRODUCTS.find(x => x.id === id) || PTV_PRODUCTS[0];
+  curProd = p.id;
+  $('prodList').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+  $('fProduct').value = p.id === 'custom' ? '' : p.label;
+  if (!$('fTitle').value || $('fTitle').dataset.auto === '1') { $('fTitle').value = p.id.startsWith('web') ? '홈페이지 제작·관리 계약서' : p.id === 'custom' ? '제작·관리 계약서' : '관리 시스템 제작·관리 계약서'; $('fTitle').dataset.auto = '1'; }
+  $('fScope').value = p.scope.join('\n');
+  $('fBase').value = p.price ? comma(p.price) : '';
+  $('mFee').value = p.fee ? comma(p.fee) : '';
+  fTerms = PTV_TERMS.map(t => ({ id: t.id, on: p.terms.includes(t.id), p: {} }));
+  if (!fPays.length) splitPays([30, 40, 30], true);
+  calcTotal(); renderTerms();
+}
+$('fTitle').addEventListener('input', () => $('fTitle').dataset.auto = '0');
+
+/* ═══════════ 추가 기능 ═══════════ */
+function addAddon(a) { fAddons.push(a || { name: '', price: '' }); renderAddons(); }
+function renderAddons() {
+  $('addonList').innerHTML = fAddons.map((a, i) => `<div class="ln">
+    <input class="inp" data-i="${i}" data-k="name" value="${esc(a.name)}" placeholder="기능 이름">
+    <input class="inp" data-i="${i}" data-k="price" value="${a.price === '' ? '' : comma(a.price)}" inputmode="numeric" placeholder="금액">
+    <button class="x" onclick="fAddons.splice(${i},1);renderAddons();calcTotal()">✕</button></div>`).join('') || '<p class="hint">없음</p>';
+  $('addonList').querySelectorAll('input').forEach(el => el.oninput = () => {
+    const a = fAddons[el.dataset.i];
+    if (el.dataset.k === 'price') { a.price = el.value.trim() === '' ? '' : num(el.value); el.value = a.price === '' ? '' : comma(a.price); calcTotal(); }
+    else a.name = el.value;
+  });
+}
+
+/* ═══════════ 금액 · 입금 단계 ═══════════ */
+function totalOf() {
+  return Math.max(0, num($('fBase').value) + fAddons.reduce((s, a) => s + num(a.price), 0) - num($('fDiscount').value));
+}
+function calcTotal() {
+  const t = totalOf();
+  $('fTotal').textContent = won(t);
+  const sum = fPays.reduce((s, p) => s + num(p.amount), 0);
+  $('payWarn').textContent = fPays.length && sum !== t ? `입금 단계 합계 ${won(sum)} — 총 금액과 ${won(Math.abs(t - sum))} 차이가 납니다.` : '';
+}
+const PAY_NAMES = { 1: ['일시금'], 2: ['착수금', '잔금'], 3: ['착수금', '2차 (중도금)', '잔금'] };
+const PAY_CONDS = { 1: ['계약 시'], 2: ['계약 시', '오픈 시'], 3: ['계약 시', '시안 확정 시', '오픈 시'] };
+function splitPays(rates, silent) {
+  const t = totalOf(), n = rates.length;
+  const old = fPays;
+  fPays = rates.map((r, i) => {
+    const amt = i === n - 1 ? t - rates.slice(0, -1).reduce((s, x) => s + Math.round(t * x / 100 / 1000) * 1000, 0) : Math.round(t * r / 100 / 1000) * 1000;
+    const nm = (PAY_NAMES[n] || [])[i] || `${i + 1}차`;
+    const cond = (PAY_CONDS[n] || [])[i] || '';
+    let due = '';
+    if (cond === '계약 시') due = $('sStart').value || TODAY;
+    if (cond === '시안 확정 시') due = $('sDraft').value;
+    if (cond === '오픈 시') due = $('sOpen').value;
+    const prev = old.find(p => p.label === nm);
+    return { label: nm, amount: amt, cond, due, paid: prev ? !!prev.paid : false, paidAt: prev ? prev.paidAt || '' : '' };
+  });
+  renderPays(); calcTotal();
+}
+function addPay() { fPays.push({ label: `${fPays.length + 1}차`, amount: 0, cond: '', due: '', paid: false }); renderPays(); calcTotal(); }
+function renderPays() {
+  $('payList').innerHTML = fPays.map((p, i) => `<div class="ln">
+    <input class="inp" data-i="${i}" data-k="label" value="${esc(p.label)}" placeholder="구분">
+    <input class="inp" data-i="${i}" data-k="amount" value="${comma(p.amount)}" inputmode="numeric" placeholder="금액">
+    <input class="inp" data-i="${i}" data-k="cond" value="${esc(p.cond)}" placeholder="지급 시점 (예: 시안 확정 시)">
+    <input class="inp" type="date" data-i="${i}" data-k="due" value="${esc(p.due)}" title="입금 기한">
+    <button class="x" onclick="fPays.splice(${i},1);renderPays();calcTotal()">✕</button></div>`).join('') || '<p class="hint">입금 단계가 없습니다.</p>';
+  $('payList').querySelectorAll('input').forEach(el => el.oninput = () => {
+    const p = fPays[el.dataset.i];
+    if (el.dataset.k === 'amount') { p.amount = num(el.value); el.value = comma(p.amount); calcTotal(); }
+    else p[el.dataset.k] = el.value;
+  });
+}
+
+/* ═══════════ 계약 조건 ═══════════ */
+function renderTerms() {
+  const groups = {};
+  PTV_TERMS.forEach(t => (groups[t.group] = groups[t.group] || []).push(t));
+  let h = '';
+  Object.keys(groups).forEach(g => {
+    h += `<div class="tgroup"><h4>${g}</h4>`;
+    groups[g].forEach(def => {
+      let st = fTerms.find(x => x.id === def.id);
+      if (!st) { st = { id: def.id, on: false, p: {} }; fTerms.push(st); }
+      const ps = def.params.map(pr => {
+        const v = st.p[pr.k] != null && st.p[pr.k] !== '' ? st.p[pr.k] : pr.def;
+        if (pr.type === 'sel') return `<span class="tp"><select data-t="${def.id}" data-k="${pr.k}">${pr.opts.map(o => `<option${o === v ? ' selected' : ''}>${o}</option>`).join('')}</select></span>`;
+        return `<span class="tp"><input class="${pr.type === 'won' ? 'w' : ''}" data-t="${def.id}" data-k="${pr.k}" data-type="${pr.type}" value="${pr.type === 'won' ? comma(v) : v}" inputmode="numeric">${pr.unit || ''}</span>`;
+      }).join('');
+      h += `<div class="term${st.on ? '' : ' off'}" data-id="${def.id}"><div class="term-top">
+        <label><input type="checkbox" data-on="${def.id}"${st.on ? ' checked' : ''}>${esc(def.label)}</label>${ps}</div>
+        <div class="t-body">${esc(termText(st))}${def.id === 'free' && $('sOpen').value ? ` <b>→ 관리비 청구 ${shortDate(addMonths($('sOpen').value, num(st.p.n || def.params[0].def)))}부터</b>` : ''}</div></div>`;
+    });
+    h += `</div>`;
+  });
+  const customs = fTerms.filter(t => t.custom);
+  if (customs.length) {
+    h += `<div class="tgroup"><h4>직접 추가한 조건</h4>`;
+    fTerms.forEach((t, i) => { if (!t.custom) return;
+      h += `<div class="term custom"><div class="term-top"><input class="lbl" data-ci="${i}" data-k="label" value="${esc(t.label)}" placeholder="조건 이름"><button class="x" onclick="fTerms.splice(${i},1);renderTerms()">✕</button></div>
+      <textarea data-ci="${i}" data-k="text" placeholder="조건 내용">${esc(t.text)}</textarea></div>`;
+    });
+    h += `</div>`;
+  }
+  $('termList').innerHTML = h;
+  $('termList').querySelectorAll('[data-on]').forEach(el => el.onchange = () => { fTerms.find(x => x.id === el.dataset.on).on = el.checked; renderTerms(); });
+  $('termList').querySelectorAll('[data-t]').forEach(el => {
+    const ev = el.tagName === 'SELECT' ? 'change' : 'change';
+    el.addEventListener(ev, () => {
+      const st = fTerms.find(x => x.id === el.dataset.t);
+      st.p[el.dataset.k] = el.tagName === 'SELECT' ? el.value : num(el.value);
+      renderTerms();
+    });
+  });
+  $('termList').querySelectorAll('[data-ci]').forEach(el => el.oninput = () => { fTerms[el.dataset.ci][el.dataset.k] = el.value; });
+}
+function addCustomTerm() { fTerms.push({ custom: true, on: true, label: '', text: '' }); renderTerms(); }
+
+/* ═══════════ 폼 → 데이터 ═══════════ */
+function termParam(terms, id, k) {
+  const t = terms.find(x => x.id === id && x.on); if (!t) return null;
+  const def = PTV_TERM_MAP[id]; const pr = def.params.find(x => x.k === k);
+  return t.p && t.p[k] != null && t.p[k] !== '' ? t.p[k] : pr.def;
+}
+function readForm() {
+  const terms = fTerms.filter(t => t.on && (!t.custom || (t.label || t.text).trim())).map(t => t.custom
+    ? { custom: true, on: true, label: t.label.trim() || '기타', text: t.text.trim() }
+    : { id: t.id, on: true, p: Object.assign({}, t.p) });
+  const freeMonths = num(termParam(terms, 'free', 'n') || 0);
+  return {
+    product: curProd,
+    productLabel: $('fProduct').value.trim(),
+    title: $('fTitle').value.trim() || '제작·관리 계약서',
+    client: {
+      company: $('cCompany').value.trim(), industry: $('cIndustry').value.trim(), ceo: $('cCeo').value.trim(),
+      manager: $('cManager').value.trim(), tel: $('cTel').value.trim(), email: $('cEmail').value.trim(), bizNo: $('cBiz').value.trim()
+    },
+    scope: $('fScope').value.split('\n').map(s => s.trim()).filter(Boolean),
+    addons: fAddons.filter(a => a.name.trim()).map(a => ({ name: a.name.trim(), price: num(a.price) })),
+    schedule: { start: $('sStart').value, draft: $('sDraft').value, open: $('sOpen').value },
+    base: num($('fBase').value), discount: num($('fDiscount').value), vat: $('fVat').value,
+    total: totalOf(),
+    pays: fPays.map(p => ({ label: p.label.trim(), amount: num(p.amount), cond: (p.cond || '').trim(), due: p.due || '', paid: !!p.paid, paidAt: p.paidAt || '' })).filter(p => p.label || p.amount),
+    monthly: { fee: num($('mFee').value), payDay: $('mDay').value, start: $('mStart').value, freeMonths },
+    terms,
+    special: $('fSpecial').value.trim(),
+    memo: $('fMemo').value.trim()
+  };
+}
+function viewOf(d, no, createdDate) {
+  return {
+    no, createdDate, title: d.title, productLabel: d.productLabel,
+    supplier: { name: settings.name || '페이퍼토브', ceo: settings.ceo || '', bizNo: settings.bizNo || '', tel: settings.tel || '', email: settings.email || '' },
+    client: d.client, scope: d.scope, addons: d.addons, schedule: d.schedule,
+    total: d.total, vat: d.vat, pays: d.pays.map(p => ({ label: p.label, amount: p.amount, cond: p.cond, due: p.due })),
+    monthly: { fee: d.monthly.fee, freeMonths: d.monthly.freeMonths, payDay: d.monthly.payDay === '말' ? '말' : d.monthly.payDay },
+    bank: settings.bank || '',
+    terms: d.terms.map(t => ({ label: t.custom ? t.label : PTV_TERM_MAP[t.id].label, text: termText(t) })),
+    special: d.special
+  };
+}
+function fillForm(c) {
+  editingId = c ? c.id : null;
+  const d = c || {};
+  curProd = d.product || 'web1';
+  $('prodList').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === curProd));
+  $('fTitle').value = d.title || ''; $('fTitle').dataset.auto = c ? '0' : '1';
+  $('fProduct').value = d.productLabel || '';
+  const cl = d.client || {};
+  $('cCompany').value = cl.company || ''; $('cIndustry').value = cl.industry || ''; $('cCeo').value = cl.ceo || '';
+  $('cManager').value = cl.manager || ''; $('cTel').value = cl.tel || ''; $('cEmail').value = cl.email || ''; $('cBiz').value = cl.bizNo || '';
+  $('fScope').value = (d.scope || []).join('\n');
+  fAddons = (d.addons || []).map(a => Object.assign({}, a));
+  const s = d.schedule || {};
+  $('sStart').value = s.start || ''; $('sDraft').value = s.draft || ''; $('sOpen').value = s.open || '';
+  $('fBase').value = d.base ? comma(d.base) : ''; $('fDiscount').value = d.discount ? comma(d.discount) : ''; $('fVat').value = d.vat || 'excl';
+  fPays = (d.pays || []).map(p => Object.assign({}, p));
+  const m = d.monthly || {};
+  $('mFee').value = m.fee ? comma(m.fee) : ''; $('mDay').value = m.payDay || ''; $('mStart').value = m.start || '';
+  fTerms = PTV_TERMS.map(t => { const x = (d.terms || []).find(y => y.id === t.id); return { id: t.id, on: !!x, p: x ? Object.assign({}, x.p) : {} }; })
+    .concat((d.terms || []).filter(t => t.custom).map(t => Object.assign({}, t)));
+  $('fSpecial').value = d.special || ''; $('fMemo').value = d.memo || '';
+  $('editBar').hidden = !c;
+  if (c) $('editTxt').textContent = `「${cl.company || '이름 없음'}」 계약서를 고쳐 쓰는 중입니다` + (c.signState === 'agreed' ? ' — 이미 서명된 계약서라, 링크를 다시 만들면 고객이 다시 서명해야 합니다.' : '');
+  renderAddons(); renderPays(); calcTotal(); renderTerms();
+}
+function newContract() {
+  fillForm(null); fPays = []; applyProduct('web1');
+  $('sStart').value = TODAY; splitPays([30, 40, 30], true);
+  go('write');
+}
+
+/* ═══════════ 저장 · 링크 ═══════════ */
+function makeToken() { const a = new Uint8Array(18); crypto.getRandomValues(a); return Array.from(a, b => b.toString(36).padStart(2, '0')).join('').slice(0, 24); }
+function makeNo() {
+  const d = TODAY.replace(/-/g, '').slice(2);
+  const n = contracts.filter(c => (c.no || '').startsWith('PT-' + d)).length + 1;
+  return `PT-${d}-${pad2(n)}`;
+}
+async function saveContract(withLink) {
+  const d = readForm();
+  if (!d.client.company) { alert('고객 상호(업체명)를 적어 주세요.'); $('cCompany').focus(); return; }
+  const cur = editingId ? contracts.find(c => c.id === editingId) : null;
+  if (withLink && cur && cur.signState === 'agreed' && !confirm('이미 고객이 서명한 계약서입니다.\n새 링크를 만들면 지금 내용으로 바뀌고, 고객이 다시 서명해야 합니다. 계속할까요?')) return;
+  const ts = ptvTs();
+  const ref = cur ? ptvDb.collection(PTV_COL.contracts).doc(cur.id) : ptvDb.collection(PTV_COL.contracts).doc();
+  const no = cur && cur.no ? cur.no : makeNo();
+  const created = cur && cur.createdDate ? cur.createdDate : TODAY;
+  const data = Object.assign(d, { no, createdDate: created, updatedAt: ts });
+  if (!cur) { data.createdAt = ts; data.status = 'draft'; data.signState = 'none'; data.feePaid = {}; data.revisions = {}; data.checksDone = {}; }
+  try {
+    if (withLink) {
+      const token = (cur && cur.signToken) || makeToken();
+      const exp = new Date(); exp.setFullYear(exp.getFullYear() + 1);
+      await ptvDb.collection(PTV_COL.sign).doc(token).set({
+        contractId: ref.id, view: viewOf(d, no, created), agreed: false,
+        createdAt: ts, expireAt: firebase.firestore.Timestamp.fromDate(exp)
+      });
+      data.signToken = token; data.signState = 'waiting';
+      const del = firebase.firestore.FieldValue.delete();
+      data.agreeName = del; data.agreedAt = del; data.signature = del; data.clientSigned = del; data.crossCheck = del;
+      if (!cur || ['draft', 'waiting', 'signed'].includes(cur.status)) data.status = 'waiting';
+    }
+    await ref.set(data, { merge: true });
+    editingId = ref.id;
+    $('editBar').hidden = false; $('editTxt').textContent = `「${d.client.company}」 계약서를 고쳐 쓰는 중입니다`;
+    if (withLink) openLink(d.client, d.title, data.signToken);
+    else ptvToast('보관함에 저장했습니다');
+  } catch (e) { console.error(e); alert('저장하지 못했습니다.\n' + (e.message || e) + '\n\n파이어베이스 규칙이 올라갔는지 확인해 주세요.'); }
+}
+function openLink(client, title, token) {
+  const url = PTV_SIGN_URL + token;
+  $('lTxt').textContent = `${client.company || '고객'} 계약서 링크가 준비됐습니다. 고객이 열어 내용을 확인하고 서명하면 보관함에 자동으로 들어옵니다.`;
+  $('lUrl').textContent = url;
+  $('lMsg').value = `[페이퍼토브] 안녕하세요, ${client.company || ''} ${client.ceo || client.manager || ''}님.\n말씀 나눈 내용으로 「${title}」를 보내 드립니다.\n아래 링크에서 내용을 확인하시고 서명해 주세요.\n\n${url}\n\n궁금한 점은 편하게 연락 주세요. 감사합니다.`;
+  openM('lModal');
+}
+
+/* 미리 보기 · 인쇄 */
+function printView(v, sign) {
+  const w = window.open('', '_blank');
+  if (!w) { alert('팝업이 막혀 있습니다. 팝업을 허용해 주세요.'); return; }
+  let signHtml = '';
+  if (sign) signHtml = `<section class="doc-sec"><h2>고객 서명</h2><p>${esc(sign.name)} · ${esc(sign.at)}</p>${sign.img ? `<img src="${sign.img}" style="max-width:240px;border:1px solid #DDE1E6;border-radius:8px;margin-top:8px">` : ''}</section>`;
+  w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(v.title)} — ${esc((v.client || {}).company || '')}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Hahmlet:wght@500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>body{margin:0;background:#E9ECEF;font-family:'Pretendard Variable',Pretendard,sans-serif}.doc{max-width:760px;margin:20px auto;padding:36px 40px}
+  .bar{max-width:760px;margin:20px auto 0;text-align:right}.bar button{border:none;background:#2534B5;color:#fff;border-radius:99px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer}
+  @media print{body{background:#fff}.bar{display:none}.doc{margin:0;padding:0}}${PTV_DOC_CSS}</style></head>
+  <body><div class="bar"><button onclick="print()">인쇄 · PDF로 저장</button></div><article class="doc">${renderContractDoc(v)}${signHtml}</article></body></html>`);
+  w.document.close();
+}
+function previewForm() { const d = readForm(); const cur = editingId && contracts.find(c => c.id === editingId); printView(viewOf(d, (cur && cur.no) || '(저장 전)', (cur && cur.createdDate) || TODAY)); }
+
+/* ═══════════ 관리비 · 점검 계산 ═══════════ */
+function feeStartOf(c) {
+  const m = c.monthly || {}; if (!num(m.fee)) return '';
+  if (m.start) return m.start;
+  const base = (c.schedule || {}).open || (c.schedule || {}).start; if (!base) return '';
+  return addMonths(base, num(m.freeMonths));
+}
+function feeDueOf(c, ym) {
+  const m = c.monthly || {}; const st = feeStartOf(c); if (!st) return '';
+  const [y, mo] = ym.split('-').map(Number);
+  const last = new Date(y, mo, 0).getDate();
+  let day = m.payDay === '말' ? last : num(m.payDay) || parseYmd(st).getDate();
+  return `${ym}-${pad2(Math.min(day, last))}`;
+}
+function feeMonthsOf(c, extra) {
+  const st = feeStartOf(c); if (!st) return [];
+  const out = []; let ym = st.slice(0, 7);
+  const end = addMonths(TODAY, extra == null ? 2 : extra).slice(0, 7);
+  const lim = Math.max(12, 0);
+  let i = 0;
+  while ((ym <= end || out.length < 6) && i < 60) { out.push(ym); const d = parseYmd(ym + '-01'); d.setMonth(d.getMonth() + 1); ym = ymd(d).slice(0, 7); i++; }
+  return out;
+}
+function checkDatesOf(c) {
+  const t = (c.terms || []).find(x => x.id === 'check'); if (!t) return [];
+  const n = num(t.p && t.p.n) || 3; const base = (c.schedule || {}).open || (c.schedule || {}).start; if (!base) return [];
+  const out = []; for (let i = 1; i <= 8; i++) out.push(addMonths(base, n * i));
+  return out;
+}
+function revLimitOf(c) { const t = (c.terms || []).find(x => x.id === 'rev'); return t ? (num(t.p && t.p.n) || 2) : 0; }
+function isLive(c) { return !c.deleted && c.status !== 'ended'; }
+
+/* ═══════════ 요약 ═══════════ */
+function renderHome() {
+  $('todayTxt').textContent = prettyDate(TODAY);
+  let unpaid = 0, fee = 0, wait = 0, active = 0;
+  const payTodo = [], care = [];
+  const in60 = addDays(TODAY, 60);
+  contracts.filter(c => !c.deleted).forEach(c => {
+    if (c.signState === 'waiting') wait++;
+    if (['progress', 'managing', 'signed'].includes(c.status)) active++;
+    if (!isLive(c) || c.status === 'draft') return;
+    const nm = (c.client || {}).company || '';
+    (c.pays || []).forEach(p => {
+      if (!num(p.amount) || p.paid) return;
+      unpaid += num(p.amount);
+      payTodo.push({ date: p.due || '', late: p.due && p.due < TODAY, title: `${nm} · ${p.label}`, sub: p.cond || '', amt: p.amount, id: c.id });
+    });
+    if (num((c.monthly || {}).fee) && (c.status === 'managing' || c.status === 'progress')) {
+      feeMonthsOf(c, 0).forEach(ym => {
+        if (ym > THIS_MONTH || (c.feePaid || {})[ym]) return;
+        const due = feeDueOf(c, ym);
+        if (ym === THIS_MONTH) fee += num(c.monthly.fee);
+        payTodo.push({ date: due, late: due < TODAY, title: `${nm} · ${ym.replace('-', '년 ')}월 관리비`, sub: '월 관리비', amt: c.monthly.fee, id: c.id });
+      });
+    }
+    checkDatesOf(c).forEach(d => { if (d >= addDays(TODAY, -30) && d <= in60 && !(c.checksDone || {})[d]) care.push({ date: d, late: d < TODAY, title: `${nm} · 정기 점검`, sub: '상황 확인', id: c.id }); });
+    const fs = feeStartOf(c); const fm = num((c.monthly || {}).freeMonths);
+    if (fm && fs && fs >= TODAY && fs <= in60) care.push({ date: fs, title: `${nm} · 무료 사용 끝 → 관리비 시작`, sub: `${fm}개월 무료`, id: c.id });
+    const s = c.schedule || {};
+    if (s.draft && s.draft >= TODAY && s.draft <= in60) care.push({ date: s.draft, title: `${nm} · 시안 예정`, id: c.id });
+    if (s.open && s.open >= TODAY && s.open <= in60) care.push({ date: s.open, title: `${nm} · 오픈 예정`, id: c.id });
+  });
+  $('sUnpaid').innerHTML = comma(unpaid) + '<small>원</small>';
+  $('sFee').innerHTML = comma(fee) + '<small>원</small>';
+  $('sWait').innerHTML = wait + '<small>건</small>';
+  $('sActive').innerHTML = active + '<small>건</small>';
+  const sorter = (a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1;
+  const li = x => `<div class="todo${x.late ? ' late' : ''}" onclick="openDetail('${x.id}')"><div class="when">${x.date ? shortDate(x.date) : '기한 없음'}${x.late ? '<br>지남' : ''}</div><div class="what"><b>${esc(x.title)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</div>${x.amt ? `<div class="amt">${won(x.amt)}</div>` : ''}</div>`;
+  $('tPay').innerHTML = payTodo.sort(sorter).map(li).join('') || '<p class="empty">받을 돈이 없습니다</p>';
+  $('tCare').innerHTML = care.sort(sorter).map(li).join('') || '<p class="empty">60일 안에 잡힌 일정이 없습니다</p>';
+}
+
+/* ═══════════ 보관함 ═══════════ */
+function renderFilters() {
+  const cnt = k => contracts.filter(c => !c.deleted && (k === 'all' || (k === 'unpaid' ? hasUnpaid(c) : c.status === k))).length;
+  const keys = [['all', '전체']].concat(STATUS.map(s => [s[0], s[1]])).concat([['unpaid', '미수 있음']]);
+  $('filters').innerHTML = keys.map(([k, l]) => `<button data-k="${k}" class="${listFilter === k ? 'on' : ''}">${l} ${cnt(k)}</button>`).join('') + `<input id="q" placeholder="업체명 · 대표 · 번호 찾기" value="${esc(listQuery)}">`;
+  $('filters').querySelectorAll('button').forEach(b => b.onclick = () => { listFilter = b.dataset.k; renderList(); });
+  $('q').oninput = e => { listQuery = e.target.value; renderItems(); };
+}
+function hasUnpaid(c) {
+  if (c.status === 'draft') return false;
+  if ((c.pays || []).some(p => num(p.amount) && !p.paid && p.due && p.due <= TODAY)) return true;
+  return feeMonthsOf(c, 0).some(ym => ym <= THIS_MONTH && !(c.feePaid || {})[ym] && feeDueOf(c, ym) < TODAY) && ['progress', 'managing'].includes(c.status);
+}
+function renderList() { renderFilters(); renderItems(); }
+function renderItems() {
+  const q = listQuery.trim().toLowerCase();
+  const arr = contracts.filter(c => !c.deleted)
+    .filter(c => listFilter === 'all' || (listFilter === 'unpaid' ? hasUnpaid(c) : c.status === listFilter))
+    .filter(c => !q || [c.no, c.client && c.client.company, c.client && c.client.ceo, c.client && c.client.manager, c.productLabel].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => (b.createdDate || '').localeCompare(a.createdDate || '') || (b.no || '').localeCompare(a.no || ''));
+  $('listCount').textContent = `전체 ${contracts.filter(c => !c.deleted).length}건`;
+  $('list').innerHTML = arr.map(c => {
+    const st = STATUS_MAP[c.status] || STATUS[0];
+    const pays = (c.pays || []).filter(p => num(p.amount)).map(p => {
+      const cls = p.paid ? 'ok' : (p.due && p.due < TODAY && c.status !== 'draft') ? 'late' : '';
+      return `<span class="pb ${cls}">${p.paid ? '✓ ' : ''}${esc(p.label)} ${won(p.amount)}</span>`;
+    }).join('');
+    let fee = '';
+    if (num((c.monthly || {}).fee)) {
+      const ym = THIS_MONTH, fs = feeStartOf(c);
+      if (fs && fs.slice(0, 7) <= ym) fee = `<span class="pb ${(c.feePaid || {})[ym] ? 'ok' : feeDueOf(c, ym) < TODAY ? 'late' : ''}">${(c.feePaid || {})[ym] ? '✓ ' : ''}이번 달 관리비 ${won(c.monthly.fee)}</span>`;
+      else if (fs) fee = `<span class="pb">관리비 ${shortDate(fs)}부터</span>`;
+    }
+    const cross = c.crossCheck === 'mismatch' ? '<span class="chip red">고객 정보 다름</span>' : '';
+    return `<div class="item" onclick="openDetail('${c.id}')"><div class="item-top">
+      <div class="nm"><b>${esc((c.client || {}).company || '이름 없음')}</b><small>${esc(c.no || '')} · ${esc(c.productLabel || '')} · ${won(c.total)}</small></div>
+      <div class="row">${cross}<span class="chip ${st[2]}">${st[1]}</span></div></div>
+      <div class="paybar">${pays}${fee}</div></div>`;
+  }).join('') || '<p class="empty">계약서가 없습니다</p>';
+}
+
+/* ═══════════ 상세 ═══════════ */
+let detailId = null;
+function openDetail(id) { detailId = id; renderDetail(); openM('dModal'); }
+function renderDetail() {
+  const c = contracts.find(x => x.id === detailId); if (!c) { closeM('dModal'); return; }
+  const cl = c.client || {}, s = c.schedule || {}, m = c.monthly || {};
+  $('dTitle').textContent = cl.company || '계약서';
+  let h = '';
+  h += `<div class="dsec"><h4>진행 상태 <select class="inp" style="width:auto;min-height:36px" id="dStatus">${STATUS.map(x => `<option value="${x[0]}"${c.status === x[0] ? ' selected' : ''}>${x[1]}</option>`).join('')}</select></h4>
+    <dl class="kv"><dt>계약 번호</dt><dd>${esc(c.no || '')}</dd><dt>상품</dt><dd>${esc(c.productLabel || '')}</dd>
+    <dt>대표 · 담당</dt><dd>${esc([cl.ceo, cl.manager].filter(Boolean).join(' · '))}</dd><dt>연락처</dt><dd>${cl.tel ? `<a href="tel:${esc(cl.tel)}">${esc(cl.tel)}</a>` : ''}</dd>
+    <dt>일정</dt><dd>${[s.start && '착수 ' + shortDate(s.start), s.draft && '시안 ' + shortDate(s.draft), s.open && '오픈 ' + shortDate(s.open)].filter(Boolean).join(' · ') || '—'}</dd>
+    <dt>서명</dt><dd>${c.signState === 'agreed' ? `<span class="chip green">서명 완료</span> ${esc(c.agreeName || '')} ${c.agreedAt && c.agreedAt.toDate ? esc(ymd(c.agreedAt.toDate())) : ''}` : c.signState === 'waiting' ? '<span class="chip blue">고객 서명 대기</span>' : '<span class="chip">링크 안 보냄</span>'}</dd></dl>
+    ${c.crossCheck === 'mismatch' ? `<p class="hint" style="color:var(--red);margin-top:8px">고객이 서명 화면에서 적은 정보가 처음 적은 내용과 다릅니다: ${esc(JSON.stringify(c.clientSigned || {}).replace(/[{}"]/g, ' '))}</p>` : ''}
+    ${c.signature ? `<img class="sig" src="${c.signature}" alt="고객 서명" style="margin-top:10px">` : ''}</div>`;
+
+  h += `<div class="dsec"><h4>입금 <span class="hint">총 ${won(c.total)} · ${vatText(c.vat)}</span></h4>`;
+  (c.pays || []).forEach((p, i) => {
+    if (!num(p.amount)) return;
+    const late = !p.paid && p.due && p.due < TODAY;
+    h += `<div class="payrow"><div class="pl"><b>${esc(p.label)}</b> ${won(p.amount)}<small>${esc(p.cond || '')}${p.due ? ' · ' + shortDate(p.due) + '까지' : ''}${late ? ' · <b style="color:var(--red)">기한 지남</b>' : ''}${p.paid && p.paidAt ? ' · ' + shortDate(p.paidAt) + ' 받음' : ''}</small></div>
+      ${p.paid ? '' : `<button class="btn btn-sm" onclick="copyPayMsg(${i})">입금 안내 복사</button>`}
+      <label class="sw"><input type="checkbox" data-pay="${i}"${p.paid ? ' checked' : ''}><i></i>${p.paid ? '받음' : '미수'}</label></div>`;
+  });
+  if (!(c.pays || []).some(p => num(p.amount))) h += `<p class="hint">입금 단계가 없습니다.</p>`;
+  h += `</div>`;
+
+  if (num(m.fee)) {
+    const fs = feeStartOf(c);
+    h += `<div class="dsec"><h4>월 관리비 ${won(m.fee)} <span class="hint">${fs ? shortDate(fs) + '부터' : '오픈일을 넣으면 시작일이 잡힙니다'}${num(m.freeMonths) ? ` · ${num(m.freeMonths)}개월 무료` : ''}</span></h4>`;
+    if (fs) {
+      let free = '';
+      if (num(m.freeMonths) && (s.open || s.start)) { let ym = (s.open || s.start).slice(0, 7); for (let i = 0; i < num(m.freeMonths) && i < 12; i++) { free += `<div class="mo free">${ym.slice(2).replace('-', '.')}<br>무료</div>`; ym = addMonths(ym + '-01', 1).slice(0, 7); } }
+      h += `<div class="months">${free}${feeMonthsOf(c).map(ym => { const paid = (c.feePaid || {})[ym]; const late = !paid && feeDueOf(c, ym) < TODAY;
+        return `<button class="mo${paid ? ' paid' : late ? ' late' : ''}" data-fee="${ym}">${ym.slice(2).replace('-', '.')}<br>${paid ? '받음' : late ? '미수' : '예정'}</button>`; }).join('')}</div>
+        <div class="dbtns" style="margin-top:10px"><button class="btn btn-sm" onclick="copyFeeMsg()">이번 달 관리비 안내 복사</button></div>`;
+    }
+    h += `</div>`;
+  }
+
+  const lim = revLimitOf(c);
+  if (lim) {
+    const used = num((c.revisions || {})[THIS_MONTH]);
+    h += `<div class="dsec"><h4>이번 달 수정 <span class="hint">월 ${lim}회까지 무료</span></h4>
+      <div class="counter"><button onclick="bumpRev(-1)">−</button><b style="color:${used > lim ? 'var(--red)' : 'inherit'}">${used} / ${lim}</b><button onclick="bumpRev(1)">+</button>
+      <span class="hint">${used > lim ? `${used - lim}회 넘음 — 추가 비용 안내 필요` : `${lim - used}회 남음`}</span></div>
+      ${Object.keys(c.revisions || {}).filter(k => k !== THIS_MONTH && num(c.revisions[k])).sort().reverse().slice(0, 6).map(k => `<span class="chip" style="margin:8px 4px 0 0">${k.replace('-', '.')} ${c.revisions[k]}회</span>`).join('')}</div>`;
+  }
+
+  const cds = checkDatesOf(c);
+  if (cds.length) {
+    h += `<div class="dsec"><h4>정기 점검 · 상황 확인</h4><div class="checks">${cds.map(d => { const done = (c.checksDone || {})[d]; const due = !done && d <= addDays(TODAY, 14);
+      return `<button class="ck${done ? ' done' : due ? ' due' : ''}" data-ck="${d}">${done ? '✓ ' : ''}${shortDate(d).replace(/\(.\)/, '')} ${d.slice(0, 4)}</button>`; }).join('')}</div>
+      <p class="hint" style="margin-top:8px">오픈일(없으면 착수일) 기준으로 잡힙니다. 끝낸 점검을 누르면 완료로 표시됩니다.</p></div>`;
+  }
+
+  h += `<div class="dsec"><h4>계약 조건 <span class="hint">${(c.terms || []).length}개</span></h4><ol style="margin:0;padding-left:18px;font-size:13.5px;color:var(--sub)">${(c.terms || []).map(t => `<li style="margin-bottom:4px"><b style="color:var(--ink)">${esc(t.custom ? t.label : PTV_TERM_MAP[t.id].label)}</b> — ${esc(termText(t))}</li>`).join('')}</ol>
+    ${c.special ? `<p style="margin-top:8px;font-size:13.5px"><b>특약</b> ${esc(c.special)}</p>` : ''}</div>`;
+
+  h += `<div class="dsec"><h4>내부 메모</h4><textarea class="inp" id="dMemo" style="min-height:80px">${esc(c.memo || '')}</textarea>
+    <div class="dbtns" style="margin-top:8px"><button class="btn btn-sm" onclick="saveMemo()">메모 저장</button></div></div>`;
+
+  h += `<div class="dbtns">
+    <button class="btn" onclick="viewSaved()">계약서 보기 · PDF</button>
+    ${c.signToken ? `<button class="btn" onclick="reLink()">서명 링크 다시 보기</button>` : ''}
+    <button class="btn btn-ink" onclick="editSaved()">고쳐 쓰기</button>
+    <button class="btn btn-red" onclick="delSaved()">삭제</button></div>`;
+  $('dBody').innerHTML = h;
+
+  $('dStatus').onchange = e => upd({ status: e.target.value }, '상태를 바꿨습니다');
+  $('dBody').querySelectorAll('[data-pay]').forEach(el => el.onchange = () => {
+    const pays = (c.pays || []).map(p => Object.assign({}, p)); const p = pays[el.dataset.pay];
+    p.paid = el.checked; p.paidAt = el.checked ? (prompt('받은 날짜 (YYYY-MM-DD)', TODAY) || TODAY) : '';
+    upd({ pays }, el.checked ? `${p.label} 받음으로 표시했습니다` : `${p.label} 미수로 돌렸습니다`);
+  });
+  $('dBody').querySelectorAll('[data-fee]').forEach(el => el.onclick = () => {
+    const ym = el.dataset.fee; const on = !(c.feePaid || {})[ym];
+    upd({ ['feePaid.' + ym]: on ? TODAY : firebase.firestore.FieldValue.delete() }, `${ym.replace('-', '년 ')}월 관리비 ${on ? '받음' : '미수'}`, true);
+  });
+  $('dBody').querySelectorAll('[data-ck]').forEach(el => el.onclick = () => {
+    const d = el.dataset.ck; const on = !(c.checksDone || {})[d];
+    upd({ ['checksDone.' + d]: on ? TODAY : firebase.firestore.FieldValue.delete() }, on ? '점검 완료로 표시했습니다' : '점검 완료를 취소했습니다', true);
+  });
+}
+function cur() { return contracts.find(x => x.id === detailId); }
+function upd(data, msg, dotted) {
+  const ref = ptvDb.collection(PTV_COL.contracts).doc(detailId);
+  data.updatedAt = ptvTs();
+  (dotted ? ref.update(data) : ref.set(data, { merge: true })).then(() => msg && ptvToast(msg)).catch(e => alert('저장 실패: ' + e.message));
+}
+function bumpRev(d) { const c = cur(); const n = Math.max(0, num((c.revisions || {})[THIS_MONTH]) + d); upd({ ['revisions.' + THIS_MONTH]: n }, null, true); }
+function saveMemo() { upd({ memo: $('dMemo').value }, '메모를 저장했습니다'); }
+function copyPayMsg(i) {
+  const c = cur(), p = c.pays[i], cl = c.client || {};
+  ptvCopy(`[페이퍼토브] 안녕하세요, ${cl.company || ''} ${cl.ceo || cl.manager || ''}님.\n「${c.title}」 ${p.label} ${won(p.amount)} 입금 안내드립니다.${p.due ? `\n입금 기한: ${prettyDate(p.due)}` : ''}\n입금 계좌: ${settings.bank || '(계좌 정보를 설정에 넣어 주세요)'}\n감사합니다.`);
+}
+function copyFeeMsg() {
+  const c = cur(), cl = c.client || {};
+  ptvCopy(`[페이퍼토브] 안녕하세요, ${cl.company || ''} ${cl.ceo || cl.manager || ''}님.\n${THIS_MONTH.replace('-', '년 ')}월 관리비 ${won(c.monthly.fee)} 안내드립니다.\n결제일: ${prettyDate(feeDueOf(c, THIS_MONTH))}\n입금 계좌: ${settings.bank || '(계좌 정보를 설정에 넣어 주세요)'}\n감사합니다.`);
+}
+async function viewSaved() {
+  const c = cur(); let v = null;
+  if (c.signToken) { try { const s = await ptvDb.collection(PTV_COL.sign).doc(c.signToken).get(); if (s.exists) v = s.data().view; } catch (e) {} }
+  if (!v) v = viewOf(c, c.no, c.createdDate);
+  printView(v, c.signState === 'agreed' ? { name: c.agreeName || '', at: c.agreedAt && c.agreedAt.toDate ? ymd(c.agreedAt.toDate()) : '', img: c.signature } : null);
+}
+function reLink() { const c = cur(); openLink(c.client || {}, c.title, c.signToken); }
+function editSaved() { const c = cur(); closeM('dModal'); fillForm(c); go('write'); }
+async function delSaved() {
+  const c = cur();
+  if (!confirm(`「${(c.client || {}).company}」 계약서를 지웁니다.\n고객 서명 링크도 더 이상 열리지 않습니다. 되돌릴 수 없습니다.`)) return;
+  try {
+    if (c.signToken) await ptvDb.collection(PTV_COL.sign).doc(c.signToken).delete().catch(() => {});
+    await ptvDb.collection(PTV_COL.contracts).doc(c.id).delete();
+    closeM('dModal'); ptvToast('삭제했습니다');
+  } catch (e) { alert('삭제 실패: ' + e.message); }
+}
+
+/* ═══════════ 설정 ═══════════ */
+function fillSettings() { $('stName').value = settings.name || ''; $('stCeo').value = settings.ceo || ''; $('stBiz').value = settings.bizNo || ''; $('stTel').value = settings.tel || ''; $('stEmail').value = settings.email || ''; $('stBank').value = settings.bank || ''; }
+function saveSettings() {
+  const s = { name: $('stName').value.trim() || '페이퍼토브', ceo: $('stCeo').value.trim(), bizNo: $('stBiz').value.trim(), tel: $('stTel').value.trim(), email: $('stEmail').value.trim(), bank: $('stBank').value.trim() };
+  ptvDb.collection(PTV_COL.settings).doc('main').set(s, { merge: true }).then(() => { ptvToast('저장했습니다'); closeM('sModal'); }).catch(e => alert('저장 실패: ' + e.message));
+}
+
+/* ═══════════ 고객 서명 받아오기 (LOTV와 같은 방식) ═══════════ */
+const syncing = new Set();
+function startSignListener() {
+  ptvDb.collection(PTV_COL.sign).where('agreed', '==', true).onSnapshot(snap => {
+    snap.docs.forEach(d => { const r = d.data(); if (r.synced || syncing.has(d.id)) return; syncing.add(d.id); syncSigned(d.id, r).finally(() => syncing.delete(d.id)); });
+  }, e => console.error('서명 확인 실패', e));
+}
+function cmp(a, b) { return String(a || '').replace(/[\s-]/g, '') === String(b || '').replace(/[\s-]/g, ''); }
+async function syncSigned(token, r) {
+  try {
+    const ref = ptvDb.collection(PTV_COL.contracts).doc(r.contractId || '_none_');
+    const snap = await ref.get();
+    if (!snap.exists || snap.data().signToken !== token) { await ptvDb.collection(PTV_COL.sign).doc(token).set({ synced: true, syncSkipped: true }, { merge: true }); return; }
+    const c = snap.data(), cl = c.client || {}, got = r.client || {};
+    const diff = ['company', 'ceo', 'tel'].some(k => got[k] && cl[k] && !cmp(got[k], cl[k]));
+    const up = { signState: 'agreed', agreeName: r.agreeName || '', agreedAt: r.agreedAt || ptvTs(), signature: r.signature || '', clientSigned: got, crossCheck: diff ? 'mismatch' : 'ok', updatedAt: ptvTs() };
+    ['company', 'ceo', 'manager', 'tel', 'email', 'bizNo'].forEach(k => { if (got[k] && !cl[k]) up['client.' + k] = got[k]; });
+    if (['draft', 'waiting'].includes(c.status)) up.status = 'signed';
+    await ref.update(up);
+    await ptvDb.collection(PTV_COL.sign).doc(token).set({ synced: true }, { merge: true });
+    ptvToast(`${cl.company || '고객'} 계약서 서명이 도착해 보관함에 저장했습니다` + (diff ? ' (고객 정보 다름 — 확인 필요)' : ''));
+  } catch (e) { console.error('서명 옮기기 실패', e); }
+}
+
+/* ═══════════ 시작 ═══════════ */
+ptvLock(() => {
+  ptvDb.collection(PTV_COL.settings).doc('main').onSnapshot(s => { if (s.exists) settings = Object.assign({ name: '페이퍼토브' }, s.data()); }, () => {});
+  ptvDb.collection(PTV_COL.contracts).onSnapshot(snap => {
+    contracts = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    renderHome();
+    if ($('p-list').classList.contains('on')) renderList();
+    if ($('dModal').classList.contains('on')) renderDetail();
+  }, e => { console.error(e); alert('보관함을 불러오지 못했습니다. 파이어베이스 규칙이 올라갔는지 확인해 주세요.\n' + e.message); });
+  startSignListener();
+  newContract(); go('home');
+});
+</script>
+</body>
+</html>

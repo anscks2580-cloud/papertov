@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PAPERTOV 계약서</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E9ECEF">
+<link rel="icon" href="/assets/img/og/favicon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Hahmlet:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/admin/ptv-admin.css?v=20261216">
+<style>
+body { background: var(--bg); }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 60px; }
+.bar { height: 58px; display: flex; align-items: center; justify-content: center; font-family: var(--latin); font-weight: 700; letter-spacing: .3em; font-size: 15px; }
+.screen { display: none; } .screen.on { display: block; animation: up .5s cubic-bezier(.2,.85,.25,1) both; }
+@keyframes up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.hello { min-height: calc(100vh - 120px); display: flex; flex-direction: column; justify-content: center; padding: 20px 6px; }
+.hello .k { color: var(--blue); font-family: var(--latin); letter-spacing: .2em; font-size: 12px; font-weight: 600; }
+.hello h1 { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.35; margin: 12px 0 14px; }
+.hello p { color: var(--sub); }
+.hello .sumbox { background: var(--paper); border-radius: var(--r-lg); padding: 18px 20px; margin: 26px 0; }
+.sumbox div { display: flex; justify-content: space-between; padding: 5px 0; font-size: 14.5px; }
+.sumbox span { color: var(--sub); }
+.doc { border-radius: var(--r-lg); padding: 26px 22px; margin-top: 6px; }
+.stepnote { background: var(--blue-soft); color: var(--blue); border-radius: var(--r); padding: 12px 14px; font-size: 13.5px; margin: 14px 0; }
+.card h2 { font-size: 16px; }
+.pad-wrap { position: relative; border: 1px dashed var(--line); border-radius: var(--r); background: #fff; touch-action: none; }
+#pad { display: block; width: 100%; height: 180px; border-radius: var(--r); }
+.pad-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #B7BEC7; pointer-events: none; font-size: 14px; }
+.allchk { display: flex; align-items: center; gap: 10px; padding: 14px; background: var(--paper); border-radius: var(--r); font-weight: 600; cursor: pointer; margin-bottom: 10px; }
+.allchk input { width: 20px; height: 20px; accent-color: var(--blue); }
+.done { text-align: center; padding: 60px 10px; }
+.done .ok { width: 72px; height: 72px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 34px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; animation: pop .5s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.done h1 { font-family: var(--serif); font-weight: 500; font-size: 26px; margin-bottom: 10px; }
+.done p { color: var(--sub); }
+.err { color: var(--red); font-size: 13.5px; min-height: 20px; margin: 8px 0; }
+.signed-tag { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 99px; font-weight: 600; font-size: 13.5px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="bar">PAPERTOV</div>
+<div class="wrap">
+  <section class="screen on" id="sLoad"><p class="empty">계약서를 불러오는 중입니다…</p></section>
+
+  <section class="screen" id="sNone"><div class="done"><h1>계약서를 열 수 없습니다</h1><p>링크가 바뀌었거나 기간이 지났습니다.<br>페이퍼토브에 새 링크를 요청해 주세요.</p></div></section>
+
+  <section class="screen" id="sHello"><div class="hello">
+    <div class="k">CONTRACT</div>
+    <h1 id="hTitle"></h1>
+    <p>말씀 나눈 내용을 계약서로 정리했습니다. 천천히 읽어 보시고, 조건마다 확인한 뒤 서명해 주세요.</p>
+    <div class="sumbox" id="hSum"></div>
+    <button class="btn btn-blue wide" onclick="show('sDoc')">계약서 확인하기</button>
+  </div></section>
+
+  <section class="screen" id="sDoc">
+    <article class="doc" id="docBox"></article>
+    <div id="signArea">
+      <div class="stepnote">계약 조건마다 「확인」을 눌러 주세요. 모두 확인해야 서명할 수 있습니다.</div>
+      <label class="allchk"><input type="checkbox" id="allChk"> 계약 조건을 모두 읽고 확인했습니다</label>
+      <div class="card">
+        <h2>고객 정보 확인</h2>
+        <div class="grid2">
+          <label class="f"><span>상호 (업체명)</span><input id="iCompany"></label>
+          <label class="f"><span>대표자</span><input id="iCeo"></label>
+          <label class="f"><span>담당자</span><input id="iManager"></label>
+          <label class="f"><span>연락처</span><input id="iTel" inputmode="tel"></label>
+          <label class="f"><span>이메일</span><input id="iEmail" inputmode="email"></label>
+          <label class="f"><span>사업자번호</span><input id="iBiz" inputmode="numeric"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>서명</h2>
+        <label class="f" style="margin-bottom:12px"><span>서명하는 분 성함</span><input id="iName" autocomplete="name"></label>
+        <div class="pad-wrap"><canvas id="pad"></canvas><div class="pad-ph" id="padPh">여기에 서명해 주세요</div></div>
+        <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn btn-sm" onclick="clearPad()">다시 쓰기</button></div>
+      </div>
+      <p class="err" id="err"></p>
+      <button class="btn btn-blue wide" id="goBtn" onclick="submitSign()">동의하고 서명하기</button>
+    </div>
+  </section>
+
+  <section class="screen" id="sDone"><div class="done">
+    <div class="ok">✓</div>
+    <h1>서명이 완료되었습니다</h1>
+    <p>함께하게 되어 감사합니다.<br>착수 일정과 필요한 자료는 따로 안내드리겠습니다.</p>
+    <button class="btn" style="margin-top:26px" onclick="location.reload()">계약서 다시 보기</button>
+  </div></section>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/admin/ptv-common.js?v=20261216"></script>
+<script>
+const $ = id => document.getElementById(id);
+document.head.insertAdjacentHTML('beforeend', `<style>${PTV_DOC_CSS}</style>`);
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); if (id === 'sDoc') setTimeout(sizePad, 50); }
+
+const token = new URLSearchParams(location.search).get('t') || '';
+firebase.initializeApp(PTV_FIREBASE);
+const db = firebase.firestore();
+let view = null;
+
+(async function load() {
+  if (!token) return show('sNone');
+  try {
+    const s = await db.collection(PTV_COL.sign).doc(token).get();
+    if (!s.exists) return show('sNone');
+    const r = s.data(); view = r.view || {};
+    document.title = `${view.title || '계약서'} — PAPERTOV`;
+    const n = (view.terms || []).length;
+    if (r.agreed) {
+      $('docBox').innerHTML = `<span class="signed-tag">✓ ${esc(r.agreeName || '')}님 서명 완료</span>` + renderContractDoc(view, { checkable: true, checks: r.checks || Array(n).fill(true), readonly: true }) +
+        (r.signature ? `<section class="doc-sec"><h2>서명</h2><img src="${r.signature}" style="max-width:240px;border:1px solid #DDE1E6;border-radius:8px"></section>` : '');
+      $('signArea').hidden = true;
+      return show('sDoc');
+    }
+    const c = view.client || {};
+    $('hTitle').innerHTML = `${esc(c.company || '고객')}님,<br>${esc(view.title || '계약서')}가 도착했습니다`;
+    const pays = (view.pays || []).filter(p => num(p.amount) > 0);
+    $('hSum').innerHTML = `<div><span>상품</span><b>${esc(view.productLabel || '')}</b></div><div><span>총 제작 금액</span><b>${won(view.total)}</b></div>` +
+      pays.map(p => `<div><span>${esc(p.label)}</span>${won(p.amount)}</div>`).join('') +
+      (num((view.monthly || {}).fee) ? `<div><span>월 관리비</span>${won(view.monthly.fee)}${num(view.monthly.freeMonths) ? ` (${view.monthly.freeMonths}개월 무료)` : ''}</div>` : '');
+    $('docBox').innerHTML = renderContractDoc(view, { checkable: true, checks: [] });
+    $('iCompany').value = c.company || ''; $('iCeo').value = c.ceo || ''; $('iManager').value = c.manager || '';
+    $('iTel').value = c.tel || ''; $('iEmail').value = c.email || ''; $('iBiz').value = c.bizNo || '';
+    $('iName').value = c.ceo || c.manager || '';
+    bindChecks();
+    show('sHello');
+  } catch (e) { console.error(e); show('sNone'); }
+})();
+
+/* 조건 확인 */
+function boxes() { return Array.from($('docBox').querySelectorAll('[data-ti]')); }
+function bindChecks() {
+  boxes().forEach(b => b.onchange = () => { $('allChk').checked = boxes().every(x => x.checked); $('err').textContent = ''; });
+  $('allChk').onchange = () => boxes().forEach(b => b.checked = $('allChk').checked);
+}
+$('iTel').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4); });
+
+/* 서명판 */
+const pad = $('pad'), ctx = pad.getContext('2d');
+let drawing = false, drawn = false, last = null;
+function sizePad() {
+  const r = pad.getBoundingClientRect(); if (!r.width) return;
+  const img = drawn ? pad.toDataURL() : null;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  pad.width = r.width * dpr; pad.height = r.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#15181D';
+  if (img) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, r.width, r.height); im.src = img; }
+}
+window.addEventListener('resize', sizePad);
+function pos(e) { const r = pad.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+pad.addEventListener('pointerdown', e => { drawing = true; last = pos(e); pad.setPointerCapture(e.pointerId); $('padPh').hidden = true; });
+pad.addEventListener('pointermove', e => { if (!drawing) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; drawn = true; });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(t => pad.addEventListener(t, () => drawing = false));
+function clearPad() { ctx.clearRect(0, 0, pad.width, pad.height); drawn = false; $('padPh').hidden = false; }
+function sigData() {
+  const w = 560, h = Math.round(w * pad.height / pad.width);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(pad, 0, 0, w, h);
+  return c.toDataURL('image/jpeg', 0.7);
+}
+
+/* 제출 */
+async function submitSign() {
+  const err = $('err');
+  const bs = boxes();
+  if (!bs.every(b => b.checked)) { err.textContent = '확인하지 않은 계약 조건이 있습니다.'; const f = bs.find(b => !b.checked); f && f.closest('li').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const name = $('iName').value.trim();
+  if (!name) { err.textContent = '서명하는 분 성함을 적어 주세요.'; $('iName').focus(); return; }
+  if (!drawn) { err.textContent = '서명란에 서명해 주세요.'; return; }
+  $('goBtn').disabled = true; err.textContent = '';
+  try {
+    await db.collection(PTV_COL.sign).doc(token).update({
+      agreed: true,
+      agreeName: name.slice(0, 40),
+      agreedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      checks: bs.map(b => b.checked),
+      signature: sigData(),
+      client: {
+        company: $('iCompany').value.trim().slice(0, 60), ceo: $('iCeo').value.trim().slice(0, 40), manager: $('iManager').value.trim().slice(0, 40),
+        tel: $('iTel').value.trim().slice(0, 20), email: $('iEmail').value.trim().slice(0, 80), bizNo: $('iBiz').value.trim().slice(0, 20)
+      }
+    });
+    show('sDone');
+  } catch (e) {
+    console.error(e); err.textContent = '저장하지 못했습니다. 잠시 후 다시 눌러 주세요.'; $('goBtn').disabled = false;
+  }
+}
+</script>
+</body>
+</html>

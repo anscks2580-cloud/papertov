@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PAPERTOV 관리자</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E9ECEF">
+<link rel="icon" href="/assets/img/og/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/og/apple-touch-icon.png">
+<link rel="manifest" href="/admin/manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Hahmlet:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/admin/ptv-admin.css?v=20261216">
+<style>
+.hub { max-width: 760px; margin: 0 auto; padding: 48px 20px 60px; }
+.hub h1 { font-family: var(--serif); font-weight: 500; font-size: 30px; margin: 6px 0 6px; }
+.hub > p { color: var(--sub); margin-bottom: 26px; }
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 600px) { .doors { grid-template-columns: 1fr; } }
+.door { display: block; background: var(--paper); border-radius: var(--r-lg); padding: 26px 22px; text-decoration: none; border: 1px solid transparent; transition: .2s; }
+.door:hover { border-color: var(--ink); transform: translateY(-2px); }
+.door .k { font-family: var(--latin); font-size: 12px; letter-spacing: .2em; color: var(--blue); font-weight: 600; }
+.door h2 { font-size: 21px; margin: 8px 0 6px; }
+.door p { color: var(--sub); font-size: 13.5px; }
+.door .stat { margin-top: 16px; display: flex; gap: 6px; flex-wrap: wrap; }
+.out { margin-top: 30px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="lock"></div>
+<div class="app">
+  <div class="hub">
+    <div class="brand">PAPERTOV<small>관리자</small></div>
+    <h1>무엇을 할까요?</h1>
+    <p>계약 관리와 일정 달력은 따로 운영됩니다.</p>
+    <div class="doors">
+      <a class="door" href="/admin/contract/">
+        <div class="k">CONTRACT</div>
+        <h2>계약 관리</h2>
+        <p>페이퍼토브 고객 계약서 작성 · 서명 링크 · 보관함 · 입금(착수금·2차·잔금·관리비) 확인</p>
+        <div class="stat" id="stC"></div>
+      </a>
+      <a class="door" href="/admin/calendar/">
+        <div class="k">CALENDAR</div>
+        <h2>일정 달력</h2>
+        <p>페이퍼토브와 송우찬수학학원(평촌관·산본관) 일정을 한곳에서</p>
+        <div class="stat" id="stE"></div>
+      </a>
+    </div>
+    <div class="out"><button class="btn btn-sm" onclick="ptvLogout()">로그아웃</button></div>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/admin/ptv-common.js?v=20261216"></script>
+<script>
+ptvLock(() => {
+  const today = ymd(new Date());
+  ptvDb.collection(PTV_COL.contracts).get().then(s => {
+    let wait = 0, unpaid = 0;
+    s.forEach(d => { const c = d.data(); if (c.deleted) return;
+      if (c.signState === 'waiting') wait++;
+      (c.pays || []).forEach(p => { if (num(p.amount) > 0 && !p.paid && p.due && p.due < today) unpaid++; });
+    });
+    document.getElementById('stC').innerHTML =
+      `<span class="chip">계약 ${s.docs.filter(d => !d.data().deleted).length}건</span>` +
+      (wait ? `<span class="chip blue">서명 대기 ${wait}</span>` : '') +
+      (unpaid ? `<span class="chip red">입금 지난 건 ${unpaid}</span>` : '');
+  }).catch(() => {});
+  document.getElementById('stE').innerHTML = '<span class="chip" style="background:#E2E5FA;color:#2534B5">페이퍼토브</span><span class="chip" style="background:#EDE5F6;color:#6B3FA0">평촌관</span><span class="chip" style="background:#DCEFE9;color:#0E7A62">산본관</span>';
+});
+</script>
+</body>
+</html>

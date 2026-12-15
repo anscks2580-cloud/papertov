@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PAPERTOV 일정 달력</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E9ECEF">
+<link rel="icon" href="/assets/img/og/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/og/apple-touch-icon.png">
+<link rel="manifest" href="/admin/manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Hahmlet:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/admin/ptv-admin.css?v=20261216">
+<style>
+.cal-hd { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.cal-hd h1 { font-family: var(--serif); font-weight: 500; font-size: 26px; min-width: 150px; }
+.cal-hd .sp { flex: 1; }
+.cats { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.cat { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 6px 12px; font-size: 13px; cursor: pointer; font-weight: 500; }
+.cat i { width: 10px; height: 10px; border-radius: 50%; }
+.cat.off { opacity: .4; background: transparent; }
+
+.layout { display: grid; grid-template-columns: 1fr 320px; gap: 14px; align-items: start; }
+@media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+.month { background: var(--paper); border-radius: var(--r-lg); overflow: hidden; }
+.wk { display: grid; grid-template-columns: repeat(7, 1fr); }
+.wk.head div { text-align: center; font-size: 12px; color: var(--sub); padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+.wk.head div:first-child, .d.sun .dn { color: var(--red); }
+.wk.head div:last-child, .d.sat .dn { color: var(--blue); }
+.d { min-height: 104px; border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); padding: 5px 4px; cursor: pointer; overflow: hidden; min-width: 0; }
+.d:nth-child(7n) { border-right: none; }
+.d.other { background: #FAFBFC; } .d.other .dn { opacity: .4; }
+.d.sel { background: var(--blue-soft); }
+.dn { font-size: 12.5px; font-weight: 600; padding: 1px 5px; display: inline-block; border-radius: 99px; margin-bottom: 2px; }
+.d.today .dn { background: var(--ink); color: #fff !important; }
+.pill { display: block; font-size: 11.5px; line-height: 1.35; padding: 2px 6px; border-radius: 4px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
+.pill.lt { color: var(--ink); }
+.more { font-size: 11px; color: var(--sub); padding: 1px 6px; }
+@media (max-width: 640px) {
+  .d { min-height: 64px; padding: 3px 2px; }
+  .pill { font-size: 0; height: 6px; padding: 0; border-radius: 3px; }
+  .more { display: none; }
+}
+.side { background: var(--paper); border-radius: var(--r-lg); padding: 18px; position: sticky; top: 74px; }
+.side h2 { font-size: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ev { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); cursor: pointer; }
+.ev:last-child { border-bottom: none; }
+.ev .bar { width: 4px; border-radius: 4px; flex: none; }
+.ev .t { font-size: 12.5px; color: var(--sub); width: 52px; flex: none; }
+.ev .b { flex: 1; min-width: 0; }
+.ev .b b { font-weight: 600; display: block; }
+.ev .b small { color: var(--sub); font-size: 12.5px; display: block; }
+.list-day { font-size: 13px; font-weight: 700; margin: 16px 0 4px; color: var(--sub); }
+.list-day:first-child { margin-top: 0; }
+.list-day.today { color: var(--blue); }
+.views { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
+.views button { border: none; background: none; border-radius: 99px; padding: 5px 12px; font-size: 13px; cursor: pointer; font-weight: 600; color: var(--sub); }
+.views button.on { background: var(--ink); color: #fff; }
+.listview { background: var(--paper); border-radius: var(--r-lg); padding: 18px; }
+.catpick { display: flex; flex-wrap: wrap; gap: 6px; }
+.catpick label { cursor: pointer; }
+.catpick input { display: none; }
+.catpick span { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 7px 12px; font-size: 13px; }
+.catpick input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+.catpick i { width: 10px; height: 10px; border-radius: 50%; }
+</style>
+</head>
+<body>
+<div id="lock"></div>
+<div class="app">
+  <header class="top"><div class="top-in">
+    <a class="icon-btn" href="/admin/" title="관리자 처음으로">←</a>
+    <a class="brand" href="/admin/calendar/">PAPERTOV<small>일정 달력</small></a>
+    <div class="top-sp"></div>
+    <button class="btn btn-blue btn-sm" onclick="openEdit()">+ 일정</button>
+  </div></header>
+
+  <main class="main">
+    <div class="cal-hd">
+      <button class="icon-btn" onclick="moveMonth(-1)">‹</button>
+      <h1 id="mTitle"></h1>
+      <button class="icon-btn" onclick="moveMonth(1)">›</button>
+      <button class="btn btn-sm" onclick="goToday()">오늘</button>
+      <div class="sp"></div>
+      <div class="views"><button data-v="month" class="on">달력</button><button data-v="list">목록</button></div>
+    </div>
+    <div class="cats" id="cats"></div>
+
+    <div id="vMonth" class="layout">
+      <div class="month"><div class="wk head"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div><div class="wk" id="grid"></div></div>
+      <aside class="side"><h2><span id="selTitle"></span><button class="btn btn-sm" onclick="openEdit(null, selDate)">+ 이 날 일정</button></h2><div id="selList"></div></aside>
+    </div>
+    <div id="vList" class="listview" hidden><div id="upList"></div></div>
+  </main>
+</div>
+
+<!-- 일정 쓰기 -->
+<div class="modal" id="eModal"><div class="sheet">
+  <div class="sheet-hd"><h3 id="eTitle">일정</h3><button class="icon-btn" onclick="closeM('eModal')">✕</button></div>
+  <div class="sheet-bd">
+    <div class="card">
+      <label class="f"><span>제목 *</span><input id="eName" placeholder="예: 평촌관 학부모 설명회"></label>
+      <div class="f" style="margin-top:14px"><span>구분</span><div class="catpick" id="eCats"></div></div>
+      <div class="grid2" style="margin-top:14px">
+        <label class="f"><span>날짜 *</span><input type="date" id="eDate"></label>
+        <label class="f"><span>끝나는 날 (여러 날이면)</span><input type="date" id="eEnd"></label>
+        <label class="f"><span>시작 시간 (비우면 하루 종일)</span><input type="time" id="eTime" step="600"></label>
+        <label class="f"><span>끝나는 시간</span><input type="time" id="eTimeEnd" step="600"></label>
+        <label class="f"><span>반복</span><select id="eRepeat"><option value="">반복 안 함</option><option value="weekly">매주</option><option value="monthly">매월 같은 날</option><option value="yearly">매년</option></select></label>
+        <label class="f"><span>반복 끝나는 날</span><input type="date" id="eUntil"></label>
+        <label class="f"><span>장소</span><input id="ePlace"></label>
+        <label class="f"><span>미리 알림 (앱 출시 후 푸시)</span><select id="eRemind"><option value="">없음</option><option value="0">당일 아침</option><option value="1">하루 전</option><option value="3">3일 전</option><option value="7">일주일 전</option></select></label>
+      </div>
+      <label class="f" style="margin-top:14px"><span>메모</span><textarea id="eMemo"></textarea></label>
+    </div>
+    <div class="dbtns" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-blue" onclick="saveEvent()">저장</button>
+      <button class="btn btn-red" id="eDel" onclick="delEvent()">삭제</button>
+    </div>
+  </div>
+</div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/admin/ptv-common.js?v=20261216"></script>
+<script>
+const $ = id => document.getElementById(id);
+/* 구분 — 학원은 평촌관 · 산본관을 확실히 나눔 */
+const CATS = [
+  { id: 'ptv',   label: '페이퍼토브',        color: '#2534B5' },
+  { id: 'swcP',  label: '학원 · 평촌관',     color: '#6B3FA0' },
+  { id: 'swcS',  label: '학원 · 산본관',     color: '#0E7A62' },
+  { id: 'swcA',  label: '학원 · 두 관 공통', color: '#15181D' },
+  { id: 'me',    label: '개인',              color: '#E0A33A', light: true },
+];
+const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
+let events = [];
+let hidden = new Set(JSON.parse(localStorage.getItem('ptvCalHidden') || '[]'));
+let cur = new Date(); cur.setDate(1);
+let selDate = ymd(new Date());
+let view = 'month';
+let editing = null, editingOcc = null;
+
+function openM(id) { $(id).classList.add('on'); document.body.style.overflow = 'hidden'; }
+function closeM(id) { $(id).classList.remove('on'); document.body.style.overflow = ''; }
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeM(m.id); }));
+
+/* 구분 거르기 */
+function renderCats() {
+  $('cats').innerHTML = CATS.map(c => `<button class="cat${hidden.has(c.id) ? ' off' : ''}" data-c="${c.id}"><i style="background:${c.color}"></i>${c.label}</button>`).join('')
+    + `<button class="cat" data-only="swc">학원만</button><button class="cat" data-only="ptv">페이퍼토브만</button><button class="cat" data-only="all">전체</button>`;
+  $('cats').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const c = b.dataset.c; hidden.has(c) ? hidden.delete(c) : hidden.add(c); saveHidden(); });
+  $('cats').querySelectorAll('[data-only]').forEach(b => b.onclick = () => {
+    const o = b.dataset.only;
+    hidden = new Set(o === 'all' ? [] : CATS.map(c => c.id).filter(id => o === 'swc' ? !id.startsWith('swc') : id !== o));
+    saveHidden();
+  });
+}
+function saveHidden() { localStorage.setItem('ptvCalHidden', JSON.stringify([...hidden])); renderAll(); }
+
+/* 반복 · 여러 날 일정을 날짜별로 펼침 */
+function occurrences(ev, from, to) {
+  const out = [];
+  const len = ev.end && ev.end > ev.date ? Math.round((parseYmd(ev.end) - parseYmd(ev.date)) / 864e5) : 0;
+  const push = start => {
+    if ((ev.skips || []).includes(start)) return;
+    for (let i = 0; i <= len; i++) { const d = addDays(start, i); if (d >= from && d <= to) out.push({ ev, day: d, start, nth: i, len }); }
+  };
+  if (!ev.repeat) { push(ev.date); return out; }
+  const until = ev.until || addMonths(to, 1);
+  let s = ev.date, k = 0;
+  while (s <= to && s <= until && k < 800) {
+    if (addDays(s, len) >= from) push(s);
+    k++;
+    s = ev.repeat === 'weekly' ? addDays(ev.date, 7 * k) : ev.repeat === 'monthly' ? addMonths(ev.date, k) : addMonths(ev.date, 12 * k);
+  }
+  return out;
+}
+function occIn(from, to) {
+  const all = [];
+  events.forEach(ev => { if (hidden.has(ev.cat)) return; all.push(...occurrences(ev, from, to)); });
+  return all.sort((a, b) => a.day.localeCompare(b.day) || (a.len ? -1 : 0) - (b.len ? -1 : 0) || (a.ev.time || '').localeCompare(b.ev.time || ''));
+}
+
+/* 달력 */
+function renderMonth() {
+  const y = cur.getFullYear(), m = cur.getMonth();
+  $('mTitle').textContent = `${y}년 ${m + 1}월`;
+  const first = new Date(y, m, 1); const start = new Date(y, m, 1 - first.getDay());
+  const cells = []; for (let i = 0; i < 42; i++) { const d = new Date(start); d.setDate(start.getDate() + i); cells.push(d); }
+  const trimmed = cells[35].getMonth() !== m ? cells.slice(0, 35) : cells;
+  const from = ymd(trimmed[0]), to = ymd(trimmed[trimmed.length - 1]);
+  const occ = occIn(from, to); const byDay = {};
+  occ.forEach(o => (byDay[o.day] = byDay[o.day] || []).push(o));
+  const today = ymd(new Date());
+  $('grid').innerHTML = trimmed.map(d => {
+    const k = ymd(d); const list = byDay[k] || [];
+    const cls = ['d', d.getMonth() !== m && 'other', d.getDay() === 0 && 'sun', d.getDay() === 6 && 'sat', k === today && 'today', k === selDate && 'sel'].filter(Boolean).join(' ');
+    const pills = list.slice(0, 3).map(o => { const c = CAT[o.ev.cat] || CATS[0];
+      return `<span class="pill${c.light ? ' lt' : ''}" style="background:${c.color}">${o.ev.time && !o.nth ? o.ev.time + ' ' : ''}${o.nth ? '↳ ' : ''}${esc(o.ev.title)}</span>`; }).join('');
+    return `<div class="${cls}" data-d="${k}"><span class="dn">${d.getDate()}</span>${pills}${list.length > 3 ? `<div class="more">+${list.length - 3}</div>` : ''}</div>`;
+  }).join('');
+  $('grid').querySelectorAll('.d').forEach(el => {
+    el.onclick = () => { selDate = el.dataset.d; renderMonth(); renderSel(); };
+    el.ondblclick = () => openEdit(null, el.dataset.d);
+  });
+}
+function evLine(o) {
+  const c = CAT[o.ev.cat] || CATS[0];
+  const time = o.ev.time && !o.nth ? o.ev.time + (o.ev.timeEnd ? '<br>~' + o.ev.timeEnd : '') : o.len ? `${o.nth + 1}/${o.len + 1}일` : '종일';
+  return `<div class="ev" data-id="${o.ev.id}" data-start="${o.start}"><span class="bar" style="background:${c.color}"></span><span class="t">${time}</span>
+    <div class="b"><b>${esc(o.ev.title)}</b><small>${c.label}${o.ev.place ? ' · ' + esc(o.ev.place) : ''}${o.ev.repeat ? ' · ' + ({ weekly: '매주', monthly: '매월', yearly: '매년' })[o.ev.repeat] : ''}</small>${o.ev.memo ? `<small>${esc(o.ev.memo)}</small>` : ''}</div></div>`;
+}
+function bindEv(box) { box.querySelectorAll('.ev').forEach(el => el.onclick = () => openEdit(events.find(e => e.id === el.dataset.id), null, el.dataset.start)); }
+function renderSel() {
+  $('selTitle').textContent = prettyDate(selDate);
+  const list = occIn(selDate, selDate);
+  $('selList').innerHTML = list.map(evLine).join('') || '<p class="empty">일정이 없습니다</p>';
+  bindEv($('selList'));
+}
+function renderList() {
+  const from = ymd(new Date()), to = addDays(from, 60);
+  const occ = occIn(from, to).filter(o => !o.nth);
+  let h = '', last = '';
+  occ.forEach(o => { if (o.day !== last) { h += `<div class="list-day${o.day === from ? ' today' : ''}">${prettyDate(o.day)}${o.day === from ? ' · 오늘' : ''}</div>`; last = o.day; } h += evLine(o); });
+  $('upList').innerHTML = h || '<p class="empty">앞으로 60일 동안 일정이 없습니다</p>';
+  bindEv($('upList'));
+}
+function renderAll() { renderCats(); if (view === 'month') { renderMonth(); renderSel(); } else renderList(); }
+function moveMonth(n) { cur.setMonth(cur.getMonth() + n); renderMonth(); }
+function goToday() { cur = new Date(); cur.setDate(1); selDate = ymd(new Date()); renderAll(); }
+document.querySelectorAll('.views button').forEach(b => b.onclick = () => {
+  view = b.dataset.v; document.querySelectorAll('.views button').forEach(x => x.classList.toggle('on', x === b));
+  $('vMonth').hidden = view !== 'month'; $('vList').hidden = view !== 'list'; renderAll();
+});
+/* 휴대폰: 좌우로 밀어 달 넘기기 */
+(function () { let sx = 0; const g = $('grid');
+  g.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+  g.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60) moveMonth(dx < 0 ? 1 : -1); }, { passive: true });
+})();
+
+/* 일정 쓰기 */
+$('eCats').innerHTML = CATS.map(c => `<label><input type="radio" name="ecat" value="${c.id}"><span><i style="background:${c.color}"></i>${c.label}</span></label>`).join('');
+function openEdit(ev, date, occStart) {
+  editing = ev || null; editingOcc = occStart || null;
+  const e = ev || {};
+  $('eTitle').textContent = ev ? '일정 고치기' : '새 일정';
+  $('eName').value = e.title || '';
+  const cat = e.cat || localStorage.getItem('ptvCalLastCat') || 'ptv';
+  document.querySelectorAll('[name=ecat]').forEach(r => r.checked = r.value === cat);
+  $('eDate').value = e.date || date || selDate; $('eEnd').value = e.end || '';
+  $('eTime').value = e.time || ''; $('eTimeEnd').value = e.timeEnd || '';
+  $('eRepeat').value = e.repeat || ''; $('eUntil').value = e.until || '';
+  $('ePlace').value = e.place || ''; $('eRemind').value = e.remind != null ? e.remind : ''; $('eMemo').value = e.memo || '';
+  $('eDel').hidden = !ev;
+  openM('eModal'); setTimeout(() => !ev && $('eName').focus(), 200);
+}
+async function saveEvent() {
+  const title = $('eName').value.trim();
+  if (!title) { alert('제목을 적어 주세요.'); return; }
+  const date = $('eDate').value; if (!date) { alert('날짜를 골라 주세요.'); return; }
+  const cat = (document.querySelector('[name=ecat]:checked') || {}).value || 'ptv';
+  localStorage.setItem('ptvCalLastCat', cat);
+  const end = $('eEnd').value && $('eEnd').value > date ? $('eEnd').value : '';
+  const data = { title, cat, date, end, time: $('eTime').value, timeEnd: $('eTimeEnd').value, repeat: $('eRepeat').value, until: $('eRepeat').value ? $('eUntil').value : '',
+    place: $('ePlace').value.trim(), remind: $('eRemind').value, memo: $('eMemo').value.trim(), updatedAt: ptvTs() };
+  try {
+    if (editing) await ptvDb.collection(PTV_COL.events).doc(editing.id).set(data, { merge: true });
+    else { data.createdAt = ptvTs(); await ptvDb.collection(PTV_COL.events).add(data); }
+    closeM('eModal'); ptvToast('저장했습니다');
+    selDate = date; const d = parseYmd(date); cur = new Date(d.getFullYear(), d.getMonth(), 1); renderAll();
+  } catch (e) { alert('저장 실패: ' + e.message + '\n\n파이어베이스 규칙이 올라갔는지 확인해 주세요.'); }
+}
+async function delEvent() {
+  if (!editing) return;
+  const ref = ptvDb.collection(PTV_COL.events).doc(editing.id);
+  try {
+    if (editing.repeat && editingOcc) {
+      const only = confirm(`반복 일정입니다.\n\n[확인] ${prettyDate(editingOcc)} 하루만 지우기\n[취소] 다음 단계에서 전체 지우기를 고릅니다`);
+      if (only) { await ref.update({ skips: firebase.firestore.FieldValue.arrayUnion(editingOcc) }); closeM('eModal'); ptvToast('이 날 일정만 지웠습니다'); return; }
+      if (!confirm('반복 일정 전체를 지울까요?')) return;
+    } else if (!confirm(`「${editing.title}」 일정을 지울까요?`)) return;
+    await ref.delete(); closeM('eModal'); ptvToast('지웠습니다');
+  } catch (e) { alert('삭제 실패: ' + e.message); }
+}
+
+ptvLock(() => {
+  renderAll();
+  ptvDb.collection(PTV_COL.events).onSnapshot(s => {
+    events = s.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    renderAll();
+  }, e => alert('일정을 불러오지 못했습니다. 파이어베이스 규칙이 올라갔는지 확인해 주세요.\n' + e.message));
+});
+</script>
+</body>
+</html>

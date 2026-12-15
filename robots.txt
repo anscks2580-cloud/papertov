@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /sign/
 
 Sitemap: https://www.papertov.com/sitemap.xml
