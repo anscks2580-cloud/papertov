@@ -13,63 +13,77 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/admin/ptv-admin.css?v=20261216">
 <style>
+/* 달력은 화면을 넓게 씀 */
+.top-in, .main { max-width: 1640px; }
 .cal-hd { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-.cal-hd h1 { font-family: var(--serif); font-weight: 500; font-size: 26px; min-width: 150px; }
+.cal-hd h1 { font-family: var(--serif); font-weight: 500; font-size: 30px; min-width: 170px; }
 .cal-hd .sp { flex: 1; }
-.cats { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.cats { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
 .cat { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 6px 12px; font-size: 13px; cursor: pointer; font-weight: 500; }
 .cat i { width: 10px; height: 10px; border-radius: 50%; }
 .cat.off { opacity: .4; background: transparent; }
+.swc-link { margin-left: auto; }
+.swc-link.on { border-color: var(--green); color: var(--green); font-weight: 600; }
+.swc-link.need { border-color: var(--red); color: var(--red); font-weight: 600; }
 
-.layout { display: grid; grid-template-columns: 1fr 320px; gap: 14px; align-items: start; }
-@media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+.layout { display: grid; grid-template-columns: 1fr 340px; gap: 14px; align-items: start; }
+@media (max-width: 1180px) { .layout { grid-template-columns: 1fr; } }
 .month { background: var(--paper); border-radius: var(--r-lg); overflow: hidden; }
-.wk { display: grid; grid-template-columns: repeat(7, 1fr); }
-.wk.head div { text-align: center; font-size: 12px; color: var(--sub); padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+.wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.wk.head div { text-align: center; font-size: 13.5px; font-weight: 600; color: var(--sub); padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
 .wk.head div:first-child, .d.sun .dn { color: var(--red); }
 .wk.head div:last-child, .d.sat .dn { color: var(--blue); }
-.d { min-height: 104px; border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); padding: 5px 4px; cursor: pointer; overflow: hidden; min-width: 0; }
+.d { min-height: 150px; border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); padding: 6px 5px 8px; cursor: pointer; min-width: 0; transition: background .15s; }
+.d:hover { background: #F7F8FA; }
 .d:nth-child(7n) { border-right: none; }
 .d.other { background: #FAFBFC; } .d.other .dn { opacity: .4; }
 .d.sel { background: var(--blue-soft); }
-.dn { font-size: 12.5px; font-weight: 600; padding: 1px 5px; display: inline-block; border-radius: 99px; margin-bottom: 2px; }
+.dn { font-size: 14px; font-weight: 700; padding: 1px 7px; display: inline-block; border-radius: 99px; margin-bottom: 3px; }
 .d.today .dn { background: var(--ink); color: #fff !important; }
-.pill { display: block; font-size: 11.5px; line-height: 1.35; padding: 2px 6px; border-radius: 4px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
+.pill { display: block; font-size: 12.5px; line-height: 1.35; padding: 3px 7px; border-radius: 5px; margin-top: 3px; color: #fff; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-all; }
+.pill b { font-weight: 700; margin-right: 3px; }
 .pill.lt { color: var(--ink); }
-.more { font-size: 11px; color: var(--sub); padding: 1px 6px; }
-@media (max-width: 640px) {
-  .d { min-height: 64px; padding: 3px 2px; }
-  .pill { font-size: 0; height: 6px; padding: 0; border-radius: 3px; }
-  .more { display: none; }
+.pill.done { opacity: .5; text-decoration: line-through; }
+.more { font-size: 12px; color: var(--sub); padding: 2px 6px; font-weight: 600; }
+@media (max-width: 760px) {
+  .cal-hd h1 { font-size: 24px; min-width: 0; }
+  .d { min-height: 96px; padding: 3px 2px 5px; }
+  .dn { font-size: 12px; padding: 0 5px; }
+  .pill { font-size: 10px; padding: 1px 3px; border-radius: 3px; margin-top: 2px; -webkit-line-clamp: 1; }
+  .pill b { display: none; }
+  .more { font-size: 10px; padding: 0 3px; }
+  .wk.head div { font-size: 12px; padding: 8px 0; }
+  .main { padding-left: 8px; padding-right: 8px; }
 }
-.side { background: var(--paper); border-radius: var(--r-lg); padding: 18px; position: sticky; top: 74px; }
-.side h2 { font-size: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.ev { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); cursor: pointer; }
+.side { background: var(--paper); border-radius: var(--r-lg); padding: 18px; position: sticky; top: 74px; max-height: calc(100vh - 90px); overflow: auto; }
+@media (max-width: 1180px) { .side { position: static; max-height: none; } }
+.side h2 { font-size: 17px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ev { display: flex; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); cursor: pointer; }
 .ev:last-child { border-bottom: none; }
 .ev .bar { width: 4px; border-radius: 4px; flex: none; }
-.ev .t { font-size: 12.5px; color: var(--sub); width: 52px; flex: none; }
+.ev .t { font-size: 13px; color: var(--sub); width: 56px; flex: none; }
 .ev .b { flex: 1; min-width: 0; }
 .ev .b b { font-weight: 600; display: block; }
 .ev .b small { color: var(--sub); font-size: 12.5px; display: block; }
-.list-day { font-size: 13px; font-weight: 700; margin: 16px 0 4px; color: var(--sub); }
+.ro-tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--bg); color: var(--sub); margin-left: 6px; font-weight: 600; vertical-align: 1px; }
+.list-day { font-size: 13.5px; font-weight: 700; margin: 18px 0 4px; color: var(--sub); }
 .list-day:first-child { margin-top: 0; }
 .list-day.today { color: var(--blue); }
 .views { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
-.views button { border: none; background: none; border-radius: 99px; padding: 5px 12px; font-size: 13px; cursor: pointer; font-weight: 600; color: var(--sub); }
+.views button { border: none; background: none; border-radius: 99px; padding: 6px 14px; font-size: 13.5px; cursor: pointer; font-weight: 600; color: var(--sub); }
 .views button.on { background: var(--ink); color: #fff; }
-.listview { background: var(--paper); border-radius: var(--r-lg); padding: 18px; }
-.catpick { display: flex; flex-wrap: wrap; gap: 6px; }
-.catpick label { cursor: pointer; }
-.catpick input { display: none; }
-.catpick span { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 7px 12px; font-size: 13px; }
-.catpick input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+.listview { background: var(--paper); border-radius: var(--r-lg); padding: 20px; max-width: 900px; }
+.catpick, .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.catpick label, .seg label { cursor: pointer; }
+.catpick input, .seg input { display: none; }
+.catpick span, .seg span { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 7px 12px; font-size: 13px; }
+.catpick input:checked + span, .seg input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
 .catpick i { width: 10px; height: 10px; border-radius: 50%; }
-.swc-link { margin-left: auto; }
-.swc-link.on { border-color: var(--green); color: var(--green); }
-.ro-tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--bg); color: var(--sub); margin-left: 6px; font-weight: 600; vertical-align: 1px; }
-.pill.done { opacity: .55; text-decoration: line-through; }
-.kv { display: grid; grid-template-columns: 76px 1fr; gap: 6px 10px; font-size: 14px; }
-.kv dt { color: var(--sub); } .kv dd { margin: 0; }
+.where { font-size: 12.5px; padding: 8px 12px; border-radius: var(--r); background: var(--bg); color: var(--sub); margin-top: 10px; }
+.where.swc { background: #EDE5F6; color: #6B3FA0; }
+.where.bad { background: var(--red-soft); color: var(--red); }
+.chk { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.chk input { width: 18px; height: 18px; accent-color: var(--blue); }
 </style>
 </head>
 <body>
@@ -106,22 +120,46 @@
   <div class="sheet-hd"><h3 id="eTitle">일정</h3><button class="icon-btn" onclick="closeM('eModal')">✕</button></div>
   <div class="sheet-bd">
     <div class="card">
-      <label class="f"><span>제목 *</span><input id="eName" placeholder="예: 평촌관 학부모 설명회"></label>
-      <div class="f" style="margin-top:14px"><span>구분</span><div class="catpick" id="eCats"></div></div>
+      <div class="f"><span>구분</span><div class="catpick" id="eCats"></div></div>
+      <div class="where" id="eWhere"></div>
+
+      <!-- 학원 관리부 달력 칸 -->
+      <div id="ofBox" hidden style="margin-top:14px">
+        <div class="f"><span>종류</span><div class="seg" id="ofType"></div></div>
+        <div class="f" style="margin-top:12px"><span>보이는 범위</span><div class="seg" id="ofVis"></div></div>
+      </div>
+      <div id="scBox" hidden style="margin-top:14px">
+        <div class="f"><span>종류</span><div class="seg" id="scType"></div></div>
+      </div>
+
+      <label class="f" style="margin-top:14px"><span id="eNameLbl">제목 *</span><input id="eName" placeholder="예: 평촌관 학부모 설명회"></label>
+
+      <div id="csBox" hidden class="grid2" style="margin-top:12px">
+        <label class="f"><span>학생 이름</span><input id="csStudent"></label>
+        <label class="f"><span>학년</span><select id="csGrade"><option value=""></option></select></label>
+        <label class="f"><span>학교</span><input id="csSchool"></label>
+        <label class="f"><span>방식</span><select id="csMethod"><option value=""></option><option>방문</option><option>전화</option><option>온라인</option></select></label>
+        <label class="f"><span>학부모 연락처</span><input id="csPhone" inputmode="tel"></label>
+        <label class="f"><span>담당</span><input id="csCounselor"></label>
+      </div>
+      <label class="f" id="mtBox" hidden style="margin-top:12px"><span>참석</span><input id="mtAttendees"></label>
+
       <div class="grid2" style="margin-top:14px">
         <label class="f"><span>날짜 *</span><input type="date" id="eDate"></label>
-        <label class="f"><span>끝나는 날 (여러 날이면)</span><input type="date" id="eEnd"></label>
+        <label class="f" id="eEndBox"><span>끝나는 날 (여러 날이면)</span><input type="date" id="eEnd"></label>
         <label class="f"><span>시작 시간 (비우면 하루 종일)</span><input type="time" id="eTime" step="600"></label>
-        <label class="f"><span>끝나는 시간</span><input type="time" id="eTimeEnd" step="600"></label>
-        <label class="f"><span>반복</span><select id="eRepeat"><option value="">반복 안 함</option><option value="weekly">매주</option><option value="monthly">매월 같은 날</option><option value="yearly">매년</option></select></label>
-        <label class="f"><span>반복 끝나는 날</span><input type="date" id="eUntil"></label>
-        <label class="f"><span>장소</span><input id="ePlace"></label>
-        <label class="f"><span>미리 알림 (앱 출시 후 푸시)</span><select id="eRemind"><option value="">없음</option><option value="0">당일 아침</option><option value="1">하루 전</option><option value="3">3일 전</option><option value="7">일주일 전</option></select></label>
+        <label class="f" id="eTimeEndBox"><span>끝나는 시간</span><input type="time" id="eTimeEnd" step="600"></label>
+        <label class="f ptvOnly"><span>반복</span><select id="eRepeat"><option value="">반복 안 함</option><option value="weekly">매주</option><option value="monthly">매월 같은 날</option><option value="yearly">매년</option></select></label>
+        <label class="f ptvOnly"><span>반복 끝나는 날</span><input type="date" id="eUntil"></label>
+        <label class="f ptvOnly"><span>장소</span><input id="ePlace"></label>
+        <label class="f ptvOnly"><span>미리 알림 (앱 출시 후 푸시)</span><select id="eRemind"><option value="">없음</option><option value="0">당일 아침</option><option value="1">하루 전</option><option value="3">3일 전</option><option value="7">일주일 전</option></select></label>
       </div>
       <label class="f" style="margin-top:14px"><span>메모</span><textarea id="eMemo"></textarea></label>
+      <label class="chk" id="doneBox" hidden style="margin-top:12px"><input type="checkbox" id="eDone"> 완료</label>
+      <p class="err" id="eMsg" style="color:var(--red);font-size:13px;min-height:18px;margin-top:8px"></p>
     </div>
-    <div class="dbtns" style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-blue" onclick="saveEvent()">저장</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-blue" id="eSave" onclick="saveEvent()">저장</button>
       <button class="btn btn-red" id="eDel" onclick="delEvent()">삭제</button>
     </div>
   </div>
@@ -129,10 +167,10 @@
 
 <!-- 학원 관리부 연결 -->
 <div class="modal" id="swcModal"><div class="sheet">
-  <div class="sheet-hd"><h3>학원 관리부 일정 연결</h3><button class="icon-btn" onclick="closeM('swcModal')">✕</button></div>
+  <div class="sheet-hd"><h3>학원 관리부 연결</h3><button class="icon-btn" onclick="closeM('swcModal')">✕</button></div>
   <div class="sheet-bd">
     <div class="card" id="swcOff">
-      <p class="hint" style="margin-bottom:14px">송우찬수학학원 관리자 계정으로 한 번만 로그인하면, 관리부 달력(평촌관·산본관 상담·회의·설명회 등), 학원 일정, 내 「나만」 일정이 이 달력에 자동으로 들어옵니다. 학원 쪽에서 고치면 여기도 바로 바뀝니다.</p>
+      <p class="hint" style="margin-bottom:14px">송우찬수학학원 관리자 계정으로 이 기기에서 한 번만 연결하면 계속 연결된 상태로 남습니다. 여기서 학원 일정을 넣거나 고치면 학원 관리부에도 바로 바뀌고, 학원 관리부에서 고친 것도 여기 바로 들어옵니다.</p>
       <label class="f"><span>학원 관리자 아이디 (이메일)</span><input id="swcEmail" inputmode="email" autocomplete="username"></label>
       <label class="f" style="margin-top:10px"><span>비밀번호</span><input id="swcPw" type="password" autocomplete="current-password"></label>
       <p class="err" id="swcMsg" style="color:var(--red);font-size:13px;min-height:20px;margin-top:8px"></p>
@@ -146,15 +184,7 @@
         <button class="btn btn-sm btn-red" onclick="swcLogout()">연결 끊기</button>
       </div>
     </div>
-    <p class="hint">학원 일정은 여기서 읽기만 합니다. 추가·수정은 학원 관리부에서 해 주세요.</p>
   </div>
-</div></div>
-
-<!-- 학원 일정 자세히 -->
-<div class="modal" id="roModal"><div class="sheet">
-  <div class="sheet-hd"><h3 id="roTitle"></h3><button class="icon-btn" onclick="closeM('roModal')">✕</button></div>
-  <div class="sheet-bd"><div class="card"><dl class="kv" id="roBody"></dl></div>
-    <a class="btn" href="https://www.fanmath.co.kr/admin.html" target="_blank" rel="noopener">학원 관리부에서 고치기</a></div>
 </div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -165,13 +195,19 @@
 const $ = id => document.getElementById(id);
 /* 구분 — 학원은 평촌관 · 산본관을 확실히 나눔 */
 const CATS = [
-  { id: 'ptv',   label: '페이퍼토브',        color: '#2534B5' },
-  { id: 'swcP',  label: '학원 · 평촌관',     color: '#6B3FA0' },
-  { id: 'swcS',  label: '학원 · 산본관',     color: '#0E7A62' },
-  { id: 'swcA',  label: '학원 · 두 관 공통', color: '#15181D' },
-  { id: 'me',    label: '개인',              color: '#E0A33A', light: true },
+  { id: 'ptv',  label: '페이퍼토브',        color: '#2534B5' },
+  { id: 'swcP', label: '학원 · 평촌관',     color: '#6B3FA0' },
+  { id: 'swcS', label: '학원 · 산본관',     color: '#0E7A62' },
+  { id: 'swcA', label: '학원 · 두 관 공통', color: '#15181D' },
+  { id: 'me',   label: '개인',              color: '#E0A33A', light: true },
 ];
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
+const isSwcCat = c => c === 'swcP' || c === 'swcS' || c === 'swcA';
+const OF_TYPES = ['상담', '회의', '설명회', '행사', '기타'];
+const SC_TYPES = ['휴무', '회의', '상담', '설명회', '시험기간', '행사', '할 일', '기타'];
+const OF_VIS = [['teachers', '선생님까지'], ['admins', '관리자만'], ['private', '나만']];
+const GRADES = ['초4', '초5', '초6', '중1', '중2', '중3', '고1', '고2', '고3', 'N수', '기타'];
+
 let events = [];
 let hidden = new Set(JSON.parse(localStorage.getItem('ptvCalHidden') || '[]'));
 let cur = new Date(); cur.setDate(1);
@@ -183,11 +219,35 @@ function openM(id) { $(id).classList.add('on'); document.body.style.overflow = '
 function closeM(id) { $(id).classList.remove('on'); document.body.style.overflow = ''; }
 document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeM(m.id); }));
 
-/* 구분 거르기 */
+/* ═══════════ 학원 파이어베이스 (songmath) ═══════════
+   - officeCalendar              관리부 달력 (평촌관·산본관 상담·회의·설명회·행사·기타)
+   - officeCalendarPrivate/{uid} 내 「나만」 일정
+   - scheduleEvents              학원 일정 (관리자 페이지 [학원 일정], 선생님 달력에도 보임)
+   읽기·쓰기 모두 학원 관리자 계정 권한 그대로 — 학원 규칙은 바꾸지 않음 */
+const SWC_FIREBASE = {
+  apiKey: "AIzaSyD_eYNKzfa-aT41E3Dqt_HyJc6UeSR5ErA",
+  authDomain: "songmath.firebaseapp.com",
+  projectId: "songmath",
+  storageBucket: "songmath.firebasestorage.app",
+  messagingSenderId: "936295436575",
+  appId: "1:936295436575:web:d1e201508719850cfbe02a"
+};
+ptvInitFirebase();   // 페이퍼토브 기본 앱 먼저
+const swcApp = firebase.initializeApp(SWC_FIREBASE, 'songmath');
+const swcAuth = swcApp.auth(), swcDb = swcApp.firestore();
+try { swcAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); } catch (e) {}
+let swcUser = null, swcReady = false, swcEvents = [], swcUnsubs = [];
+const swcParts = { office: [], priv: [], sched: [] };
+const swcBr = b => String(b || '').includes('산본') ? '산본관' : String(b || '').includes('평촌') ? '평촌관' : '';
+const swcCat = b => ({ '평촌관': 'swcP', '산본관': 'swcS' })[swcBr(b)] || 'swcA';
+const FV = firebase.firestore.FieldValue;
+
+/* ═══════════ 구분 거르기 ═══════════ */
 function renderCats() {
+  const st = !swcReady ? '' : swcUser ? 'on' : 'need';
   $('cats').innerHTML = CATS.map(c => `<button class="cat${hidden.has(c.id) ? ' off' : ''}" data-c="${c.id}"><i style="background:${c.color}"></i>${c.label}</button>`).join('')
     + `<button class="cat" data-only="swc">학원만</button><button class="cat" data-only="ptv">페이퍼토브만</button><button class="cat" data-only="all">전체</button>`
-    + `<button class="cat swc-link${swcUser ? ' on' : ''}" onclick="openSwc()">${swcUser ? '● 학원 관리부 연결됨' : '학원 관리부 연결'}</button>`;
+    + `<button class="cat swc-link ${st}" onclick="openSwc()">${st === 'on' ? '● 학원 관리부 연결됨' : st === 'need' ? '학원 관리부 연결하기' : '학원 관리부 확인 중…'}</button>`;
   $('cats').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const c = b.dataset.c; hidden.has(c) ? hidden.delete(c) : hidden.add(c); saveHidden(); });
   $('cats').querySelectorAll('[data-only]').forEach(b => b.onclick = () => {
     const o = b.dataset.only;
@@ -197,7 +257,7 @@ function renderCats() {
 }
 function saveHidden() { localStorage.setItem('ptvCalHidden', JSON.stringify([...hidden])); renderAll(); }
 
-/* 반복 · 여러 날 일정을 날짜별로 펼침 */
+/* ═══════════ 반복 · 여러 날 일정을 날짜별로 펼침 ═══════════ */
 function occurrences(ev, from, to) {
   const out = [];
   const len = ev.end && ev.end > ev.date ? Math.round((parseYmd(ev.end) - parseYmd(ev.date)) / 864e5) : 0;
@@ -215,13 +275,16 @@ function occurrences(ev, from, to) {
   }
   return out;
 }
+function allEvents() { return events.concat(swcEvents); }
 function occIn(from, to) {
   const all = [];
-  events.concat(swcEvents).forEach(ev => { if (hidden.has(ev.cat)) return; all.push(...occurrences(ev, from, to)); });
-  return all.sort((a, b) => a.day.localeCompare(b.day) || (a.len ? -1 : 0) - (b.len ? -1 : 0) || (a.ev.time || '').localeCompare(b.ev.time || ''));
+  allEvents().forEach(ev => { if (hidden.has(ev.cat)) return; all.push(...occurrences(ev, from, to)); });
+  return all.sort((a, b) => a.day.localeCompare(b.day) || (b.len - a.len) || (a.ev.time || '').localeCompare(b.ev.time || ''));
 }
+function findEv(id) { return allEvents().find(e => e.id === id); }
 
-/* 달력 */
+/* ═══════════ 달력 ═══════════ */
+function perCell() { return window.innerWidth <= 760 ? 4 : 6; }
 function renderMonth() {
   const y = cur.getFullYear(), m = cur.getMonth();
   $('mTitle').textContent = `${y}년 ${m + 1}월`;
@@ -229,32 +292,28 @@ function renderMonth() {
   const cells = []; for (let i = 0; i < 42; i++) { const d = new Date(start); d.setDate(start.getDate() + i); cells.push(d); }
   const trimmed = cells[35].getMonth() !== m ? cells.slice(0, 35) : cells;
   const from = ymd(trimmed[0]), to = ymd(trimmed[trimmed.length - 1]);
-  const occ = occIn(from, to); const byDay = {};
-  occ.forEach(o => (byDay[o.day] = byDay[o.day] || []).push(o));
-  const today = ymd(new Date());
+  const byDay = {}; occIn(from, to).forEach(o => (byDay[o.day] = byDay[o.day] || []).push(o));
+  const today = ymd(new Date()), max = perCell(), narrow = window.innerWidth <= 760;
   $('grid').innerHTML = trimmed.map(d => {
     const k = ymd(d); const list = byDay[k] || [];
     const cls = ['d', d.getMonth() !== m && 'other', d.getDay() === 0 && 'sun', d.getDay() === 6 && 'sat', k === today && 'today', k === selDate && 'sel'].filter(Boolean).join(' ');
-    const pills = list.slice(0, 3).map(o => { const c = CAT[o.ev.cat] || CATS[0];
-      return `<span class="pill${c.light ? ' lt' : ''}${o.ev.done ? ' done' : ''}" style="background:${c.color}">${o.ev.time && !o.nth ? o.ev.time + ' ' : ''}${o.nth ? '↳ ' : ''}${esc(o.ev.title)}</span>`; }).join('');
-    return `<div class="${cls}" data-d="${k}"><span class="dn">${d.getDate()}</span>${pills}${list.length > 3 ? `<div class="more">+${list.length - 3}</div>` : ''}</div>`;
+    const pills = list.slice(0, max).map(o => { const c = CAT[o.ev.cat] || CATS[0];
+      return `<span class="pill${c.light ? ' lt' : ''}${o.ev.done ? ' done' : ''}" data-id="${esc(o.ev.id)}" data-start="${o.start}" style="background:${c.color}">${o.ev.time && !o.nth ? `<b>${esc(o.ev.time)}</b>` : ''}${o.nth ? '↳ ' : ''}${esc(narrow ? o.ev.title.replace(/^\[[^\]]+\]\s*/, '').replace(/^(상담|회의|설명회|행사) · /, '') : o.ev.title)}</span>`; }).join('');
+    return `<div class="${cls}" data-d="${k}"><span class="dn">${d.getDate()}</span>${pills}${list.length > max ? `<div class="more">+${list.length - max}개 더</div>` : ''}</div>`;
   }).join('');
   $('grid').querySelectorAll('.d').forEach(el => {
-    el.onclick = () => { selDate = el.dataset.d; renderMonth(); renderSel(); };
+    el.onclick = () => { selDate = el.dataset.d; renderMonth(); renderSel(); if (window.innerWidth <= 1180) document.querySelector('.side').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     el.ondblclick = () => openEdit(null, el.dataset.d);
   });
+  if (window.innerWidth > 760) $('grid').querySelectorAll('.pill').forEach(p => p.onclick = e => { e.stopPropagation(); const ev = findEv(p.dataset.id); if (ev) openEdit(ev, null, p.dataset.start); });
 }
 function evLine(o) {
   const c = CAT[o.ev.cat] || CATS[0];
-  const time = o.ev.time && !o.nth ? o.ev.time + (o.ev.timeEnd ? '<br>~' + o.ev.timeEnd : '') : o.len ? `${o.nth + 1}/${o.len + 1}일` : '종일';
-  return `<div class="ev" data-id="${o.ev.id}" data-start="${o.start}"><span class="bar" style="background:${c.color}"></span><span class="t">${time}</span>
+  const time = o.ev.time && !o.nth ? esc(o.ev.time) + (o.ev.timeEnd ? '<br>~' + esc(o.ev.timeEnd) : '') : o.len ? `${o.nth + 1}/${o.len + 1}일` : '종일';
+  return `<div class="ev" data-id="${esc(o.ev.id)}" data-start="${o.start}"><span class="bar" style="background:${c.color}"></span><span class="t">${time}</span>
     <div class="b"><b>${o.ev.done ? '✓ ' : ''}${esc(o.ev.title)}${o.ev.ro ? `<span class="ro-tag">${esc(o.ev.ro)}</span>` : ''}</b><small>${c.label}${o.ev.place ? ' · ' + esc(o.ev.place) : ''}${o.ev.repeat ? ' · ' + ({ weekly: '매주', monthly: '매월', yearly: '매년' })[o.ev.repeat] : ''}</small>${o.ev.memo ? `<small>${esc(o.ev.memo)}</small>` : ''}</div></div>`;
 }
-function bindEv(box) { box.querySelectorAll('.ev').forEach(el => el.onclick = () => {
-  const sw = swcEvents.find(e => e.id === el.dataset.id);
-  if (sw) return openRo(sw);
-  openEdit(events.find(e => e.id === el.dataset.id), null, el.dataset.start);
-}); }
+function bindEv(box) { box.querySelectorAll('.ev').forEach(el => el.onclick = () => openEdit(findEv(el.dataset.id), null, el.dataset.start)); }
 function renderSel() {
   $('selTitle').textContent = prettyDate(selDate);
   const list = occIn(selDate, selDate);
@@ -276,93 +335,194 @@ document.querySelectorAll('.views button').forEach(b => b.onclick = () => {
   view = b.dataset.v; document.querySelectorAll('.views button').forEach(x => x.classList.toggle('on', x === b));
   $('vMonth').hidden = view !== 'month'; $('vList').hidden = view !== 'list'; renderAll();
 });
-/* 휴대폰: 좌우로 밀어 달 넘기기 */
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => view === 'month' && renderMonth(), 200); });
 (function () { let sx = 0; const g = $('grid');
   g.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
   g.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60) moveMonth(dx < 0 ? 1 : -1); }, { passive: true });
 })();
 
-/* 일정 쓰기 */
+/* ═══════════ 일정 쓰기 ═══════════
+   구분에 따라 저장 위치가 정해짐
+   · 페이퍼토브 · 개인       → 페이퍼토브 달력
+   · 학원 평촌관 · 산본관    → 학원 관리부 달력 (officeCalendar · 「나만」이면 내 개인 칸)
+   · 학원 두 관 공통         → 학원 일정 (scheduleEvents)
+   이미 있는 학원 「학원 일정」은 평촌·산본·공통 사이에서 대상만 바뀜 */
+const seg = (box, name, items) => { $(box).innerHTML = items.map(([v, l]) => `<label><input type="radio" name="${name}" value="${esc(v)}"><span>${esc(l)}</span></label>`).join(''); };
 $('eCats').innerHTML = CATS.map(c => `<label><input type="radio" name="ecat" value="${c.id}"><span><i style="background:${c.color}"></i>${c.label}</span></label>`).join('');
+seg('ofType', 'oftype', OF_TYPES.map(t => [t, t]));
+seg('ofVis', 'ofvis', OF_VIS);
+seg('scType', 'sctype', SC_TYPES.map(t => [t, t]));
+$('csGrade').innerHTML += GRADES.map(g => `<option>${g}</option>`).join('');
+const radio = n => (document.querySelector(`[name=${n}]:checked`) || {}).value || '';
+const setRadio = (n, v) => document.querySelectorAll(`[name=${n}]`).forEach(r => r.checked = r.value === v);
+document.querySelectorAll('[name=ecat],[name=oftype]').forEach(r => r.addEventListener('change', syncForm));
+
+function modeOf() {
+  const cat = radio('ecat');
+  if (editing && editing.src === 'sched') return 'sched';
+  if (editing && (editing.src === 'office' || editing.src === 'priv')) return 'office';
+  if (!isSwcCat(cat)) return 'ptv';
+  return cat === 'swcA' ? 'sched' : 'office';
+}
+function syncForm() {
+  const mode = modeOf(), cat = radio('ecat'), type = radio('oftype');
+  $('ofBox').hidden = mode !== 'office'; $('scBox').hidden = mode !== 'sched';
+  $('csBox').hidden = !(mode === 'office' && type === '상담');
+  $('mtBox').hidden = !(mode === 'office' && type === '회의');
+  $('doneBox').hidden = mode !== 'office';
+  document.querySelectorAll('.ptvOnly').forEach(el => el.hidden = mode !== 'ptv');
+  $('eEndBox').hidden = mode === 'office';
+  $('eTimeEndBox').hidden = mode === 'sched';
+  $('eNameLbl').textContent = mode === 'office' && type === '상담' ? '내용 (학생 이름이 있으면 비워도 됨)' : '제목 *';
+  const w = $('eWhere');
+  if (mode === 'ptv') { w.className = 'where'; w.textContent = '페이퍼토브 달력에 저장됩니다.'; }
+  else if (!swcUser) { w.className = 'where bad'; w.innerHTML = '학원 일정은 학원 관리부에 저장됩니다. 먼저 <b>학원 관리부 연결</b>을 해 주세요.'; }
+  else if (mode === 'office' && cat === 'swcA') { w.className = 'where bad'; w.textContent = '관리부 달력 일정은 평촌관 또는 산본관을 골라야 합니다.'; }
+  else if (mode === 'office') { w.className = 'where swc'; w.textContent = `학원 관리부 달력(${cat === 'swcS' ? '산본관' : '평촌관'})에 저장됩니다. 학원 관리부에도 바로 바뀝니다.`; }
+  else { w.className = 'where swc'; w.textContent = `학원 일정(${cat === 'swcP' ? '평촌관' : cat === 'swcS' ? '산본관' : '두 관 공통'})에 저장됩니다. 학원 관리부와 선생님 달력에도 바로 보입니다.`; }
+}
+
 function openEdit(ev, date, occStart) {
   editing = ev || null; editingOcc = occStart || null;
-  const e = ev || {};
-  $('eTitle').textContent = ev ? '일정 고치기' : '새 일정';
-  $('eName').value = e.title || '';
-  const cat = e.cat || localStorage.getItem('ptvCalLastCat') || 'ptv';
-  document.querySelectorAll('[name=ecat]').forEach(r => r.checked = r.value === cat);
+  const e = ev || {}, r = e.raw || {};
+  $('eTitle').textContent = ev ? (ev.src ? '학원 일정 고치기' : '일정 고치기') : '새 일정';
+  setRadio('ecat', e.cat || localStorage.getItem('ptvCalLastCat') || 'ptv');
+  // 학원 칸
+  setRadio('oftype', r.type && OF_TYPES.includes(r.type) ? r.type : '기타');
+  setRadio('ofvis', e.src === 'priv' ? 'private' : r.visibility === 'teachers' ? 'teachers' : 'admins');
+  setRadio('sctype', r.type && SC_TYPES.includes(r.type) ? r.type : '기타');
+  $('csStudent').value = r.studentName || ''; $('csGrade').value = r.grade || ''; $('csSchool').value = r.school || '';
+  $('csMethod').value = r.method || ''; $('csPhone').value = r.parentPhone || ''; $('csCounselor').value = r.counselor || '';
+  $('mtAttendees').value = r.attendees || ''; $('eDone').checked = !!r.done;
+  // 공통 칸
+  $('eName').value = e.src ? (r.title || '') : (e.title || '');
   $('eDate').value = e.date || date || selDate; $('eEnd').value = e.end || '';
-  $('eTime').value = e.time || ''; $('eTimeEnd').value = e.timeEnd || '';
+  $('eTime').value = e.time && /^\d\d:\d\d$/.test(e.time) ? e.time : '';
+  $('eTimeEnd').value = e.timeEnd || '';
   $('eRepeat').value = e.repeat || ''; $('eUntil').value = e.until || '';
-  $('ePlace').value = e.place || ''; $('eRemind').value = e.remind != null ? e.remind : ''; $('eMemo').value = e.memo || '';
+  $('ePlace').value = e.place || ''; $('eRemind').value = e.remind != null ? e.remind : '';
+  $('eMemo').value = e.src ? (r.memo || '') : (e.memo || '');
+  $('eMsg').textContent = '';
   $('eDel').hidden = !ev;
+  // 이미 있는 학원 일정은 저장 위치(관리부 달력 ↔ 학원 일정)를 바꿀 수 없음
+  document.querySelectorAll('[name=ecat]').forEach(rb => {
+    rb.disabled = !!(ev && ev.src) && (ev.src === 'sched' ? !isSwcCat(rb.value) : !(rb.value === 'swcP' || rb.value === 'swcS'));
+    rb.parentElement.style.opacity = rb.disabled ? .35 : 1;
+  });
+  syncForm();
   openM('eModal'); setTimeout(() => !ev && $('eName').focus(), 200);
 }
+
 async function saveEvent() {
-  const title = $('eName').value.trim();
-  if (!title) { alert('제목을 적어 주세요.'); return; }
-  const date = $('eDate').value; if (!date) { alert('날짜를 골라 주세요.'); return; }
-  const cat = (document.querySelector('[name=ecat]:checked') || {}).value || 'ptv';
+  const mode = modeOf(), cat = radio('ecat'), msg = $('eMsg');
+  const title = $('eName').value.trim(), date = $('eDate').value;
+  msg.textContent = '';
+  if (!date) { msg.textContent = '날짜를 골라 주세요.'; return; }
+  if (mode !== 'ptv' && !swcUser) { msg.textContent = '학원 관리부 연결이 필요합니다.'; openSwc(); return; }
   localStorage.setItem('ptvCalLastCat', cat);
+  $('eSave').disabled = true;
+  try {
+    if (mode === 'ptv') await savePtv(cat, title, date);
+    else if (mode === 'office') await saveOffice(cat, title, date);
+    else await saveSched(cat, title, date);
+    closeM('eModal'); ptvToast('저장했습니다');
+    selDate = date; const d = parseYmd(date); cur = new Date(d.getFullYear(), d.getMonth(), 1); renderAll();
+  } catch (e) { if (e.message !== 'stop') msg.textContent = '저장 실패: ' + (e.message || e); }
+  finally { $('eSave').disabled = false; }
+}
+function stop(t) { $('eMsg').textContent = t; throw new Error('stop'); }
+
+async function savePtv(cat, title, date) {
+  if (!title) stop('제목을 적어 주세요.');
   const end = $('eEnd').value && $('eEnd').value > date ? $('eEnd').value : '';
   const data = { title, cat, date, end, time: $('eTime').value, timeEnd: $('eTimeEnd').value, repeat: $('eRepeat').value, until: $('eRepeat').value ? $('eUntil').value : '',
     place: $('ePlace').value.trim(), remind: $('eRemind').value, memo: $('eMemo').value.trim(), updatedAt: ptvTs() };
-  try {
-    if (editing) await ptvDb.collection(PTV_COL.events).doc(editing.id).set(data, { merge: true });
-    else { data.createdAt = ptvTs(); await ptvDb.collection(PTV_COL.events).add(data); }
-    closeM('eModal'); ptvToast('저장했습니다');
-    selDate = date; const d = parseYmd(date); cur = new Date(d.getFullYear(), d.getMonth(), 1); renderAll();
-  } catch (e) { alert('저장 실패: ' + e.message + '\n\n파이어베이스 규칙이 올라갔는지 확인해 주세요.'); }
+  if (editing && !editing.src) await ptvDb.collection(PTV_COL.events).doc(editing.id).set(data, { merge: true });
+  else { data.createdAt = ptvTs(); await ptvDb.collection(PTV_COL.events).add(data); }
 }
+
+/* 학원 관리부 달력 — 학원 관리자 페이지(admin/js/officecal.js)와 같은 모양으로 저장 */
+async function saveOffice(cat, title, date) {
+  if (cat !== 'swcP' && cat !== 'swcS') stop('평촌관 또는 산본관을 골라 주세요.');
+  const type = radio('oftype') || '기타', vis = radio('ofvis') || 'admins';
+  const data = {
+    branch: cat === 'swcS' ? '산본관' : '평촌관', type, date,
+    startTime: $('eTime').value, endTime: $('eTimeEnd').value,
+    title, memo: $('eMemo').value.trim(), done: $('eDone').checked,
+    studentName: '', grade: '', school: '', method: '', parentPhone: '', counselor: '', attendees: ''
+  };
+  if (type === '상담') Object.assign(data, { studentName: $('csStudent').value.trim(), grade: $('csGrade').value, school: $('csSchool').value.trim(),
+    method: $('csMethod').value, parentPhone: $('csPhone').value.replace(/[^0-9-]/g, ''), counselor: $('csCounselor').value.trim() });
+  if (type === '회의') data.attendees = $('mtAttendees').value.trim();
+  if (data.endTime && data.startTime && data.endTime < data.startTime) stop('끝 시간이 시작 시간보다 빠릅니다.');
+  if (type === '상담' && !data.studentName && !data.title) stop('학생 이름이나 내용 중 하나는 적어 주세요.');
+  if (type !== '상담' && !data.title) stop('내용을 적어 주세요.');
+  const who = swcUser.email || '', uid = swcUser.uid;
+  const toPrivate = vis === 'private';
+  const payload = Object.assign(data, { visibility: vis, createdByUid: uid });
+  const pubCol = swcDb.collection('officeCalendar'), privCol = swcDb.collection('officeCalendarPrivate').doc(uid).collection('events');
+  const old = editing && (editing.src === 'office' || editing.src === 'priv') ? editing : null;
+  const now = firebase.firestore.Timestamp.now();
+  if (old && (old.src === 'priv') === toPrivate) {
+    const ref = (old.src === 'priv' ? privCol : pubCol).doc(old.docId);
+    if (old.raw.createdByUid) payload.createdByUid = old.raw.createdByUid;
+    await ref.update(Object.assign(payload, { updatedAt: now, updatedBy: who }));
+  } else {
+    const base = old ? { createdAt: old.raw.createdAt || now, createdBy: old.raw.createdBy || who, updatedAt: now, updatedBy: who } : { createdAt: now, createdBy: who };
+    await (toPrivate ? privCol : pubCol).add(Object.assign(payload, base));
+    if (old) await (old.src === 'priv' ? privCol : pubCol).doc(old.docId).delete();
+  }
+}
+
+/* 학원 일정 — 학원 관리자 페이지(admin/js/schedule.js)와 같은 모양으로 저장 */
+async function saveSched(cat, title, date) {
+  if (!title) stop('제목을 적어 주세요.');
+  let end = $('eEnd').value; if (!end || end < date) end = date;
+  const old = editing && editing.src === 'sched' ? editing : null;
+  const data = { title, type: radio('sctype') || '기타', start: date, end, time: $('eTime').value, memo: $('eMemo').value.trim() };
+  if (cat === 'swcP' || cat === 'swcS') Object.assign(data, { target: 'branch', branch: cat === 'swcS' ? '산본관' : '평촌관', teacherUids: [], teacherNames: [] });
+  else if (!old || old.raw.target !== 'teachers') Object.assign(data, { target: 'all', branch: '', teacherUids: [], teacherNames: [] });
+  // 지정 선생님 일정은 대상을 그대로 둠
+  if (old) await swcDb.collection('scheduleEvents').doc(old.docId).update(Object.assign(data, { updatedAt: new Date().toISOString() }));
+  else await swcDb.collection('scheduleEvents').add(Object.assign(data, { createdAt: new Date().toISOString() }));
+}
+
 async function delEvent() {
   if (!editing) return;
-  const ref = ptvDb.collection(PTV_COL.events).doc(editing.id);
   try {
+    if (editing.src) {
+      if (!swcUser) { openSwc(); return; }
+      if (!confirm(`「${editing.title}」 일정을 지울까요?\n학원 관리부에서도 지워집니다.`)) return;
+      const ref = editing.src === 'sched' ? swcDb.collection('scheduleEvents').doc(editing.docId)
+        : editing.src === 'priv' ? swcDb.collection('officeCalendarPrivate').doc(swcUser.uid).collection('events').doc(editing.docId)
+        : swcDb.collection('officeCalendar').doc(editing.docId);
+      await ref.delete(); closeM('eModal'); ptvToast('지웠습니다'); return;
+    }
+    const ref = ptvDb.collection(PTV_COL.events).doc(editing.id);
     if (editing.repeat && editingOcc) {
       const only = confirm(`반복 일정입니다.\n\n[확인] ${prettyDate(editingOcc)} 하루만 지우기\n[취소] 다음 단계에서 전체 지우기를 고릅니다`);
-      if (only) { await ref.update({ skips: firebase.firestore.FieldValue.arrayUnion(editingOcc) }); closeM('eModal'); ptvToast('이 날 일정만 지웠습니다'); return; }
+      if (only) { await ref.update({ skips: FV.arrayUnion(editingOcc) }); closeM('eModal'); ptvToast('이 날 일정만 지웠습니다'); return; }
       if (!confirm('반복 일정 전체를 지울까요?')) return;
     } else if (!confirm(`「${editing.title}」 일정을 지울까요?`)) return;
     await ref.delete(); closeM('eModal'); ptvToast('지웠습니다');
   } catch (e) { alert('삭제 실패: ' + e.message); }
 }
 
-/* ═══════════════════════════════════════════════════════════
-   송우찬수학학원 관리부 일정 연동 (학원 파이어베이스 songmath — 읽기만)
-   - officeCalendar               관리부 달력 (평촌관·산본관 상담·회의·설명회·행사·기타)
-   - officeCalendarPrivate/{uid}  내 「나만」 일정
-   - scheduleEvents               학원 일정 (관리자 페이지 [학원 일정])
-   학원 관리자 계정으로 한 번 로그인해 두면, 이 기기에서는 계속 연결된 상태로 자동 반영됩니다.
-   ═══════════════════════════════════════════════════════════ */
-const SWC_FIREBASE = {
-  apiKey: "AIzaSyD_eYNKzfa-aT41E3Dqt_HyJc6UeSR5ErA",
-  authDomain: "songmath.firebaseapp.com",
-  projectId: "songmath",
-  storageBucket: "songmath.firebasestorage.app",
-  messagingSenderId: "936295436575",
-  appId: "1:936295436575:web:d1e201508719850cfbe02a"
-};
-ptvInitFirebase();   // 페이퍼토브 기본 앱 먼저
-const swcApp = firebase.initializeApp(SWC_FIREBASE, 'songmath');
-const swcAuth = swcApp.auth(), swcDb = swcApp.firestore();
-let swcUser = null, swcEvents = [], swcUnsubs = [];
-const swcParts = { office: [], priv: [], sched: [] };
-const swcBr = b => String(b || '').includes('산본') ? '산본관' : String(b || '').includes('평촌') ? '평촌관' : '';
-const swcCat = b => ({ '평촌관': 'swcP', '산본관': 'swcS' })[swcBr(b)] || 'swcA';
-
+/* ═══════════ 학원 관리부 연결 ═══════════ */
 function openSwc() {
   $('swcOff').hidden = !!swcUser; $('swcOn').hidden = !swcUser;
-  if (swcUser) { $('swcWho').textContent = swcUser.email; $('swcCount').textContent = `관리부 일정 ${swcParts.office.length}건 · 나만 ${swcParts.priv.length}건 · 학원 일정 ${swcParts.sched.length}건 반영 중`; }
+  if (swcUser) { $('swcWho').textContent = swcUser.email; $('swcCount').textContent = `관리부 달력 ${swcParts.office.length}건 · 나만 ${swcParts.priv.length}건 · 학원 일정 ${swcParts.sched.length}건 반영 중`; }
   else { $('swcEmail').value = localStorage.getItem('ptvSwcEmail') || 'smc1823@nate.com'; $('swcPw').value = ''; $('swcMsg').textContent = ''; }
   openM('swcModal');
   if (!swcUser) setTimeout(() => $('swcPw').focus(), 200);
 }
+$('swcPw').addEventListener('keydown', e => { if (e.key === 'Enter') swcLogin(); });
 function swcLogin() {
   const em = $('swcEmail').value.trim(), pw = $('swcPw').value;
   if (!em || !pw) { $('swcMsg').textContent = '아이디와 비밀번호를 넣어 주세요.'; return; }
   $('swcMsg').textContent = '연결 중…';
   localStorage.setItem('ptvSwcEmail', em);
-  swcAuth.signInWithEmailAndPassword(em, pw).then(() => { closeM('swcModal'); ptvToast('학원 관리부 일정을 불러옵니다'); })
+  swcAuth.signInWithEmailAndPassword(em, pw).then(() => { closeM('swcModal'); ptvToast('학원 관리부와 연결했습니다'); })
     .catch(e => {
       const c = e.code || '';
       $('swcMsg').textContent = c.includes('too-many') ? '시도가 너무 많습니다. 잠시 후 다시 해 주세요.'
@@ -370,12 +530,9 @@ function swcLogin() {
         : '연결하지 못했습니다: ' + (e.message || c);
     });
 }
-function swcLogout() { if (!confirm('학원 관리부 연결을 끊을까요? 학원 일정이 이 달력에서 사라집니다.')) return; swcAuth.signOut(); closeM('swcModal'); }
+function swcLogout() { if (!confirm('학원 관리부 연결을 끊을까요? 이 기기에서 학원 일정이 안 보이게 됩니다.')) return; swcAuth.signOut(); closeM('swcModal'); }
 
-function swcMerge() {
-  swcEvents = swcParts.office.concat(swcParts.priv, swcParts.sched);
-  renderAll();
-}
+function swcMerge() { swcEvents = swcParts.office.concat(swcParts.priv, swcParts.sched); renderAll(); if ($('swcModal').classList.contains('on') && swcUser) openSwc(); }
 function fromOffice(d, priv) {
   const x = d.data(); if (!x.date) return null;
   const br = swcBr(x.branch) || '평촌관';
@@ -383,59 +540,53 @@ function fromOffice(d, priv) {
   const sub = x.type === '상담' ? [x.title && (x.grade || x.studentName) ? x.title : '', x.school, x.method, x.counselor ? '담당 ' + x.counselor : ''].filter(Boolean).join(' · ')
     : x.type === '회의' && x.attendees ? '참석 ' + x.attendees : '';
   return {
-    id: (priv ? 'swcpv_' : 'swcoc_') + d.id, ro: priv ? '관리부 · 나만' : '관리부', cat: swcCat(br),
+    id: (priv ? 'swcpv_' : 'swcoc_') + d.id, docId: d.id, src: priv ? 'priv' : 'office', raw: x,
+    ro: priv ? '관리부 · 나만' : '관리부', cat: swcCat(br),
     title: `[${br.replace('관', '')}] ${x.type && x.type !== '기타' ? x.type + ' · ' : ''}${main}`,
     date: x.date, end: '', time: x.startTime || '', timeEnd: x.endTime || '', repeat: '',
-    memo: [sub, x.memo].filter(Boolean).join(' · '), done: !!x.done,
-    detail: [['관', br], ['종류', x.type || '기타'], ['날짜', prettyDate(x.date)], ['시간', x.startTime ? x.startTime + (x.endTime ? ' ~ ' + x.endTime : '') : '시간 미정'],
-      ['제목', x.title], ['학생', [x.grade, x.studentName].filter(Boolean).join(' ')], ['학교', x.school], ['방식', x.method], ['학부모', x.parentPhone],
-      ['담당', x.counselor], ['참석', x.attendees], ['메모', x.memo], ['상태', x.done ? '완료' : ''],
-      ['공개', priv ? '나만' : x.visibility === 'teachers' ? '선생님까지' : '관리자만']]
+    memo: [sub, x.memo].filter(Boolean).join(' · '), done: !!x.done
   };
 }
 function fromSched(d) {
   const x = d.data(); if (!x.start) return null;
   let br = x.target === 'branch' ? swcBr(x.branch) : '';
-  if (!br) { const t = (x.title || '') + ' ' + (x.memo || ''); const s = /산본/.test(t), p = /평촌/.test(t); br = s && !p ? '산본관' : p && !s ? '평촌관' : ''; }
+  if (!br && x.target !== 'branch') { const t = (x.title || '') + ' ' + (x.memo || ''); const s = /산본/.test(t), p = /평촌/.test(t); br = s && !p ? '산본관' : p && !s ? '평촌관' : ''; }
   return {
-    id: 'swcse_' + d.id, ro: '학원 일정', cat: swcCat(br),
+    id: 'swcse_' + d.id, docId: d.id, src: 'sched', raw: x, ro: '학원 일정', cat: swcCat(br),
     title: `${br ? '[' + br.replace('관', '') + '] ' : '[공통] '}${x.title || '학원 일정'}`,
     date: x.start, end: x.end && x.end > x.start ? x.end : '', time: x.time || '', timeEnd: '', repeat: '',
-    memo: x.memo || '',
-    detail: [['관', br || '두 관 공통'], ['종류', x.type || '학원 일정'], ['날짜', prettyDate(x.start) + (x.end && x.end > x.start ? ' ~ ' + prettyDate(x.end) : '')],
-      ['시간', x.time || ''], ['제목', x.title], ['대상', x.target === 'teachers' ? '지정 선생님' : x.target === 'branch' ? '해당 관' : '전체'], ['메모', x.memo]]
+    memo: [x.target === 'teachers' && (x.teacherNames || []).length ? '대상 ' + x.teacherNames.join(', ') : '', x.memo].filter(Boolean).join(' · ')
   };
-}
-function openRo(ev) {
-  $('roTitle').textContent = ev.title;
-  $('roBody').innerHTML = ev.detail.filter(r => r[1]).map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('');
-  openM('roModal');
 }
 function swcStart(u) {
   swcUnsubs.forEach(f => f()); swcUnsubs = [];
   Object.keys(swcParts).forEach(k => swcParts[k] = []);
   if (!u) { swcMerge(); return; }
   const from = addMonths(ymd(new Date()), -6);
-  const fail = (what) => (e) => { console.error(what, e); ptvToast(`학원 ${what}을 불러오지 못했습니다 (${e.code || e.message})`); };
-  swcUnsubs.push(swcDb.collection('officeCalendar').where('date', '>=', from).onSnapshot(s => {
-    swcParts.office = s.docs.map(d => fromOffice(d, false)).filter(Boolean); swcMerge();
-  }, fail('관리부 달력')));
-  swcUnsubs.push(swcDb.collection('officeCalendarPrivate').doc(u.uid).collection('events').onSnapshot(s => {
-    swcParts.priv = s.docs.map(d => fromOffice(d, true)).filter(Boolean).filter(e => e.date >= from); swcMerge();
-  }, () => {}));
-  swcUnsubs.push(swcDb.collection('scheduleEvents').onSnapshot(s => {
-    swcParts.sched = s.docs.map(fromSched).filter(Boolean); swcMerge();
-  }, fail('학원 일정')));
+  const fail = what => e => { console.error(what, e); ptvToast(`학원 ${what}을 불러오지 못했습니다 (${e.code || e.message})`); };
+  swcUnsubs.push(swcDb.collection('officeCalendar').where('date', '>=', from).onSnapshot(s => { swcParts.office = s.docs.map(d => fromOffice(d, false)).filter(Boolean); swcMerge(); }, fail('관리부 달력')));
+  swcUnsubs.push(swcDb.collection('officeCalendarPrivate').doc(u.uid).collection('events').onSnapshot(s => { swcParts.priv = s.docs.map(d => fromOffice(d, true)).filter(e => e && e.date >= from); swcMerge(); }, () => {}));
+  swcUnsubs.push(swcDb.collection('scheduleEvents').onSnapshot(s => { swcParts.sched = s.docs.map(fromSched).filter(Boolean); swcMerge(); }, fail('학원 일정')));
 }
-swcAuth.onAuthStateChanged(u => { swcUser = u; if (document.body.classList.contains('in')) swcStart(u); renderCats(); });
+let entered = false;
+swcAuth.onAuthStateChanged(u => {
+  swcUser = u; swcReady = true;
+  if (entered) {
+    swcStart(u);
+    // 이 기기에서 아직 연결 안 했으면 처음 들어올 때 한 번 연결 창을 띄움
+    if (!u && !sessionStorage.getItem('ptvSwcAsked')) { sessionStorage.setItem('ptvSwcAsked', '1'); openSwc(); }
+  }
+  renderCats();
+});
 
 ptvLock(() => {
+  entered = true;
   renderAll();
   ptvDb.collection(PTV_COL.events).onSnapshot(s => {
     events = s.docs.map(d => Object.assign({ id: d.id }, d.data()));
     renderAll();
   }, e => alert('일정을 불러오지 못했습니다. 파이어베이스 규칙이 올라갔는지 확인해 주세요.\n' + e.message));
-  swcStart(swcUser);
+  if (swcReady) { swcStart(swcUser); if (!swcUser && !sessionStorage.getItem('ptvSwcAsked')) { sessionStorage.setItem('ptvSwcAsked', '1'); openSwc(); } }
 });
 </script>
 </body>
