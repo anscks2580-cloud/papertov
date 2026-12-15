@@ -1,17 +1,17 @@
 /* ==========================================================================
    페이퍼토브 계약 시스템 — 공용 (관리자 /admin/ · 고객 서명 /sign/ 같이 씀)
    · 저장 방식은 LOTV 계약 시스템과 같습니다 (파이어베이스 Firestore).
-   · 지금은 LOTV 파이어베이스 프로젝트(lotv-d8904) 안에 페이퍼토브 전용 칸(ptv…)을 따로 두고 씁니다.
-     나중에 페이퍼토브 전용 프로젝트를 만들면 아래 PTV_FIREBASE 값만 바꾸면 됩니다.
+   · 페이퍼토브 전용 파이어베이스 프로젝트(papertov-admin)를 씁니다. LOTV·학원과 완전히 따로입니다.
+   · 규칙은 홈페이지\페이퍼토브\_규칙배포\규칙_올리기.bat 로 올립니다.
    ========================================================================== */
 
 const PTV_FIREBASE = {
-  apiKey: "AIzaSyCP5wakGnA9ToM_NvYE9w2NCTVN3nNXzLc",
-  authDomain: "lotv-d8904.firebaseapp.com",
-  projectId: "lotv-d8904",
-  storageBucket: "lotv-d8904.firebasestorage.app",
-  messagingSenderId: "66688085295",
-  appId: "1:66688085295:web:6850ed5009deedc41585da"
+  apiKey: "AIzaSyBj-knazNtfi2x96pIT661qYo4Iuzfqm14",
+  authDomain: "papertov-admin.firebaseapp.com",
+  projectId: "papertov-admin",
+  storageBucket: "papertov-admin.firebasestorage.app",
+  messagingSenderId: "1047238598212",
+  appId: "1:1047238598212:web:5292c2f25e6c58d9c12611"
 };
 const PTV_ADMIN_EMAIL = 'admin@papertov.com';
 const PTV_COL = {
